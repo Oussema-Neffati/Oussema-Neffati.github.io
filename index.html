@@ -171,7 +171,57 @@ main h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 20px;lette
             <line x1="160" y1="370" x2="100" y2="430"/><line x1="160" y1="370" x2="220" y2="430"/>
             <line x1="480" y1="370" x2="420" y2="430"/><line x1="480" y1="370" x2="540" y2="430"/>
           </g>
-          <g id="nodes"></g>
+          <g>
+            <!-- Providers -->
+            <circle cx="200" cy="50" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
+            <path d="M191 46h18M205 42l4 4-4 4M209 54h-18M195 50l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
+            <text x="224" y="38" font-weight="700">ISP 1</text>
+            <circle cx="440" cy="50" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
+            <path d="M431 46h18M445 42l4 4-4 4M449 54h-18M435 50l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
+            <text x="464" y="38" font-weight="700">ISP 2</text>
+            <!-- Edge routers -->
+            <circle cx="90" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M81 181h18M95 177l4 4-4 4M99 189h-18M85 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="65" y="190" text-anchor="end" font-weight="700">A-E1</text>
+            <circle cx="230" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M221 181h18M235 177l4 4-4 4M239 189h-18M225 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="255" y="190" font-weight="700">A-E2</text>
+            <circle cx="410" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M401 181h18M415 177l4 4-4 4M419 189h-18M405 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="385" y="190" text-anchor="end" font-weight="700">B-E1</text>
+            <circle cx="550" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M541 181h18M555 177l4 4-4 4M559 189h-18M545 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="575" y="190" font-weight="700">B-E2</text>
+            <!-- Core routers -->
+            <circle cx="90" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M81 286h18M95 282l4 4-4 4M99 294h-18M85 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="65" y="295" text-anchor="end" font-weight="700">A-C1</text>
+            <circle cx="230" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M221 286h18M235 282l4 4-4 4M239 294h-18M225 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="255" y="295" font-weight="700">A-C2</text>
+            <circle cx="410" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M401 286h18M415 282l4 4-4 4M419 294h-18M405 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="385" y="295" text-anchor="end" font-weight="700">B-C1</text>
+            <circle cx="550" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M541 286h18M555 282l4 4-4 4M559 294h-18M545 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+            <text x="575" y="295" font-weight="700">B-C2</text>
+            <!-- Access switches -->
+            <rect x="136" y="357" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M146 366h28M174 374h-28" stroke="#0d1321" stroke-width="2"/>
+            <text x="130" y="375" text-anchor="end" font-weight="700">A-SW</text>
+            <rect x="456" y="357" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+            <path d="M466 366h28M494 374h-28" stroke="#0d1321" stroke-width="2"/>
+            <text x="450" y="375" text-anchor="end" font-weight="700">B-SW</text>
+            <!-- Hosts -->
+            <rect x="86" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="92" y1="441" x2="108" y2="441" stroke="#0d1321" stroke-width="2"/>
+            <text x="100" y="457" text-anchor="middle" font-size="12">h-a10</text>
+            <rect x="206" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="212" y1="441" x2="228" y2="441" stroke="#0d1321" stroke-width="2"/>
+            <text x="220" y="457" text-anchor="middle" font-size="12">h-a20</text>
+            <rect x="406" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="412" y1="441" x2="428" y2="441" stroke="#0d1321" stroke-width="2"/>
+            <text x="420" y="457" text-anchor="middle" font-size="12">h-b10</text>
+            <rect x="526" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="532" y1="441" x2="548" y2="441" stroke="#0d1321" stroke-width="2"/>
+            <text x="540" y="457" text-anchor="middle" font-size="12">h-b20</text>
+          </g>
           <text x="160" y="176" text-anchor="middle" font-size="12" fill="#1f5eff" font-weight="700">iBGP</text><text x="480" y="176" text-anchor="middle" font-size="12" fill="#1f5eff" font-weight="700">iBGP</text>
           <text x="160" y="322" text-anchor="middle" font-size="12">OSPF</text>
           <text x="480" y="322" text-anchor="middle" font-size="12">OSPF</text>
@@ -226,7 +276,32 @@ a.proj:hover h3{color:var(--accent)}
 </style>
 <section id="projects">
   <h2>Projects</h2>
-  <div class="plist" id="plist"></div>
+  <div class="plist">
+    <a class="proj" href="https://github.com/Oussema-Neffati/devsecops-student-management">
+      <div class="when">Nov 2026</div>
+      <div>
+        <h3>DevSecOps CI/CD pipeline</h3>
+        <p>Jenkins pipeline on Kubernetes with 5 blocking security gates. Fixed 9 critical image vulnerabilities and set up Prometheus and Grafana monitoring. ESPRIT, individual project.</p>
+        <ul class="tags"><li>Jenkins</li><li>Kubernetes</li><li>Gitleaks</li><li>SonarQube</li><li>Trivy</li><li>OWASP ZAP</li><li>Grafana</li></ul>
+      </div>
+    </a>
+    <a class="proj" href="https://github.com/Oussema-Neffati/ccna-master-lab">
+      <div class="when">Sept 2026</div>
+      <div>
+        <h3>CCNA master lab: two-office enterprise</h3>
+        <p>17 devices, 6 VLANs and 7 OSPF routers in Packet Tracer with HSRP, NAT and DAI, plus 8 deliberately injected faults diagnosed and documented.</p>
+        <ul class="tags"><li>OSPF</li><li>HSRP</li><li>NAT</li><li>DAI</li><li>VLANs</li></ul>
+      </div>
+    </a>
+    <div class="proj">
+      <div class="when">May 2026</div>
+      <div>
+        <h3>SOC incident response environment</h3>
+        <p>A segmented 4-zone network behind OPNsense and pfSense firewalls, integrating 6 security platforms for monitoring and incident response. ESPRIT.</p>
+        <ul class="tags"><li>OPNsense</li><li>pfSense</li><li>Wazuh</li><li>Suricata</li><li>TheHive</li></ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="experience">
@@ -290,9 +365,9 @@ a.proj:hover h3{color:var(--accent)}
     </div>
     <div class="card wide">
       <h3>Skills</h3>
-      <div class="skillrow"><h4>Networking, solid at CCNA level</h4><ul class="chips" id="sk1"></ul></div>
-      <div class="skillrow"><h4>Automation and platforms, working knowledge</h4><ul class="chips" id="sk2"></ul></div>
-      <div class="skillrow"><h4>Security and monitoring</h4><ul class="chips" id="sk3"></ul></div>
+      <div class="skillrow"><h4>Networking, solid at CCNA level</h4><ul class="chips"><li>VLANs / 802.1Q</li><li>STP</li><li>LACP</li><li>HSRP / VRRP</li><li>OSPF</li><li>Static routing</li><li>NAT</li><li>ACLs</li><li>Port security</li><li>DAI</li><li>Subnetting</li></ul></div>
+      <div class="skillrow"><h4>Automation and platforms, working knowledge</h4><ul class="chips"><li>BGP</li><li>BFD</li><li>Linux</li><li>Docker</li><li>Git</li><li>Ansible</li><li>Jinja2</li><li>Python</li><li>YAML</li><li>Containerlab</li><li>FRRouting</li><li>Kubernetes (lab)</li><li>Jenkins</li></ul></div>
+      <div class="skillrow"><h4>Security and monitoring</h4><ul class="chips"><li>Segmentation / DMZ</li><li>pfSense</li><li>OPNsense</li><li>Suricata</li><li>Wazuh</li><li>TheHive</li><li>Prometheus</li><li>Grafana</li></ul></div>
     </div>
   </div>
   <div class="dl">
@@ -332,44 +407,6 @@ footer{color:var(--muted);font-size:14px;padding:24px 0 64px}
 
 <script>
 {
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const tags = a => `<ul class="tags">${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
-
-  const projects = [
-    {w:"Nov 2026", t:"DevSecOps CI/CD pipeline", d:"Jenkins pipeline on Kubernetes with 5 blocking security gates. Fixed 9 critical image vulnerabilities and set up Prometheus and Grafana monitoring. ESPRIT, individual project.", g:["Jenkins","Kubernetes","Gitleaks","SonarQube","Trivy","OWASP ZAP","Grafana"], u:"https://github.com/Oussema-Neffati/devsecops-student-management"},
-    {w:"Sept 2026", t:"CCNA master lab: two-office enterprise", d:"17 devices, 6 VLANs and 7 OSPF routers in Packet Tracer with HSRP, NAT and DAI, plus 8 deliberately injected faults diagnosed and documented.", g:["OSPF","HSRP","NAT","DAI","VLANs"], u:"https://github.com/Oussema-Neffati/ccna-master-lab"},
-    {w:"May 2026", t:"SOC incident response environment", d:"A segmented 4-zone network behind OPNsense and pfSense firewalls, integrating 6 security platforms for monitoring and incident response. ESPRIT.", g:["OPNsense","pfSense","Wazuh","Suricata","TheHive"], u:""}
-  ];
-  document.getElementById("plist").innerHTML = projects.map(p => {
-    const inner = `<div class="when">${esc(p.w)}</div><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${tags(p.g)}</div>`;
-    return p.u ? `<a class="proj" href="${esc(p.u)}">${inner}</a>` : `<div class="proj">${inner}</div>`;
-  }).join("");
-
-  const chips = (id, a) => document.getElementById(id).innerHTML = a.map(t=>`<li>${esc(t)}</li>`).join("");
-  chips("sk1", ["VLANs / 802.1Q","STP","LACP","HSRP / VRRP","OSPF","Static routing","NAT","ACLs","Port security","DAI","Subnetting"]);
-  chips("sk2", ["BGP","BFD","Linux","Docker","Git","Ansible","Jinja2","Python","YAML","Containerlab","FRRouting","Kubernetes (lab)","Jenkins"]);
-  chips("sk3", ["Segmentation / DMZ","pfSense","OPNsense","Suricata","Wazuh","TheHive","Prometheus","Grafana"]);
-
-  const nodes = [
-    ["ISP 1",200,50,"r",1],["ISP 2",440,50,"r",1],
-    ["A-E1",90,185,"r",0,"l"],["A-E2",230,185,"r",0,"rr"],["B-E1",410,185,"r",0,"l"],["B-E2",550,185,"r",0,"rr"],
-    ["A-C1",90,290,"r",0,"l"],["A-C2",230,290,"r",0,"rr"],["B-C1",410,290,"r",0,"l"],["B-C2",550,290,"r",0,"rr"],
-    ["A-SW",160,370,"s"],["B-SW",480,370,"s"],
-    ["h-a10",100,430,"h"],["h-a20",220,430,"h"],["h-b10",420,430,"h"],["h-b20",540,430,"h"]
-  ];
-  const node = ([n,x,y,k,isp,side]) => {
-    if (k==="r") { const f = isp ? "#1f5eff" : "#fff", s = isp ? "#fff" : "#0d1321";
-      return `<circle cx="${x}" cy="${y}" r="19" fill="${f}" stroke="${isp?"#1f5eff":"#0d1321"}" stroke-width="2.2"/>
-      <path d="M${x-9} ${y-4}h18M${x+5} ${y-8}l4 4-4 4M${x+9} ${y+4}h-18M${x-5} ${y}l-4 4 4 4" stroke="${s}" stroke-width="2" fill="none"/>
-      ${side==="l"?`<text x="${x-25}" y="${y+5}" text-anchor="end" font-weight="700">${n}</text>`:side==="rr"?`<text x="${x+25}" y="${y+5}" font-weight="700">${n}</text>`:`<text x="${x+24}" y="${y-12}" font-weight="700">${n}</text>`}`; }
-    if (k==="s") return `<rect x="${x-24}" y="${y-13}" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-      <path d="M${x-14} ${y-4}h28M${x+14} ${y+4}h-28" stroke="#0d1321" stroke-width="2"/>
-      <text x="${x-30}" y="${y+5}" text-anchor="end" font-weight="700">${n}</text>`;
-    return `<rect x="${x-14}" y="${y-11}" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="${x-8}" y1="${y+11}" x2="${x+8}" y2="${y+11}" stroke="#0d1321" stroke-width="2"/>
-      <text x="${x}" y="${y+27}" text-anchor="middle" font-size="12">${n}</text>`;
-  };
-  document.getElementById("nodes").innerHTML = nodes.map(node).join("");
-
   const links = [...document.querySelectorAll("#toc a, .mnav a")];
   const mnav = document.querySelector(".mnav");
   const io = new IntersectionObserver(es => es.forEach(e => {
