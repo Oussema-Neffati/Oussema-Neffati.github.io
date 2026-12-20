@@ -79,7 +79,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 /* Hop 7, opened */
 .focus{background:var(--wash);border-bottom:1px solid var(--rule)}
 .focus .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 56px;padding-top:36px;padding-bottom:40px;align-items:start}
-.hopno{display:block;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px}
+.focus .meta{font-size:15px;font-weight:600;color:var(--muted);margin:-4px 0 12px}
 .focus h2{font-size:34px;font-weight:900;letter-spacing:-.015em;margin-bottom:12px;text-wrap:balance}
 .focus .what{color:var(--muted);max-width:58ch}
 .score{display:flex;gap:44px;align-items:flex-end}
@@ -117,6 +117,7 @@ section h2.sh{font-size:30px;font-weight:900;letter-spacing:-.01em;margin-bottom
 .hop{display:grid;grid-template-columns:50px 170px minmax(0,1fr);gap:0 28px;padding:0 0 44px;position:relative}
 .hop > .dot{margin:0;background:var(--bg);color:var(--accent);border-color:var(--accent)}
 .hop.proj > .dot{background:var(--accent);color:var(--bg)}
+#hop7 > .dot{box-shadow:0 0 0 5px light-dark(#d5daf6,#2a3363)}
 .hop.next > .dot{border-style:dashed;border-color:light-dark(#b77d00,#ffb000);color:light-dark(#7a5300,#ffb000);background:light-dark(#fff7e0,#30250a)}
 .hop .when{padding-top:12px;font-size:14px;color:var(--muted);font-weight:500}
 .hop h3{margin:6px 0 8px;font-size:24px;font-weight:800}
@@ -207,6 +208,7 @@ footer{background:var(--wash);color:var(--muted);font-size:14px;padding:8px 0 32
   .strip{display:block;padding:0 16px}
   .strip::before{left:29px;right:auto;top:14px;bottom:14px;width:4px;height:auto;background:var(--accent);animation:none}
   .strip li{text-align:left;padding:0;animation:none}
+  .strip a:focus-visible{outline-color:var(--accent)}
   .strip a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px}
   .strip .dot,.strip .here .dot{width:30px;height:30px;margin:0;border-width:3px;font-size:11px;background:var(--bg);color:var(--accent);border-color:var(--accent);box-shadow:none}
   .strip .here .dot{background:var(--accent);color:var(--bg)}
@@ -270,8 +272,8 @@ footer{background:var(--wash);color:var(--muted);font-size:14px;padding:8px 0 32
   <section class="focus" id="now" aria-labelledby="now-title">
     <div class="wrap">
       <div>
-        <span class="hopno">Hop 7 of 9, Oct–Nov 2026</span>
         <h2 id="now-title">netops-intent-lab: a two-site network as code, tested with 9 injected faults</h2>
+        <p class="meta">Oct–Nov 2026, hop 7 of 9 on the route</p>
         <p class="what">The question: in a redundant network, does automated state validation catch faults that a simple ping test misses? One YAML file describes the network; Ansible and Jinja2 build all 16 nodes in Containerlab, and a Python validator compares the live state with the intent.</p>
         <p class="links"><a href="https://github.com/Oussema-Neffati/netops-intent-lab/blob/main/results/fault-ledger.md">Fault ledger</a><a href="https://github.com/Oussema-Neffati/netops-intent-lab">Repository and design doc</a><a href="#hop7">Topology and design bugs</a></p>
       </div>
@@ -361,35 +363,35 @@ footer{background:var(--wash);color:var(--muted);font-size:14px;padding:8px 0 32
           <p>The result is at the top of the page. Inside the lab:</p>
           <div class="diagram">
 <svg class="d-lg" viewBox="0 0 640 484" role="img" aria-label="Topology: two internet providers connected to two sites (AS 65001 and AS 65002). Each site has two edge routers peering over iBGP, two core routers sharing a VRRP gateway, OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.">
-        <g font-family="Geist,Arial,sans-serif" font-size="15" fill="#0d1321">
+        <g font-family="Hanken Grotesk,Hanken Fallback,Arial,sans-serif" font-size="15" fill="#0d1321">
                 <rect x="14" y="122" width="290" height="350" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
                 <rect x="74" y="162" width="170" height="166" rx="10" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="6 5"/>
                 <rect x="336" y="122" width="290" height="350" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
                 <rect x="396" y="162" width="170" height="166" rx="10" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="6 5"/>
                 <g stroke="#0d1321" stroke-width="2" fill="none">
                   <line x1="170" y1="48" x2="100" y2="190"/><line x1="170" y1="48" x2="422" y2="190"/><line x1="470" y1="48" x2="218" y2="190"/><line x1="470" y1="48" x2="540" y2="190"/>
-                  <line x1="100" y1="190" x2="218" y2="190" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="100" y1="190" x2="218" y2="190" stroke="#2234c4" stroke-width="3"/>
                   <line x1="100" y1="190" x2="100" y2="300"/><line x1="100" y1="190" x2="218" y2="300"/><line x1="218" y1="190" x2="100" y2="300"/><line x1="218" y1="190" x2="218" y2="300"/><line x1="100" y1="300" x2="218" y2="300"/>
                   <line x1="100" y1="300" x2="159" y2="382"/><line x1="218" y1="300" x2="159" y2="382"/><line x1="159" y1="382" x2="104" y2="438"/><line x1="159" y1="382" x2="214" y2="438"/>
-                  <line x1="422" y1="190" x2="540" y2="190" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="422" y1="190" x2="540" y2="190" stroke="#2234c4" stroke-width="3"/>
                   <line x1="422" y1="190" x2="422" y2="300"/><line x1="422" y1="190" x2="540" y2="300"/><line x1="540" y1="190" x2="422" y2="300"/><line x1="540" y1="190" x2="540" y2="300"/><line x1="422" y1="300" x2="540" y2="300"/>
                   <line x1="422" y1="300" x2="481" y2="382"/><line x1="540" y1="300" x2="481" y2="382"/><line x1="481" y1="382" x2="426" y2="438"/><line x1="481" y1="382" x2="536" y2="438"/>
                 </g>
                 <text x="203" y="151" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">Site A, AS 65001</text>
-                <text x="159" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="159" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#2234c4">iBGP</text>
                 <text x="159" y="291" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
                 <text x="159" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
                 <text x="192" y="388" font-size="13">VLANs</text>
                 <text x="437" y="151" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">Site B, AS 65002</text>
-                <text x="481" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="481" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#2234c4">iBGP</text>
                 <text x="481" y="291" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
                 <text x="481" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
                 <text x="514" y="388" font-size="13">VLANs</text>
                 <!-- Providers -->
-                <circle cx="170" cy="48" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
+                <circle cx="170" cy="48" r="19" fill="#2234c4" stroke="#2234c4" stroke-width="2.2"/>
                 <path d="M161 44h18M175 40l4 4-4 4M179 52h-18M165 48l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
                 <text x="195" y="36" font-weight="700">ISP 1</text>
-                <circle cx="470" cy="48" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
+                <circle cx="470" cy="48" r="19" fill="#2234c4" stroke="#2234c4" stroke-width="2.2"/>
                 <path d="M461 44h18M475 40l4 4-4 4M479 52h-18M465 48l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
                 <text x="495" y="36" font-weight="700">ISP 2</text>
                 <!-- Site A: edge and core routers -->
@@ -437,32 +439,32 @@ footer{background:var(--wash);color:var(--muted);font-size:14px;padding:8px 0 32
         </g>
       </svg>
 <svg class="d-sm" viewBox="0 0 320 372" role="img" aria-label="Simplified topology: two internet providers connected to two sites (AS 65001 and AS 65002). Each site has two edge routers peering over iBGP, two core routers sharing a VRRP gateway, OSPF between them, and an access switch carrying VLANs.">
-        <g font-family="Geist,Arial,sans-serif" font-size="14" fill="#0d1321">
+        <g font-family="Hanken Grotesk,Hanken Fallback,Arial,sans-serif" font-size="14" fill="#0d1321">
                 <rect x="4" y="74" width="152" height="294" rx="12" fill="#f3f6fc" stroke="#c9d3e6"/>
                 <rect x="14" y="104" width="132" height="146" rx="9" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="5 4"/>
                 <rect x="164" y="74" width="152" height="294" rx="12" fill="#f3f6fc" stroke="#c9d3e6"/>
                 <rect x="174" y="104" width="132" height="146" rx="9" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="5 4"/>
                 <g stroke="#0d1321" stroke-width="2" fill="none">
                   <line x1="90" y1="30" x2="40" y2="132"/><line x1="90" y1="30" x2="200" y2="132"/><line x1="230" y1="30" x2="120" y2="132"/><line x1="230" y1="30" x2="280" y2="132"/>
-                  <line x1="40" y1="132" x2="120" y2="132" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="40" y1="132" x2="120" y2="132" stroke="#2234c4" stroke-width="3"/>
                   <line x1="40" y1="132" x2="40" y2="222"/><line x1="40" y1="132" x2="120" y2="222"/><line x1="120" y1="132" x2="40" y2="222"/><line x1="120" y1="132" x2="120" y2="222"/><line x1="40" y1="222" x2="120" y2="222"/><line x1="40" y1="222" x2="80" y2="296"/><line x1="120" y1="222" x2="80" y2="296"/>
-                  <line x1="200" y1="132" x2="280" y2="132" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="200" y1="132" x2="280" y2="132" stroke="#2234c4" stroke-width="3"/>
                   <line x1="200" y1="132" x2="200" y2="222"/><line x1="200" y1="132" x2="280" y2="222"/><line x1="280" y1="132" x2="200" y2="222"/><line x1="280" y1="132" x2="280" y2="222"/><line x1="200" y1="222" x2="280" y2="222"/><line x1="200" y1="222" x2="240" y2="296"/><line x1="280" y1="222" x2="240" y2="296"/>
                 </g>
-                <text x="80" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="80" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#2234c4">iBGP</text>
                 <text x="80" y="214" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
                 <text x="80" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
                 <text x="108" y="301" font-size="13">VLANs</text>
                 <text x="80" y="352" text-anchor="middle" font-weight="700">Site A, AS 65001</text>
-                <text x="240" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="240" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#2234c4">iBGP</text>
                 <text x="240" y="214" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
                 <text x="240" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
                 <text x="268" y="301" font-size="13">VLANs</text>
                 <text x="240" y="352" text-anchor="middle" font-weight="700">Site B, AS 65002</text>
                 <!-- Providers -->
-                <circle cx="90" cy="30" r="22" fill="#1f5eff"/>
+                <circle cx="90" cy="30" r="22" fill="#2234c4"/>
                 <text x="90" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ISP 1</text>
-                <circle cx="230" cy="30" r="22" fill="#1f5eff"/>
+                <circle cx="230" cy="30" r="22" fill="#2234c4"/>
                 <text x="230" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ISP 2</text>
                 <!-- Site A -->
                 <circle cx="40" cy="132" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
@@ -521,8 +523,8 @@ footer{background:var(--wash);color:var(--muted);font-size:14px;padding:8px 0 32
       <h2 class="sh" id="cv-title">Skills and CV</h2>
       <div class="sgrid">
         <div><h3>Skills</h3><ul>
-          <li><b>Networking, solid at CCNA level</b><ul class="tags"><li>VLANs / 802.1Q</li><li>Rapid PVST+</li><li>LACP</li><li>HSRP / VRRP</li><li>OSPF</li><li>Static routing</li><li>NAT</li><li>ACLs</li><li>Port security</li><li>DAI</li><li>Subnetting</li><li>BGP (working knowledge)</li></ul></li>
-          <li><b>Automation and platforms, working knowledge</b><ul class="tags"><li>BFD</li><li>Linux</li><li>Docker</li><li>Git</li><li>Ansible</li><li>Jinja2</li><li>Python</li><li>YAML</li><li>Containerlab</li><li>FRRouting</li><li>Kubernetes (lab)</li><li>Jenkins</li></ul></li>
+          <li><b>Networking</b><ul class="tags"><li>VLANs / 802.1Q</li><li>Rapid PVST+</li><li>LACP</li><li>HSRP / VRRP</li><li>OSPF</li><li>Static routing</li><li>NAT</li><li>ACLs</li><li>Port security</li><li>DAI</li><li>Subnetting</li><li>BFD</li><li>BGP (working knowledge)</li></ul></li>
+          <li><b>Automation and platforms, working knowledge</b><ul class="tags"><li>Linux</li><li>Docker</li><li>Git</li><li>Ansible</li><li>Jinja2</li><li>Python</li><li>YAML</li><li>Containerlab</li><li>FRRouting</li><li>Kubernetes (lab)</li><li>Jenkins</li></ul></li>
           <li><b>Security and monitoring</b><ul class="tags"><li>Segmentation / DMZ</li><li>pfSense</li><li>OPNsense</li><li>Suricata</li><li>Wazuh</li><li>TheHive</li><li>Prometheus</li><li>Grafana</li></ul></li>
         </ul></div>
         <div><h3>Education and certifications</h3><ul>
