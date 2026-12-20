@@ -121,8 +121,10 @@ main h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 20px;lette
 
 <style>
 .feat{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.diagram{background:#fff;border-bottom:1px solid var(--line);padding:16px 12px 6px}
+.diagram{background:#fff;border-bottom:1px solid var(--line);padding:14px clamp(4px,2vw,12px) 8px;container-type:inline-size}
 .diagram svg{display:block;width:100%;height:auto}
+.diagram .d-sm{display:none;max-width:420px;margin:0 auto}
+@container (max-width:589px){.diagram .d-lg{display:none}.diagram .d-sm{display:block}}
 .fbody{padding:28px}
 @media(max-width:600px){.fbody{padding:20px}}
 .fwhen{font-size:13.5px;color:var(--muted);font-weight:600;margin:0 0 6px}
@@ -155,79 +157,132 @@ main h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 20px;lette
   <h2>Featured project</h2>
   <article class="feat">
     <div class="diagram">
-      <svg viewBox="0 0 640 470" role="img" aria-label="Topology: two internet providers, two sites each with two edge routers, two core routers, an access switch and two hosts">
+      <svg class="d-lg" viewBox="0 0 640 484" role="img" aria-label="Topology: two internet providers connected to two sites (AS 65001 and AS 65002). Each site has two edge routers peering over iBGP, two core routers sharing a VRRP gateway, OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.">
+        <g font-family="Geist,Arial,sans-serif" font-size="15" fill="#0d1321">
+                <rect x="14" y="122" width="290" height="350" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
+                <rect x="74" y="162" width="170" height="166" rx="10" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <rect x="336" y="122" width="290" height="350" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
+                <rect x="396" y="162" width="170" height="166" rx="10" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <g stroke="#0d1321" stroke-width="2" fill="none">
+                  <line x1="170" y1="48" x2="100" y2="190"/><line x1="170" y1="48" x2="422" y2="190"/><line x1="470" y1="48" x2="218" y2="190"/><line x1="470" y1="48" x2="540" y2="190"/>
+                  <line x1="100" y1="190" x2="218" y2="190" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="100" y1="190" x2="100" y2="300"/><line x1="100" y1="190" x2="218" y2="300"/><line x1="218" y1="190" x2="100" y2="300"/><line x1="218" y1="190" x2="218" y2="300"/><line x1="100" y1="300" x2="218" y2="300"/>
+                  <line x1="100" y1="300" x2="159" y2="382"/><line x1="218" y1="300" x2="159" y2="382"/><line x1="159" y1="382" x2="104" y2="438"/><line x1="159" y1="382" x2="214" y2="438"/>
+                  <line x1="422" y1="190" x2="540" y2="190" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="422" y1="190" x2="422" y2="300"/><line x1="422" y1="190" x2="540" y2="300"/><line x1="540" y1="190" x2="422" y2="300"/><line x1="540" y1="190" x2="540" y2="300"/><line x1="422" y1="300" x2="540" y2="300"/>
+                  <line x1="422" y1="300" x2="481" y2="382"/><line x1="540" y1="300" x2="481" y2="382"/><line x1="481" y1="382" x2="426" y2="438"/><line x1="481" y1="382" x2="536" y2="438"/>
+                </g>
+                <text x="203" y="151" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">Site A, AS 65001</text>
+                <text x="159" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="159" y="291" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
+                <text x="159" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
+                <text x="192" y="388" font-size="13">VLANs</text>
+                <text x="437" y="151" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">Site B, AS 65002</text>
+                <text x="481" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="481" y="291" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
+                <text x="481" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
+                <text x="514" y="388" font-size="13">VLANs</text>
+                <!-- Providers -->
+                <circle cx="170" cy="48" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
+                <path d="M161 44h18M175 40l4 4-4 4M179 52h-18M165 48l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
+                <text x="195" y="36" font-weight="700">ISP 1</text>
+                <circle cx="470" cy="48" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
+                <path d="M461 44h18M475 40l4 4-4 4M479 52h-18M465 48l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
+                <text x="495" y="36" font-weight="700">ISP 2</text>
+                <!-- Site A: edge and core routers -->
+                <circle cx="100" cy="190" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M91 186h18M105 182l4 4-4 4M109 194h-18M95 190l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="66" y="195" text-anchor="end" font-weight="700">A-E1</text>
+                <circle cx="218" cy="190" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M209 186h18M223 182l4 4-4 4M227 194h-18M213 190l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="252" y="195" font-weight="700">A-E2</text>
+                <circle cx="100" cy="300" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M91 296h18M105 292l4 4-4 4M109 304h-18M95 300l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="66" y="305" text-anchor="end" font-weight="700">A-C1</text>
+                <circle cx="218" cy="300" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M209 296h18M223 292l4 4-4 4M227 304h-18M213 300l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="252" y="305" font-weight="700">A-C2</text>
+                <!-- Site A: access switch and hosts -->
+                <rect x="135" y="369" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M145 378h28M173 386h-28" stroke="#0d1321" stroke-width="2"/>
+                <text x="129" y="387" text-anchor="end" font-weight="700">A-SW</text>
+                <rect x="90" y="427" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="96" y1="449" x2="112" y2="449" stroke="#0d1321" stroke-width="2"/>
+                <text x="104" y="465" text-anchor="middle" font-size="13">h-a10</text>
+                <rect x="200" y="427" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="206" y1="449" x2="222" y2="449" stroke="#0d1321" stroke-width="2"/>
+                <text x="214" y="465" text-anchor="middle" font-size="13">h-a20</text>
+                <!-- Site B: edge and core routers -->
+                <circle cx="422" cy="190" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M413 186h18M427 182l4 4-4 4M431 194h-18M417 190l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="388" y="195" text-anchor="end" font-weight="700">B-E1</text>
+                <circle cx="540" cy="190" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M531 186h18M545 182l4 4-4 4M549 194h-18M535 190l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="574" y="195" font-weight="700">B-E2</text>
+                <circle cx="422" cy="300" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M413 296h18M427 292l4 4-4 4M431 304h-18M417 300l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="388" y="305" text-anchor="end" font-weight="700">B-C1</text>
+                <circle cx="540" cy="300" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M531 296h18M545 292l4 4-4 4M549 304h-18M535 300l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
+                <text x="574" y="305" font-weight="700">B-C2</text>
+                <!-- Site B: access switch and hosts -->
+                <rect x="457" y="369" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <path d="M467 378h28M495 386h-28" stroke="#0d1321" stroke-width="2"/>
+                <text x="451" y="387" text-anchor="end" font-weight="700">B-SW</text>
+                <rect x="412" y="427" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="418" y1="449" x2="434" y2="449" stroke="#0d1321" stroke-width="2"/>
+                <text x="426" y="465" text-anchor="middle" font-size="13">h-b10</text>
+                <rect x="522" y="427" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="528" y1="449" x2="544" y2="449" stroke="#0d1321" stroke-width="2"/>
+                <text x="536" y="465" text-anchor="middle" font-size="13">h-b20</text>
+        </g>
+      </svg>
+      <svg class="d-sm" viewBox="0 0 320 372" role="img" aria-label="Simplified topology: two internet providers connected to two sites (AS 65001 and AS 65002). Each site has two edge routers peering over iBGP, two core routers sharing a VRRP gateway, OSPF between them, and an access switch carrying VLANs.">
         <g font-family="Geist,Arial,sans-serif" font-size="14" fill="#0d1321">
-          <rect x="18" y="125" width="280" height="335" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
-          <rect x="342" y="125" width="280" height="335" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
-          <text x="32" y="148" font-weight="700">Site A, AS 65001</text>
-          <text x="356" y="148" font-weight="700">Site B, AS 65002</text>
-          <g stroke="#0d1321" stroke-width="2" fill="none">
-            <line x1="200" y1="50" x2="90" y2="185"/><line x1="200" y1="50" x2="410" y2="185"/>
-            <line x1="440" y1="50" x2="230" y2="185"/><line x1="440" y1="50" x2="550" y2="185"/>
-            <line x1="90" y1="185" x2="230" y2="185" stroke="#1f5eff" stroke-width="3"/><line x1="410" y1="185" x2="550" y2="185" stroke="#1f5eff" stroke-width="3"/>
-            <line x1="90" y1="185" x2="90" y2="290"/><line x1="90" y1="185" x2="230" y2="290"/><line x1="230" y1="185" x2="90" y2="290"/><line x1="230" y1="185" x2="230" y2="290"/><line x1="90" y1="290" x2="230" y2="290"/>
-            <line x1="410" y1="185" x2="410" y2="290"/><line x1="410" y1="185" x2="550" y2="290"/><line x1="550" y1="185" x2="410" y2="290"/><line x1="550" y1="185" x2="550" y2="290"/><line x1="410" y1="290" x2="550" y2="290"/>
-            <line x1="90" y1="290" x2="160" y2="370"/><line x1="230" y1="290" x2="160" y2="370"/>
-            <line x1="410" y1="290" x2="480" y2="370"/><line x1="550" y1="290" x2="480" y2="370"/>
-            <line x1="160" y1="370" x2="100" y2="430"/><line x1="160" y1="370" x2="220" y2="430"/>
-            <line x1="480" y1="370" x2="420" y2="430"/><line x1="480" y1="370" x2="540" y2="430"/>
-          </g>
-          <g>
-            <!-- Providers -->
-            <circle cx="200" cy="50" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
-            <path d="M191 46h18M205 42l4 4-4 4M209 54h-18M195 50l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
-            <text x="224" y="38" font-weight="700">ISP 1</text>
-            <circle cx="440" cy="50" r="19" fill="#1f5eff" stroke="#1f5eff" stroke-width="2.2"/>
-            <path d="M431 46h18M445 42l4 4-4 4M449 54h-18M435 50l-4 4 4 4" stroke="#fff" stroke-width="2" fill="none"/>
-            <text x="464" y="38" font-weight="700">ISP 2</text>
-            <!-- Edge routers -->
-            <circle cx="90" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M81 181h18M95 177l4 4-4 4M99 189h-18M85 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="65" y="190" text-anchor="end" font-weight="700">A-E1</text>
-            <circle cx="230" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M221 181h18M235 177l4 4-4 4M239 189h-18M225 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="255" y="190" font-weight="700">A-E2</text>
-            <circle cx="410" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M401 181h18M415 177l4 4-4 4M419 189h-18M405 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="385" y="190" text-anchor="end" font-weight="700">B-E1</text>
-            <circle cx="550" cy="185" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M541 181h18M555 177l4 4-4 4M559 189h-18M545 185l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="575" y="190" font-weight="700">B-E2</text>
-            <!-- Core routers -->
-            <circle cx="90" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M81 286h18M95 282l4 4-4 4M99 294h-18M85 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="65" y="295" text-anchor="end" font-weight="700">A-C1</text>
-            <circle cx="230" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M221 286h18M235 282l4 4-4 4M239 294h-18M225 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="255" y="295" font-weight="700">A-C2</text>
-            <circle cx="410" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M401 286h18M415 282l4 4-4 4M419 294h-18M405 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="385" y="295" text-anchor="end" font-weight="700">B-C1</text>
-            <circle cx="550" cy="290" r="19" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M541 286h18M555 282l4 4-4 4M559 294h-18M545 290l-4 4 4 4" stroke="#0d1321" stroke-width="2" fill="none"/>
-            <text x="575" y="295" font-weight="700">B-C2</text>
-            <!-- Access switches -->
-            <rect x="136" y="357" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M146 366h28M174 374h-28" stroke="#0d1321" stroke-width="2"/>
-            <text x="130" y="375" text-anchor="end" font-weight="700">A-SW</text>
-            <rect x="456" y="357" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
-            <path d="M466 366h28M494 374h-28" stroke="#0d1321" stroke-width="2"/>
-            <text x="450" y="375" text-anchor="end" font-weight="700">B-SW</text>
-            <!-- Hosts -->
-            <rect x="86" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="92" y1="441" x2="108" y2="441" stroke="#0d1321" stroke-width="2"/>
-            <text x="100" y="457" text-anchor="middle" font-size="12">h-a10</text>
-            <rect x="206" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="212" y1="441" x2="228" y2="441" stroke="#0d1321" stroke-width="2"/>
-            <text x="220" y="457" text-anchor="middle" font-size="12">h-a20</text>
-            <rect x="406" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="412" y1="441" x2="428" y2="441" stroke="#0d1321" stroke-width="2"/>
-            <text x="420" y="457" text-anchor="middle" font-size="12">h-b10</text>
-            <rect x="526" y="419" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="532" y1="441" x2="548" y2="441" stroke="#0d1321" stroke-width="2"/>
-            <text x="540" y="457" text-anchor="middle" font-size="12">h-b20</text>
-          </g>
-          <text x="160" y="176" text-anchor="middle" font-size="12" fill="#1f5eff" font-weight="700">iBGP</text><text x="480" y="176" text-anchor="middle" font-size="12" fill="#1f5eff" font-weight="700">iBGP</text>
-          <text x="160" y="322" text-anchor="middle" font-size="12">OSPF</text>
-          <text x="480" y="322" text-anchor="middle" font-size="12">OSPF</text>
-          <text x="192" y="375" font-size="12">VRRP, VLANs</text>
-          <text x="516" y="376" font-size="12">VRRP</text>
+                <rect x="4" y="74" width="152" height="294" rx="12" fill="#f3f6fc" stroke="#c9d3e6"/>
+                <rect x="14" y="104" width="132" height="146" rx="9" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <rect x="164" y="74" width="152" height="294" rx="12" fill="#f3f6fc" stroke="#c9d3e6"/>
+                <rect x="174" y="104" width="132" height="146" rx="9" fill="none" stroke="#8a97b0" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <g stroke="#0d1321" stroke-width="2" fill="none">
+                  <line x1="90" y1="30" x2="40" y2="132"/><line x1="90" y1="30" x2="200" y2="132"/><line x1="230" y1="30" x2="120" y2="132"/><line x1="230" y1="30" x2="280" y2="132"/>
+                  <line x1="40" y1="132" x2="120" y2="132" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="40" y1="132" x2="40" y2="222"/><line x1="40" y1="132" x2="120" y2="222"/><line x1="120" y1="132" x2="40" y2="222"/><line x1="120" y1="132" x2="120" y2="222"/><line x1="40" y1="222" x2="120" y2="222"/><line x1="40" y1="222" x2="80" y2="296"/><line x1="120" y1="222" x2="80" y2="296"/>
+                  <line x1="200" y1="132" x2="280" y2="132" stroke="#1f5eff" stroke-width="3"/>
+                  <line x1="200" y1="132" x2="200" y2="222"/><line x1="200" y1="132" x2="280" y2="222"/><line x1="280" y1="132" x2="200" y2="222"/><line x1="280" y1="132" x2="280" y2="222"/><line x1="200" y1="222" x2="280" y2="222"/><line x1="200" y1="222" x2="240" y2="296"/><line x1="280" y1="222" x2="240" y2="296"/>
+                </g>
+                <text x="80" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="80" y="214" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
+                <text x="80" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
+                <text x="108" y="301" font-size="13">VLANs</text>
+                <text x="80" y="352" text-anchor="middle" font-weight="700">Site A, AS 65001</text>
+                <text x="240" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5eff">iBGP</text>
+                <text x="240" y="214" text-anchor="middle" font-size="13" font-weight="700">VRRP</text>
+                <text x="240" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5568" paint-order="stroke" stroke="#f3f6fc" stroke-width="6" stroke-linejoin="round">OSPF</text>
+                <text x="268" y="301" font-size="13">VLANs</text>
+                <text x="240" y="352" text-anchor="middle" font-weight="700">Site B, AS 65002</text>
+                <!-- Providers -->
+                <circle cx="90" cy="30" r="22" fill="#1f5eff"/>
+                <text x="90" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ISP 1</text>
+                <circle cx="230" cy="30" r="22" fill="#1f5eff"/>
+                <text x="230" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ISP 2</text>
+                <!-- Site A -->
+                <circle cx="40" cy="132" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="40" y="137" text-anchor="middle" font-weight="700">E1</text>
+                <circle cx="120" cy="132" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="120" y="137" text-anchor="middle" font-weight="700">E2</text>
+                <circle cx="40" cy="222" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="40" y="227" text-anchor="middle" font-weight="700">C1</text>
+                <circle cx="120" cy="222" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="120" y="227" text-anchor="middle" font-weight="700">C2</text>
+                <rect x="58" y="283" width="44" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="80" y="301" text-anchor="middle" font-size="13" font-weight="700">SW</text>
+                <!-- Site B -->
+                <circle cx="200" cy="132" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="200" y="137" text-anchor="middle" font-weight="700">E1</text>
+                <circle cx="280" cy="132" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="280" y="137" text-anchor="middle" font-weight="700">E2</text>
+                <circle cx="200" cy="222" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="200" y="227" text-anchor="middle" font-weight="700">C1</text>
+                <circle cx="280" cy="222" r="18" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="280" y="227" text-anchor="middle" font-weight="700">C2</text>
+                <rect x="218" y="283" width="44" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+                <text x="240" y="301" text-anchor="middle" font-size="13" font-weight="700">SW</text>
         </g>
       </svg>
     </div>
