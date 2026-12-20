@@ -1,0 +1,17 @@
+# Design decisions
+
+## Current direction (v2, December 2026)
+- Layout: two columns on desktop. Left column is sticky (photo, name, role, one-line pitch, "open to PFE" pill, section nav with active indicator, GitHub/LinkedIn/Email/Download CV). Right column scrolls: About, Featured project, Projects, Experience, CV, Contact. Stacks to one column under 1000px.
+- Inspiration: Brittany Chiang's sticky-sidebar layout; Paco Coursey's mostly-text restraint.
+- Type: Geist (Google Fonts), one family. Headings 750 weight with slight negative tracking.
+- Colour: light `#f6f7f9` background, white surfaces, ink `#0d1321`, muted `#5a6375`, accent blue `#1f5eff`. Dark mode follows the visitor's system (`#0a0e17` background, accent `#7aa2ff`).
+- Signature element: the netops-intent-lab topology diagram (inline SVG, white panel) in the Featured project card.
+- Motion: only a soft cursor-following glow (off on touch and with reduced motion) and nav indicator transitions.
+
+## Open improvements (do these with Claude Code, one at a time)
+1. Self-host the Geist font (download woff2 into `fonts/`) so the site does not depend on Google Fonts.
+2. Add one real screenshot: validator output in the terminal (100 checks passing) or the fault ledger table, under the Featured project stats.
+3. Rewrite the About text in my own words (I write it, Claude only edits grammar).
+4. Add `<meta>` for social previews (og:image is photo.jpg) and a `sitemap.xml` + `robots.txt`.
+5. Consider a short "How I use AI" note in the footer (honest, one sentence).
+6. Run impeccable critique + Lighthouse and fix what they find.

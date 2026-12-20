@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oussema Neffati | Network &amp; Security Engineering Student</title>
+<meta name="claude:search" content="A modern personal portfolio website for a network and security engineering student seeking a final-year internship. A sticky sidebar with name, navigation and links sits beside scrolling sections: about, featured network automation lab with topology diagram, projects, experience, CV with download, skills and contact. Clean light and dark theme with a blue accent, similar to well-known developer portfolio sites.">
+<meta name="description" content="Oussema Neffati, network and security engineering student at ESPRIT, Tunis. Network automation, routing, segmentation and validation. Looking for a 6-month PFE internship from January 2027.">
+<meta property="og:title" content="Oussema Neffati | Network & Security Engineering Student">
+<meta property="og:image" content="https://oussema-neffati.github.io/photo.jpg">
+<meta property="og:description" content="Network automation, routing and security projects. Open to a PFE internship from January 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5eff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3EON%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0a0e17);--surface:light-dark(#fff,#111725);--ink:light-dark(#0d1321,#e7ebf2);--muted:light-dark(#5a6375,#97a1b3);--line:light-dark(#e3e6ec,#1f2738);--accent:light-dark(#1f5eff,#7aa2ff);--soft:light-dark(#e8efff,#16213b);--glow:light-dark(rgba(31,94,255,.07),rgba(122,162,255,.08))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+p{margin:0 0 14px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px at var(--x,30%) var(--y,20%),var(--glow),transparent 80%)}
+.shell{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+@media(max-width:1000px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:88px 0 56px}
+@media(max-width:1000px){aside{position:static;height:auto;padding:56px 0 24px}}
+.avatar{display:block;width:112px;height:112px;border-radius:28px;object-fit:cover;margin-bottom:24px;box-shadow:0 0 0 4px var(--surface),0 0 0 5px var(--line)}
+aside h1{font-size:clamp(40px,5vw,54px);font-weight:750}
+.role{font-size:20px;font-weight:550;margin:12px 0 14px}
+.pitch{color:var(--muted);max-width:36ch}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--accent);font-weight:600;font-size:14.5px}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.toc{list-style:none;padding:0;margin:48px 0 0}
+.toc a{display:flex;align-items:center;gap:14px;padding:8px 0;text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px}
+.toc a::before{content:"";height:1px;width:32px;background:currentColor;transition:width .2s}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a:hover::before,.toc a.on::before{width:64px;height:2px}
+@media(max-width:1000px){.toc{display:none}}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.social a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600;font-size:14.5px;background:var(--surface)}
+.social a:hover{border-color:var(--accent);color:var(--accent)}
+.social svg{width:18px;height:18px}
+.social a.cv{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.social a.cv:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+</style>
+<div id="spot"></div>
+<div class="shell">
+<aside>
+  <div>
+    <img class="avatar" src="photo.jpg" alt="Portrait of Oussema Neffati" width="112" height="112">
+    <h1>Oussema Neffati</h1>
+    <p class="role">Network &amp; Security Engineering Student</p>
+    <p class="pitch">I build redundant, segmented networks as code and test that they behave the way they were designed to.</p>
+    <span class="open"><i></i>Open to a PFE internship, January 2027</span>
+    <ul class="toc" id="toc">
+      <li><a href="#about">About</a></li>
+      <li><a href="#featured">Featured project</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="social">
+    <a href="https://github.com/Oussema-Neffati" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/oussema-neffati-2514b7379/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+    <a href="mailto:Oussema.Neffati@esprit.tn" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    <a class="cv" href="Oussema-Neffati-CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>Download CV</a>
+  </div>
+</aside>
+
+<main>
+<style>
+main section{padding:88px 0 24px}
+@media(max-width:1000px){main section{padding:56px 0 16px}}
+main h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 20px;letter-spacing:0}
+.lead{font-size:clamp(22px,2.4vw,28px);font-weight:600;line-height:1.3;letter-spacing:-.015em;margin-bottom:20px}
+.body{color:var(--muted);max-width:66ch}
+.body strong{color:var(--ink);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.facts b{display:block;font-size:15px}
+.facts span{color:var(--muted);font-size:14.5px}
+</style>
+<section id="about">
+  <h2>About</h2>
+  <p class="lead">Engineering student at ESPRIT in Tunis, focused on secured and automated network infrastructure.</p>
+  <div class="body">
+    <p>I'm in the final year of the engineering cycle, option <strong>Network Infrastructure and Data Security</strong>. My work sits where routing and security meet: segmentation, firewalls and ACLs, redundancy, and checking with code that a network really does what its design says.</p>
+    <p>Before engineering school I trained at the <strong>Military Academy</strong> and served as a lieutenant. That gave me a habit of structured problem-solving, clear documentation and staying calm when something breaks.</p>
+    <p>This summer I interned at <strong>NEXT CONSULT</strong>, a managed security services provider, and since then I've been building lab projects in network automation and validation.</p>
+  </div>
+  <div class="facts">
+    <div><b>Based in Bizerte</b><span>Open to Tunis, Sousse, Sfax or remote</span></div>
+    <div><b>Languages</b><span>Arabic, French (B2), English (B2)</span></div>
+    <div><b>Looking for</b><span>6-month PFE in network infrastructure, automation or security</span></div>
+  </div>
+</section>
+
+<style>
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.diagram{background:#fff;border-bottom:1px solid var(--line);padding:16px 12px 6px}
+.diagram svg{display:block;width:100%;height:auto}
+.fbody{padding:28px}
+@media(max-width:600px){.fbody{padding:20px}}
+.fbody h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
+.q{color:var(--muted);margin-bottom:22px}
+.q strong{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{background:var(--bg);border-radius:14px;padding:14px}
+.stats b{display:block;font-size:clamp(26px,3vw,34px);font-weight:750;letter-spacing:-.03em;line-height:1.1}
+.stats span{font-size:13.5px;color:var(--muted)}
+.cmp h4{margin:0 0 10px;font-size:15px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;align-items:center;gap:12px;margin:8px 0;font-size:14.5px}
+.bar i{height:12px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bar i s{display:block;height:100%;border-radius:99px;background:var(--muted)}
+.bar.v i s{background:var(--accent)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{margin:0 0 8px;font-size:15px}
+.two ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.two li{margin:5px 0}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{background:var(--soft);color:var(--accent);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+.link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:650;color:var(--accent);text-decoration:none;min-height:44px}
+.link:hover{text-decoration:underline}
+</style>
+<section id="featured">
+  <h2>Featured project</h2>
+  <article class="feat">
+    <div class="diagram">
+      <svg viewBox="0 0 640 470" role="img" aria-label="Topology: two internet providers, two sites each with two edge routers, two core routers, an access switch and two hosts">
+        <g font-family="Geist,Arial,sans-serif" font-size="14" fill="#0d1321">
+          <rect x="18" y="125" width="280" height="335" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
+          <rect x="342" y="125" width="280" height="335" rx="14" fill="#f3f6fc" stroke="#c9d3e6"/>
+          <text x="32" y="148" font-weight="700">Site A, AS 65001</text>
+          <text x="356" y="148" font-weight="700">Site B, AS 65002</text>
+          <g stroke="#0d1321" stroke-width="2" fill="none">
+            <line x1="200" y1="50" x2="90" y2="185"/><line x1="200" y1="50" x2="410" y2="185"/>
+            <line x1="440" y1="50" x2="230" y2="185"/><line x1="440" y1="50" x2="550" y2="185"/>
+            <line x1="90" y1="185" x2="230" y2="185" stroke="#1f5eff" stroke-width="3"/><line x1="410" y1="185" x2="550" y2="185" stroke="#1f5eff" stroke-width="3"/>
+            <line x1="90" y1="185" x2="90" y2="290"/><line x1="90" y1="185" x2="230" y2="290"/><line x1="230" y1="185" x2="90" y2="290"/><line x1="230" y1="185" x2="230" y2="290"/><line x1="90" y1="290" x2="230" y2="290"/>
+            <line x1="410" y1="185" x2="410" y2="290"/><line x1="410" y1="185" x2="550" y2="290"/><line x1="550" y1="185" x2="410" y2="290"/><line x1="550" y1="185" x2="550" y2="290"/><line x1="410" y1="290" x2="550" y2="290"/>
+            <line x1="90" y1="290" x2="160" y2="370"/><line x1="230" y1="290" x2="160" y2="370"/>
+            <line x1="410" y1="290" x2="480" y2="370"/><line x1="550" y1="290" x2="480" y2="370"/>
+            <line x1="160" y1="370" x2="100" y2="430"/><line x1="160" y1="370" x2="220" y2="430"/>
+            <line x1="480" y1="370" x2="420" y2="430"/><line x1="480" y1="370" x2="540" y2="430"/>
+          </g>
+          <g id="nodes"></g>
+          <text x="160" y="176" text-anchor="middle" font-size="12" fill="#1f5eff" font-weight="700">iBGP</text><text x="480" y="176" text-anchor="middle" font-size="12" fill="#1f5eff" font-weight="700">iBGP</text>
+          <text x="160" y="322" text-anchor="middle" font-size="12">OSPF</text>
+          <text x="480" y="322" text-anchor="middle" font-size="12">OSPF</text>
+          <text x="192" y="375" font-size="12">VRRP, VLANs</text>
+          <text x="516" y="376" font-size="12">VRRP</text>
+        </g>
+      </svg>
+    </div>
+    <div class="fbody">
+      <h3>netops-intent-lab: a two-site network as code</h3>
+      <p class="q"><strong>The question:</strong> in a redundant network, does automated state validation catch faults that a simple ping test misses? One YAML file describes the intended network; Ansible and Jinja2 generate every router config and the topology, and a deployment only counts as done once a Python validator confirms the live network matches the intent.</p>
+      <div class="stats">
+        <div><b>16</b><span>nodes, Containerlab + FRR</span></div>
+        <div><b>100</b><span>checks in about 12 s</span></div>
+        <div><b>~70 s</b><span>empty to validated network</span></div>
+        <div><b>3</b><span>real design bugs found</span></div>
+      </div>
+      <div class="cmp">
+        <h4>9 injected CCNA-level faults, how many were caught</h4>
+        <div class="bar v"><span>Validator</span><i><s style="width:100%"></s></i><em>9/9</em></div>
+        <div class="bar"><span>Ping only</span><i><s style="width:11.1%"></s></i><em>1/9</em></div>
+      </div>
+      <div class="two">
+        <div><h4>Inside the lab</h4><ul>
+          <li>Two providers (AS 65010, AS 65020), two sites with dual edge and core routers</li>
+          <li>OSPF and BGP with authentication, BFD, eBGP max-prefix, VRRP gateways, 802.1Q VLANs</li>
+          <li>Checks for OSPF, BGP sessions and prefixes, BFD, ECMP paths, VRRP roles and reachability</li>
+        </ul></div>
+        <div><h4>What testing uncovered</h4><ul>
+          <li>A routing loop on WAN link failure, fixed with an edge cross-link</li>
+          <li>VRRP stuck in Initialize because of an IPv6-only option</li>
+          <li>Broken flows via the backup core, fixed by moving the VIP from /24 to /32</li>
+        </ul></div>
+      </div>
+      <p class="note">Known limit: the validator checks control-plane state and pings, not the forwarding path of every flow.</p>
+      <ul class="tags"><li>Containerlab</li><li>FRRouting</li><li>Ansible</li><li>Jinja2</li><li>Python</li><li>OSPF</li><li>BGP</li><li>VRRP</li><li>BFD</li></ul>
+      <a class="link" href="https://github.com/Oussema-Neffati/netops-intent-lab">Repository, design doc and fault ledger</a>
+    </div>
+  </article>
+</section>
+
+<style>
+.plist{display:grid;gap:12px}
+.proj{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:22px;border-radius:18px;border:1px solid transparent;text-decoration:none;transition:background .2s,border-color .2s}
+a.proj:hover{background:var(--surface);border-color:var(--line)}
+a.proj:hover h3{color:var(--accent)}
+@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr);padding:18px 4px}}
+.proj .when{font-size:13.5px;color:var(--muted);font-weight:600;padding-top:3px}
+.proj h3{font-size:18px;margin-bottom:8px;transition:color .2s}
+.proj p{color:var(--muted);font-size:15.5px;margin:0}
+.proj .tags{margin-top:14px}
+</style>
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="plist" id="plist"></div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="plist">
+    <div class="proj">
+      <div class="when">Jul to Aug 2026</div>
+      <div>
+        <h3>Network Engineering Intern, NEXT CONSULT</h3>
+        <p style="margin-bottom:10px">Managed security services provider, Tunis.</p>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:15.5px">
+          <li>Designed a 6-VLAN, 8-subnet multi-site architecture linking a client network to SOC, backup and management zones, with LAN, DMZ and management segmentation.</li>
+          <li>Configured router-on-a-stick, 802.1Q trunking and static routing across 3 routers and 2 switches, plus 3 extended ACLs (13 entries) filtering monitoring, HTTP/S and inter-zone traffic.</li>
+          <li>Validated connectivity, isolation and the ACL policy with structured test cases and hit counters in Packet Tracer.</li>
+        </ul>
+        <ul class="tags"><li>VLANs</li><li>802.1Q</li><li>ACLs</li><li>DMZ</li><li>Packet Tracer</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.cvgrid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:16px;margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 16px 20px;border-left:2px solid var(--line);margin-left:4px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl b{display:block;font-size:15.5px}
+.tl span{display:block;color:var(--muted);font-size:14.5px}
+.skillrow{margin-bottom:16px}
+.skillrow:last-child{margin-bottom:0}
+.skillrow h4{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:500}
+.wide{grid-column:1/-1}
+.dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--ink);color:var(--bg);border-radius:18px;padding:22px 24px;margin-top:12px}
+.dl b{font-size:17px}
+.dl span{display:block;opacity:.7;font-size:14.5px}
+.dl a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--accent);color:#fff;font-weight:650;text-decoration:none}
+.dl a:hover{filter:brightness(1.1)}
+</style>
+<section id="cv">
+  <h2>CV</h2>
+  <div class="cvgrid">
+    <div class="card">
+      <h3>Education</h3>
+      <ul class="tl">
+        <li><b>Engineering degree in IT, ESPRIT</b><span>Network Infrastructure and Data Security (NIDS). Sept 2024 to 2027, Tunis</span></li>
+        <li><b>Bachelor's and master's in military science</b><span>Military Academy, Nabeul. 2017 to 2022</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Certifications</h3>
+      <ul class="tl">
+        <li><b>CCNA 200-301</b><span>Cisco, in preparation</span></li>
+        <li><b>CyberOps Associate</b><span>Cisco Networking Academy, Jan 2026</span></li>
+      </ul>
+    </div>
+    <div class="card wide">
+      <h3>Skills</h3>
+      <div class="skillrow"><h4>Networking, solid at CCNA level</h4><ul class="chips" id="sk1"></ul></div>
+      <div class="skillrow"><h4>Automation and platforms, working knowledge</h4><ul class="chips" id="sk2"></ul></div>
+      <div class="skillrow"><h4>Security and monitoring</h4><ul class="chips" id="sk3"></ul></div>
+    </div>
+  </div>
+  <div class="dl">
+    <div><b>Full CV, one page</b><span>PDF, English, updated November 2026</span></div>
+    <a href="Oussema-Neffati-CV.pdf">Download CV</a>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--accent);color:#fff;border-radius:24px;padding:clamp(28px,5vw,48px);margin-bottom:24px}
+.contact h3{font-size:clamp(28px,3.6vw,40px);font-weight:750;margin-bottom:14px}
+.contact p{opacity:.9;max-width:52ch}
+.contact .mail{display:block;font-size:clamp(18px,2.4vw,24px);font-weight:650;margin:18px 0 22px;color:#fff;overflow-wrap:anywhere}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px}
+.cbtns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:650;text-decoration:none;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.cbtns a:first-child{background:#fff;color:#1f5eff;border-color:#fff}
+.cbtns a:hover{border-color:#fff}
+.contact a:focus-visible{outline-color:#fff}
+footer{color:var(--muted);font-size:14px;padding:24px 0 64px}
+</style>
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+    <h3>Looking for a PFE from January 2027</h3>
+    <p>Six months, in network infrastructure, automation, monitoring or network security. If your team has a subject in that area, I'd be glad to talk.</p>
+    <a class="mail" href="mailto:Oussema.Neffati@esprit.tn">Oussema.Neffati@esprit.tn</a>
+    <div class="cbtns">
+      <a href="https://www.linkedin.com/in/oussema-neffati-2514b7379/">Message on LinkedIn</a>
+      <a href="https://github.com/Oussema-Neffati">See GitHub</a>
+      <a href="Oussema-Neffati-CV.pdf">Download CV</a>
+    </div>
+  </div>
+  <footer>Built and maintained by Oussema Neffati. Last updated December 2026.</footer>
+</section>
+</main>
+</div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const tags = a => `<ul class="tags">${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+
+  const projects = [
+    {w:"Nov 2026", t:"DevSecOps CI/CD pipeline", d:"Jenkins pipeline on Kubernetes with 5 blocking security gates. Fixed 9 critical image vulnerabilities and set up Prometheus and Grafana monitoring. ESPRIT, individual project.", g:["Jenkins","Kubernetes","Gitleaks","SonarQube","Trivy","OWASP ZAP","Grafana"], u:"https://github.com/Oussema-Neffati/devsecops-student-management"},
+    {w:"Sept 2026", t:"CCNA master lab: two-office enterprise", d:"17 devices, 6 VLANs and 7 OSPF routers in Packet Tracer with HSRP, NAT and DAI, plus 8 deliberately injected faults diagnosed and documented.", g:["OSPF","HSRP","NAT","DAI","VLANs"], u:"https://github.com/Oussema-Neffati/ccna-master-lab"},
+    {w:"May 2026", t:"SOC incident response environment", d:"A segmented 4-zone network behind OPNsense and pfSense firewalls, integrating 6 security platforms for monitoring and incident response. ESPRIT.", g:["OPNsense","pfSense","Wazuh","Suricata","TheHive"], u:""}
+  ];
+  document.getElementById("plist").innerHTML = projects.map(p => {
+    const inner = `<div class="when">${esc(p.w)}</div><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${tags(p.g)}</div>`;
+    return p.u ? `<a class="proj" href="${esc(p.u)}">${inner}</a>` : `<div class="proj">${inner}</div>`;
+  }).join("");
+
+  const chips = (id, a) => document.getElementById(id).innerHTML = a.map(t=>`<li>${esc(t)}</li>`).join("");
+  chips("sk1", ["VLANs / 802.1Q","STP","LACP","HSRP / VRRP","OSPF","Static routing","NAT","ACLs","Port security","DAI","Subnetting"]);
+  chips("sk2", ["BGP","BFD","Linux","Docker","Git","Ansible","Jinja2","Python","YAML","Containerlab","FRRouting","Kubernetes (lab)","Jenkins"]);
+  chips("sk3", ["Segmentation / DMZ","pfSense","OPNsense","Suricata","Wazuh","TheHive","Prometheus","Grafana"]);
+
+  const nodes = [
+    ["ISP 1",200,50,"r",1],["ISP 2",440,50,"r",1],
+    ["A-E1",90,185,"r",0,"l"],["A-E2",230,185,"r",0,"rr"],["B-E1",410,185,"r",0,"l"],["B-E2",550,185,"r",0,"rr"],
+    ["A-C1",90,290,"r",0,"l"],["A-C2",230,290,"r",0,"rr"],["B-C1",410,290,"r",0,"l"],["B-C2",550,290,"r",0,"rr"],
+    ["A-SW",160,370,"s"],["B-SW",480,370,"s"],
+    ["h-a10",100,430,"h"],["h-a20",220,430,"h"],["h-b10",420,430,"h"],["h-b20",540,430,"h"]
+  ];
+  const node = ([n,x,y,k,isp,side]) => {
+    if (k==="r") { const f = isp ? "#1f5eff" : "#fff", s = isp ? "#fff" : "#0d1321";
+      return `<circle cx="${x}" cy="${y}" r="19" fill="${f}" stroke="${isp?"#1f5eff":"#0d1321"}" stroke-width="2.2"/>
+      <path d="M${x-9} ${y-4}h18M${x+5} ${y-8}l4 4-4 4M${x+9} ${y+4}h-18M${x-5} ${y}l-4 4 4 4" stroke="${s}" stroke-width="2" fill="none"/>
+      ${side==="l"?`<text x="${x-25}" y="${y+5}" text-anchor="end" font-weight="700">${n}</text>`:side==="rr"?`<text x="${x+25}" y="${y+5}" font-weight="700">${n}</text>`:`<text x="${x+24}" y="${y-12}" font-weight="700">${n}</text>`}`; }
+    if (k==="s") return `<rect x="${x-24}" y="${y-13}" width="48" height="26" rx="4" fill="#fff" stroke="#0d1321" stroke-width="2.2"/>
+      <path d="M${x-14} ${y-4}h28M${x+14} ${y+4}h-28" stroke="#0d1321" stroke-width="2"/>
+      <text x="${x-30}" y="${y+5}" text-anchor="end" font-weight="700">${n}</text>`;
+    return `<rect x="${x-14}" y="${y-11}" width="28" height="18" rx="2" fill="#fff" stroke="#0d1321" stroke-width="2"/><line x1="${x-8}" y1="${y+11}" x2="${x+8}" y2="${y+11}" stroke="#0d1321" stroke-width="2"/>
+      <text x="${x}" y="${y+27}" text-anchor="middle" font-size="12">${n}</text>`;
+  };
+  document.getElementById("nodes").innerHTML = nodes.map(node).join("");
+
+  const links = [...document.querySelectorAll("#toc a")];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), {rootMargin: "-40% 0px -55% 0px"});
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+
+  const spot = document.getElementById("spot");
+  const fine = matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (fine) addEventListener("pointermove", e => { spot.style.setProperty("--x", e.clientX + "px"); spot.style.setProperty("--y", e.clientY + "px"); });
+}
+</script>
+</body>
+</html>
