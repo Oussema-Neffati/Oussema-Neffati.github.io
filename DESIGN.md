@@ -1,7 +1,7 @@
 # Design decisions
 
 ## Current direction (v2, December 2026)
-- Layout: two columns on desktop. Left column is sticky (photo, name, role, one-line pitch, "open to PFE" pill, section nav with active indicator, GitHub/LinkedIn/Email/Download CV). Right column scrolls: About, Featured project, Projects, Experience, CV, Contact. Stacks to one column under 1000px.
+- Layout: two columns on desktop. Left column is sticky (photo, name, role, one-line pitch, "open to PFE" pill, section nav with active indicator, GitHub/LinkedIn/Email/Download CV). Right column scrolls: About, Featured project, Projects, Experience, CV, Contact. Stacks to one column under 1000px. On desktop screens up to 960px tall the sidebar goes compact (72px avatar, tighter nav, the four buttons on one row) so it fits at 1366×700 and 1280×720; if it still does not fit (very short or narrow windows) it scrolls inside itself.
 - Inspiration: Brittany Chiang's sticky-sidebar layout; Paco Coursey's mostly-text restraint.
 - Type: Geist (Google Fonts), one family. Headings 750 weight with slight negative tracking.
 - Colour: light `#f6f7f9` background, white surfaces, ink `#0d1321`, muted `#5a6375`, accent blue `#1f5eff`. Dark mode follows the visitor's system (`#0a0e17` background, accent `#7aa2ff`).
