@@ -169,7 +169,10 @@ footer{background:var(--wash);color:var(--muted);font-size:14px;padding:8px 0 32
   .strip .t{font-size:13px}
 }
 @media (max-width:980px){
-  .focus .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  .focus .wrap{display:flex;flex-direction:column;gap:8px}
+  .focus .wrap > div:first-child{display:contents}
+  .focus .wrap .links{order:3}
+  .focus .wrap > div:last-child{order:2}
   .sgrid{grid-template-columns:minmax(0,1fr)}
   .contact .grid{grid-template-columns:minmax(0,1fr)}
   .hop{grid-template-columns:50px minmax(0,1fr)}
