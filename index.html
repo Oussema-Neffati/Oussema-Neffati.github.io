@@ -81,7 +81,17 @@ aside h1{font-size:clamp(40px,5vw,54px);font-weight:750}
 </aside>
 
 <main>
+<nav class="mnav" aria-label="Sections"><a href="#about">About</a><a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
 <style>
+.mnav{display:none}
+@media(max-width:1000px){
+.mnav{position:sticky;top:0;z-index:2;display:flex;margin:0 -24px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.mnav::-webkit-scrollbar{display:none}
+.mnav a{position:relative;flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:var(--muted);font-weight:600;font-size:14.5px;text-decoration:none}
+.mnav a:hover,.mnav a.on{color:var(--ink)}
+.mnav a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:var(--accent)}
+.mnav a:focus-visible{outline-offset:-6px}
+}
 main section{padding:88px 0 24px}
 @media(max-width:1000px){main section{padding:56px 0 16px}}
 main h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 20px;letter-spacing:0}
@@ -360,9 +370,13 @@ footer{color:var(--muted);font-size:14px;padding:24px 0 64px}
   };
   document.getElementById("nodes").innerHTML = nodes.map(node).join("");
 
-  const links = [...document.querySelectorAll("#toc a")];
+  const links = [...document.querySelectorAll("#toc a, .mnav a")];
+  const mnav = document.querySelector(".mnav");
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    const m = mnav.querySelector("a.on");
+    if (m && mnav.scrollWidth > mnav.clientWidth) mnav.scrollLeft = m.offsetLeft - (mnav.clientWidth - m.offsetWidth) / 2;
   }), {rootMargin: "-40% 0px -55% 0px"});
   document.querySelectorAll("main section").forEach(s => io.observe(s));
 
