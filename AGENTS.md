@@ -17,7 +17,12 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - Quality check: use the Chrome DevTools MCP `lighthouse_audit` on the local preview. Targets: Accessibility ≥ 95, Performance ≥ 90, SEO ≥ 90.
 
 ## Content rules (important)
-- Never invent facts, numbers, skills, dates or testimonials. Every claim must match the CV or the GitHub repos.
+- Never invent facts, numbers, skills, dates or testimonials. Every claim must match the CV, the GitHub repos, or a fact I have confirmed directly (listed below). If something is in none of these, ask me before using it.
+- Facts I have confirmed that are not (or not exactly) in the CV:
+  - Served as a lieutenant for about 1.5 years after the Military Academy.
+  - Mobility: open to Tunis, Sousse, Sfax or remote.
+  - Skills: port security, Git.
+  - netops-intent-lab dates: Oct–Nov 2026.
 - netops-intent-lab numbers are the v2 ones only: 16 nodes, 100 checks in ~12 s, ~70 s deploy, 9/9 faults caught by the validator vs 1/9 for ping-only, 3 real bugs found. Never use v1 numbers (10 nodes, 40 checks, 8/8 vs 4/8, ~25 s).
 - Student tone. No expert claims ("I architect enterprise networks"). Python and Ansible are "working knowledge", not expert.
 - Do not list Zabbix or IPsec as skills. CCNA is "in preparation" until I say I passed.
