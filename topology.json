@@ -316,6 +316,7 @@
   {
    "n": 1,
    "link": "W1",
+   "short": "WAN link W1 shut down (ISP 1 to A-E1)",
    "fault": "WAN link W1 shut down (isp1 eth1, towards a-edge1)",
    "caught_by": [
     "BGP session",
@@ -328,6 +329,7 @@
   {
    "n": 2,
    "link": "A1",
+   "short": "passive-interface on link A1 (A-E1 to A-C1)",
    "fault": "passive-interface on a router-to-router link (a-edge1 eth2, link A1)",
    "caught_by": [
     "OSPF adjacency",
@@ -338,6 +340,7 @@
   {
    "n": 3,
    "link": "A3",
+   "short": "MTU lowered to 1400 on link A3 (A-E2 to A-C1)",
    "fault": "MTU lowered to 1400 on a-edge2 eth2 (link A3, a-core1 keeps its MTU)",
    "caught_by": [
     "OSPF adjacency",
@@ -348,6 +351,7 @@
   {
    "n": 4,
    "link": "B1",
+   "short": "hello interval 5 s on link B1 (B-E1 to B-C1)",
    "fault": "hello interval 5 s on b-edge1 eth2 (link B1, b-core1 keeps 10 s)",
    "caught_by": [
     "OSPF adjacency",
@@ -358,6 +362,7 @@
   {
    "n": 5,
    "link": "B4",
+   "short": "B-C2 puts link B4 in area 1 (B-E2 keeps area 0)",
    "fault": "b-core2 puts link B4 in area 1 (b-edge2 keeps area 0)",
    "caught_by": [
     "OSPF adjacency",
@@ -368,6 +373,7 @@
   {
    "n": 9,
    "link": "A-T1",
+   "short": "A-C1 loses its trunk to A-SW: A-C2 must take over the gateway",
    "fault": "a-core1 loses its trunk to a-sw1: a-core2 must take over the gateway",
    "caught_by": [
     "path count (ECMP)",
