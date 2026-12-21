@@ -326,7 +326,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Buttons.** 50px tall, 10px radius, weight 800, 2px cyan border, an 18px stroked icon. Download CV is filled cyan; Email me is outlined with ink text. Both turn ink with ground-coloured text on hover.
 
-**Logo.** "ON" in Hanken Grotesk 800 at 17px, ink, in a 44px square with a 1.5px rule border (cyan on hover). Its accessible name is "Oussema Neffati, back to top".
+**Logo.** "ON" in Hanken Grotesk 800 at 17px, ink, in a 44px square with a 1.5px rule border (cyan on hover). Its accessible name starts with the visible "ON": "ON (Oussema Neffati), back to top".
 
 **Theme toggle.** 44px tall, 1.5px rule border, sun icon and "Light theme" / "Dark theme". The text always says which theme a click gives. On phones the text is visually hidden, not removed, so the button keeps its name.
 
