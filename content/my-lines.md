@@ -1,6 +1,6 @@
 # My lines
 
-These are Oussema's own lines on the site. Claude wrote the first drafts below; Oussema rewrites them.
+These are Oussema's own lines on the site (Problem lines, the Lieutenant sentence, the contact text, the section headings and the topology caption). Claude wrote the first drafts below; Oussema rewrites them.
 This file is the source: after editing, run `python3 scripts/my-lines.py --write` to copy the text into `index.html`,
 and `python3 scripts/my-lines.py` to check that the two match.
 
@@ -27,3 +27,6 @@ Structured problem-solving, clear documentation and staying calm when something 
 
 ## contact
 I'm looking for a 6-month PFE from January 2027, in network infrastructure, automation, monitoring or network security. If you have a subject in that area, send me a packet.
+
+## topo-caption
+netops-intent-lab, Oct–Nov 2026. The 16-node network I built from one YAML file and broke on purpose, nine times.

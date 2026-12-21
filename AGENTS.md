@@ -13,6 +13,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 
 ## Commands
 - My lines: `python3 scripts/my-lines.py` (check) or `--write` (copy from content/my-lines.md into index.html)
+- Topology drawing: `python3 scripts/topology.py --write` (regenerates the signature SVGs in index.html)
 - Preview locally: `python3 -m http.server 8000` then open http://localhost:8000
 - Anti-slop check: `npx impeccable detect .`
 - Visual check: use the Playwright MCP to screenshot at 375px and 1440px wide, in light and dark mode.
