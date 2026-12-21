@@ -328,19 +328,20 @@ html{scroll-padding-top:84px}
 /* Portrait: 2:3, uncropped, bottom fades into the page */
 .portrait{position:relative;margin:0}
 /* keeps the background network from showing through the faded bottom of the photo */
-.portrait::before{content:"";position:absolute;inset:-6% -10% -8%;background:radial-gradient(closest-side,var(--bg) 78%,transparent)}
-.portrait img{position:relative}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:18px 18px 0 0;
-  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 99%);mask-image:linear-gradient(180deg,#000 62%,transparent 99%)}
+/* cut-out: no card or frame; the sides and the bottom (where the photo is cropped) fade into the page */
+.portrait picture{position:relative;display:block}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:2/3;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 98%),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 72%,transparent 98%),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 .node-tag{position:absolute;left:14px;bottom:6%;padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);
   font:500 13px/1.3 var(--mono);color:var(--ink);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.node-tag .av{color:var(--cyan)}
 
-/* Background: the lab topology across the whole hero, faint; packets move, nothing else */
-.hmesh{position:absolute;inset:0;z-index:0;color:var(--cyan);pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent)}
+/* Background: the lab topology around and behind the portrait, faint; packets move, nothing else.
+   It sits behind the cut-out (z-index -2) and behind the text's clear zone (-1); it fades out toward the text. */
+.hmesh{position:absolute;inset:0 -30% 0 -100%;z-index:-2;color:var(--cyan);pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 50%),linear-gradient(180deg,transparent 26%,#000 37%,#000 68%,transparent 76%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 50%),linear-gradient(180deg,transparent 26%,#000 37%,#000 68%,transparent 76%);mask-composite:intersect}
 .hmesh svg,.hmesh canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hmesh .tall{display:none}
 .hmesh .l line{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-link) * 100%),var(--bg));stroke-width:1}
 .hmesh .n circle,.hmesh .n rect{fill:var(--bg)}
 .hmesh .n{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-icon) * 100%),var(--bg));stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -368,11 +369,10 @@ html{scroll-padding-top:84px}
   .headline{font-size:clamp(34px,10vw,44px);margin:24px 0 16px}
   .hero .sub{font-size:18px}
   .portrait{width:min(82%,340px);justify-self:center}
-  .hmesh .wide{display:none}.hmesh .tall{display:block}
+  .hmesh{inset:0 -14%;-webkit-mask-image:linear-gradient(180deg,transparent 26%,#000 37%,#000 68%,transparent 76%);mask-image:linear-gradient(180deg,transparent 26%,#000 37%,#000 68%,transparent 76%)}
   .btn{flex:1 1 0;justify-content:center;padding:0 12px;white-space:nowrap}
 }
 @media (min-width:900px){.headline{font-size:clamp(36px,3.5vw,50px)}.headline .ln{white-space:nowrap}}
-@media (max-width:899px){.node-tag .av{display:block}.node-tag .dt{display:none}}
 </style>
 </head>
 <body>
@@ -388,102 +388,6 @@ html{scroll-padding-top:84px}
 </header>
 <main>
   <section class="hero" id="top" aria-labelledby="hero-name">
-    <div class="hmesh" aria-hidden="true">
-<svg class="snap wide" focusable="false"><defs>
-<g id="hm-wide-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-wide-isp"><circle r="12.5" stroke-width=".9" style="fill:none"/><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-wide-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" style="fill:var(--bg)"/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-wide-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
-</defs><g class="l">
-<line x1="51.5%" y1="17.0%" x2="39.64%" y2="17.0%"/>
-<line x1="51.5%" y1="86.0%" x2="39.64%" y2="86.0%"/>
-<line x1="51.5%" y1="17.0%" x2="63.36%" y2="17.0%"/>
-<line x1="51.5%" y1="86.0%" x2="63.36%" y2="86.0%"/>
-<line x1="39.64%" y1="17.0%" x2="27.37%" y2="17.0%"/>
-<line x1="39.64%" y1="17.0%" x2="27.37%" y2="86.0%"/>
-<line x1="39.64%" y1="86.0%" x2="27.37%" y2="17.0%"/>
-<line x1="39.64%" y1="86.0%" x2="27.37%" y2="86.0%"/>
-<line x1="39.64%" y1="17.0%" x2="39.64%" y2="86.0%"/>
-<line x1="27.37%" y1="17.0%" x2="16.74%" y2="51.5%"/>
-<line x1="27.37%" y1="86.0%" x2="16.74%" y2="51.5%"/>
-<line x1="16.74%" y1="51.5%" x2="7.5%" y2="23.9%"/>
-<line x1="16.74%" y1="51.5%" x2="7.5%" y2="79.1%"/>
-<line x1="63.36%" y1="17.0%" x2="75.63%" y2="17.0%"/>
-<line x1="63.36%" y1="17.0%" x2="75.63%" y2="86.0%"/>
-<line x1="63.36%" y1="86.0%" x2="75.63%" y2="17.0%"/>
-<line x1="63.36%" y1="86.0%" x2="75.63%" y2="86.0%"/>
-<line x1="63.36%" y1="17.0%" x2="63.36%" y2="86.0%"/>
-<line x1="75.63%" y1="17.0%" x2="86.26%" y2="51.5%"/>
-<line x1="75.63%" y1="86.0%" x2="86.26%" y2="51.5%"/>
-<line x1="86.26%" y1="51.5%" x2="95.5%" y2="23.9%"/>
-<line x1="86.26%" y1="51.5%" x2="95.5%" y2="79.1%"/>
-</g><g class="n">
-<use href="#hm-wide-isp" x="51.5%" y="17.0%"/>
-<use href="#hm-wide-isp" x="51.5%" y="86.0%"/>
-<use href="#hm-wide-rtr" x="39.64%" y="17.0%"/>
-<use href="#hm-wide-rtr" x="39.64%" y="86.0%"/>
-<use href="#hm-wide-rtr" x="27.37%" y="17.0%"/>
-<use href="#hm-wide-rtr" x="27.37%" y="86.0%"/>
-<use href="#hm-wide-sw" x="16.74%" y="51.5%"/>
-<use href="#hm-wide-host" x="7.5%" y="23.9%"/>
-<use href="#hm-wide-host" x="7.5%" y="79.1%"/>
-<use href="#hm-wide-rtr" x="63.36%" y="17.0%"/>
-<use href="#hm-wide-rtr" x="63.36%" y="86.0%"/>
-<use href="#hm-wide-rtr" x="75.63%" y="17.0%"/>
-<use href="#hm-wide-rtr" x="75.63%" y="86.0%"/>
-<use href="#hm-wide-sw" x="86.26%" y="51.5%"/>
-<use href="#hm-wide-host" x="95.5%" y="23.9%"/>
-<use href="#hm-wide-host" x="95.5%" y="79.1%"/>
-</g></svg>
-<svg class="snap tall" focusable="false"><defs>
-<g id="hm-tall-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-tall-isp"><circle r="12.5" stroke-width=".9" style="fill:none"/><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-tall-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" style="fill:var(--bg)"/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-tall-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
-</defs><g class="l">
-<line x1="10.0%" y1="50.0%" x2="10.0%" y2="38.08%"/>
-<line x1="90.0%" y1="50.0%" x2="90.0%" y2="38.08%"/>
-<line x1="10.0%" y1="50.0%" x2="10.0%" y2="61.92%"/>
-<line x1="90.0%" y1="50.0%" x2="90.0%" y2="61.92%"/>
-<line x1="10.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
-<line x1="10.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
-<line x1="90.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
-<line x1="90.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
-<line x1="10.0%" y1="38.08%" x2="90.0%" y2="38.08%"/>
-<line x1="10.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
-<line x1="90.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
-<line x1="50.0%" y1="13.94%" x2="16.86%" y2="5.0%"/>
-<line x1="50.0%" y1="13.94%" x2="83.14%" y2="5.0%"/>
-<line x1="10.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
-<line x1="10.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
-<line x1="90.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
-<line x1="90.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
-<line x1="10.0%" y1="61.92%" x2="90.0%" y2="61.92%"/>
-<line x1="10.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
-<line x1="90.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
-<line x1="50.0%" y1="86.06%" x2="16.86%" y2="95.0%"/>
-<line x1="50.0%" y1="86.06%" x2="83.14%" y2="95.0%"/>
-</g><g class="n">
-<use href="#hm-tall-isp" x="10.0%" y="50.0%"/>
-<use href="#hm-tall-isp" x="90.0%" y="50.0%"/>
-<use href="#hm-tall-rtr" x="10.0%" y="38.08%"/>
-<use href="#hm-tall-rtr" x="90.0%" y="38.08%"/>
-<use href="#hm-tall-rtr" x="10.0%" y="24.67%"/>
-<use href="#hm-tall-rtr" x="90.0%" y="24.67%"/>
-<use href="#hm-tall-sw" x="50.0%" y="13.94%"/>
-<use href="#hm-tall-host" x="16.86%" y="5.0%"/>
-<use href="#hm-tall-host" x="83.14%" y="5.0%"/>
-<use href="#hm-tall-rtr" x="10.0%" y="61.92%"/>
-<use href="#hm-tall-rtr" x="90.0%" y="61.92%"/>
-<use href="#hm-tall-rtr" x="10.0%" y="75.33%"/>
-<use href="#hm-tall-rtr" x="90.0%" y="75.33%"/>
-<use href="#hm-tall-sw" x="50.0%" y="86.06%"/>
-<use href="#hm-tall-host" x="16.86%" y="95.0%"/>
-<use href="#hm-tall-host" x="83.14%" y="95.0%"/>
-</g></svg>
-<canvas class="hmesh-static"></canvas><canvas class="hmesh-live"></canvas>
-<span class="probe"><i class="c"></i><i class="b"></i></span>
-    </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1 id="hero-name">Oussema Neffati</h1>
@@ -497,8 +401,64 @@ html{scroll-padding-top:84px}
         </div>
       </div>
       <figure class="portrait">
-        <img src="portrait-900.jpg" srcset="portrait-900.jpg 600w, portrait.jpg 1000w" sizes="(min-width: 900px) clamp(290px, 29vw, 400px), min(82vw, 340px)" width="600" height="900" alt="Portrait of Oussema Neffati" fetchpriority="high">
-        <figcaption class="node-tag">Node-00 · Bizerte<span class="dt"> · </span><span class="av">Available Jan 2027</span></figcaption>
+        <div class="hmesh" aria-hidden="true" data-box="0.04 0.96 0.4 0.64">
+<!-- hero-mesh:start -->
+<svg class="snap" focusable="false"><defs>
+<g id="hm-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-isp"><circle r="12.5" stroke-width=".9" style="fill:none"/><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" style="fill:var(--bg)"/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
+</defs><g class="l">
+<line x1="50.0%" y1="40.0%" x2="37.6%" y2="40.0%"/>
+<line x1="50.0%" y1="64.0%" x2="37.6%" y2="64.0%"/>
+<line x1="50.0%" y1="40.0%" x2="62.4%" y2="40.0%"/>
+<line x1="50.0%" y1="64.0%" x2="62.4%" y2="64.0%"/>
+<line x1="37.6%" y1="40.0%" x2="24.78%" y2="40.0%"/>
+<line x1="37.6%" y1="40.0%" x2="24.78%" y2="64.0%"/>
+<line x1="37.6%" y1="64.0%" x2="24.78%" y2="40.0%"/>
+<line x1="37.6%" y1="64.0%" x2="24.78%" y2="64.0%"/>
+<line x1="37.6%" y1="40.0%" x2="37.6%" y2="64.0%"/>
+<line x1="24.78%" y1="40.0%" x2="13.66%" y2="52.0%"/>
+<line x1="24.78%" y1="64.0%" x2="13.66%" y2="52.0%"/>
+<line x1="13.66%" y1="52.0%" x2="4.0%" y2="42.4%"/>
+<line x1="13.66%" y1="52.0%" x2="4.0%" y2="61.6%"/>
+<line x1="62.4%" y1="40.0%" x2="75.22%" y2="40.0%"/>
+<line x1="62.4%" y1="40.0%" x2="75.22%" y2="64.0%"/>
+<line x1="62.4%" y1="64.0%" x2="75.22%" y2="40.0%"/>
+<line x1="62.4%" y1="64.0%" x2="75.22%" y2="64.0%"/>
+<line x1="62.4%" y1="40.0%" x2="62.4%" y2="64.0%"/>
+<line x1="75.22%" y1="40.0%" x2="86.34%" y2="52.0%"/>
+<line x1="75.22%" y1="64.0%" x2="86.34%" y2="52.0%"/>
+<line x1="86.34%" y1="52.0%" x2="96.0%" y2="42.4%"/>
+<line x1="86.34%" y1="52.0%" x2="96.0%" y2="61.6%"/>
+</g><g class="n">
+<use href="#hm-isp" x="50.0%" y="40.0%"/>
+<use href="#hm-isp" x="50.0%" y="64.0%"/>
+<use href="#hm-rtr" x="37.6%" y="40.0%"/>
+<use href="#hm-rtr" x="37.6%" y="64.0%"/>
+<use href="#hm-rtr" x="24.78%" y="40.0%"/>
+<use href="#hm-rtr" x="24.78%" y="64.0%"/>
+<use href="#hm-sw" x="13.66%" y="52.0%"/>
+<use href="#hm-host" x="4.0%" y="42.4%"/>
+<use href="#hm-host" x="4.0%" y="61.6%"/>
+<use href="#hm-rtr" x="62.4%" y="40.0%"/>
+<use href="#hm-rtr" x="62.4%" y="64.0%"/>
+<use href="#hm-rtr" x="75.22%" y="40.0%"/>
+<use href="#hm-rtr" x="75.22%" y="64.0%"/>
+<use href="#hm-sw" x="86.34%" y="52.0%"/>
+<use href="#hm-host" x="96.0%" y="42.4%"/>
+<use href="#hm-host" x="96.0%" y="61.6%"/>
+</g></svg>
+<!-- hero-mesh:end -->
+<canvas class="hmesh-static"></canvas><canvas class="hmesh-live"></canvas>
+<span class="probe"><i class="c"></i><i class="b"></i></span>
+        </div>
+        <picture>
+          <source type="image/webp" media="(min-width: 900px)" srcset="portrait-cut-1000.webp">
+          <source type="image/webp" srcset="portrait-cut-600.webp">
+          <img src="portrait-cut-1000.png" width="1000" height="1500" alt="Portrait of Oussema Neffati" fetchpriority="high">
+        </picture>
+        <figcaption class="node-tag">Node-00 · Bizerte</figcaption>
       </figure>
     </div>
   </section>
@@ -1100,7 +1060,6 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   const lowPower = !!((c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
   const DPR = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
   const FRAME = touch ? 1000 / 30 - 2 : 0;              // 30 fps cap on phones
-  const wideMQ = matchMedia('(min-width: 900px)');
   const N = {}; data.nodes.forEach(n => N[n.id] = n);
   const ROUTER = { isp: 1, edge: 1, core: 1 };
   // Same icons and the same 0-1 placement as the SVG snapshot written by the build.
@@ -1109,10 +1068,9 @@ document.addEventListener('visibilitychange', () => Stage.decide());
     sw: new Path2D('M-7 -2h14M7 2.5h-14'),
     stand: new Path2D('M-4 8h8')
   };
-  const BOX = { wide: [.075, .955, .17, .86], tall: [.1, .9, .05, .95] };
-  const span = k => { const q = data.nodes.map(n => k === 'tall' ? n.tall : n), xs = q.map(v => v.x), ys = q.map(v => v.y);
-                      return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; };
-  const SPAN = { wide: span('wide'), tall: span('tall') };
+  const BOX = mesh.dataset.box.split(' ').map(Number);        // written by scripts/topology.py
+  const xs = data.nodes.map(n => n.x), ys = data.nodes.map(n => n.y);
+  const SPAN = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
 
   let W = 0, H = 0, P = {}, col = {}, mouse = null;
 
@@ -1124,11 +1082,11 @@ document.addEventListener('visibilitychange', () => Stage.decide());
     col = { cyan: `rgb(${cy})`, bg: `rgb(${bg})`, line: mixCol(cy, bg, +cs.getPropertyValue('--hm-link')), icon: mixCol(cy, bg, iconK), cy, bgv: bg, iconK };
   }
   function layout() {
-    const r = mesh.getBoundingClientRect(), k = wideMQ.matches ? 'wide' : 'tall';
+    const r = mesh.getBoundingClientRect();
     W = r.width; H = r.height;
-    const [X0, X1, Y0, Y1] = BOX[k], [x0, x1, y0, y1] = SPAN[k];
-    data.nodes.forEach(n => { const q = k === 'tall' ? n.tall : n;
-      P[n.id] = [(X0 + (q.x - x0) / (x1 - x0) * (X1 - X0)) * W, (Y0 + (q.y - y0) / (y1 - y0) * (Y1 - Y0)) * H]; });
+    const [X0, X1, Y0, Y1] = BOX, [x0, x1, y0, y1] = SPAN;
+    data.nodes.forEach(q => {
+      P[q.id] = [(X0 + (q.x - x0) / (x1 - x0) * (X1 - X0)) * W, (Y0 + (q.y - y0) / (y1 - y0) * (Y1 - Y0)) * H]; });
     for (const cv of [cvS, cvL]) { cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
   }
 
