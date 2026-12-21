@@ -442,9 +442,13 @@
         "displayName": "Node tag",
         "purpose": "Photo tag \"NODE-00 · BIZERTE\", uppercase; the only all-caps text."
       },
-      "hop-counter": {
-        "displayName": "Hop counter",
-        "purpose": "\"HOP n/6 · section\"; in the top bar, or vertical at the end of the rail at 1320px+ and 640px+ tall."
+      "delivery-counter": {
+        "displayName": "Delivery counter",
+        "purpose": "Scroll percentage, 0% to 100%, in cyan: large (900, 32px to 56px, sized to the margin) with \"[delivered]\" under it, fixed in the right margin from 1440px."
+      },
+      "delivery-counter-compact": {
+        "displayName": "Delivery counter, compact",
+        "purpose": "\"74%\" (800, 15px, cyan) in the top bar below 1440px."
       },
       "caption-figure": {
         "displayName": "Caption figure",
@@ -460,7 +464,7 @@
       {
         "name": "motion-switch",
         "value": "html.motion (head script: on unless prefers-reduced-motion, or localStorage 'motion' = on/off)",
-        "purpose": "One switch. Without the class every animation and transition is off: the drawing is complete, the hero shows its still network, the ticker stands still, numbers show final values, sections are visible, rail and hop counter hidden, smooth scroll off."
+        "purpose": "One switch. Without the class every animation and transition is off: the drawing is complete, the hero shows its still network, the ticker stands still, numbers show final values, sections are visible, rail and delivery counter hidden, smooth scroll off."
       },
       {
         "name": "reduced-motion",
@@ -513,9 +517,9 @@
         "purpose": "9/9 and the facts (16, 100, ~70 s); screen readers get final values from visually hidden text."
       },
       {
-        "name": "rail-and-hop-counter",
-        "value": "scroll-linked; a section is reached when its top passes 40% of the window height",
-        "purpose": "Rail packet and markers (1320px+) and the HOP n/6 counter; aria-hidden."
+        "name": "rail-and-delivery-counter",
+        "value": "scroll-linked; percentage = scroll position / scrollable height; a section is reached when its top passes 40% of the window height",
+        "purpose": "Rail packet and hop markers (1320px+) and the 0-100% delivery counter; aria-hidden."
       },
       {
         "name": "stacking-case-cards",
@@ -570,9 +574,9 @@
         "purpose": "Scroll rail with hop markers (with motion)."
       },
       {
-        "name": "rail-counter",
-        "value": "min-width: 1320px and min-height: 640px",
-        "purpose": "Hop counter leaves the top bar and continues the rail downward."
+        "name": "margin-counter",
+        "value": "min-width: 1440px",
+        "purpose": "The delivery counter leaves the top bar for the empty right margin (large number with [delivered])."
       },
       {
         "name": "max-width",
@@ -654,9 +658,9 @@
       "name": "Hero background network",
       "kind": "custom",
       "refersTo": "hero-network",
-      "description": "The lab network, faint, across the whole hero (links 24% cyan, icons 52%; 30%/58% light), densest behind the portrait's shoulders, masked toward the left edge. Still SVG from scripts/topology.py, then a canvas with moving packets. Excerpt: a few links and the shared icons.",
+      "description": "The lab network, faint (links 24% cyan, icons 52%; 30%/58% light), framing the whole hero: routers in a row along the top and bottom, hosts in the four corners (the lab's tall layout on phones). It passes behind the cut-out; the clear zone keeps it from under the text. Still SVG from scripts/topology.py, then a canvas with moving packets. Excerpt: a few links and the shared icons.",
       "html": "<div class=\"ds-stage\"><div class=\"ds-hmesh\"><svg viewBox=\"0 0 400 120\" aria-hidden=\"true\"><defs><g id=\"ds-hm-rtr\"><circle r=\"9\" fill=\"#000\"/><path d=\"M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5\" stroke-width=\"1.2\" fill=\"none\"/></g><g id=\"ds-hm-isp\"><circle r=\"12.5\" stroke-width=\".9\" fill=\"none\"/><circle r=\"9\" fill=\"#000\"/><path d=\"M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5\" stroke-width=\"1.2\" fill=\"none\"/></g><g id=\"ds-hm-sw\"><rect x=\"-12\" y=\"-7\" width=\"24\" height=\"14\" rx=\"3\" fill=\"#000\"/><path d=\"M-7 -2h14M7 2.5h-14\" stroke-width=\"1.2\" fill=\"none\"/></g></defs><g class=\"ds-l\"><line x1=\"40\" y1=\"60\" x2=\"130\" y2=\"30\"/><line x1=\"40\" y1=\"60\" x2=\"130\" y2=\"90\"/><line x1=\"130\" y1=\"30\" x2=\"230\" y2=\"30\"/><line x1=\"130\" y1=\"90\" x2=\"230\" y2=\"90\"/><line x1=\"130\" y1=\"30\" x2=\"230\" y2=\"90\"/><line x1=\"230\" y1=\"30\" x2=\"330\" y2=\"30\"/><line x1=\"230\" y1=\"90\" x2=\"330\" y2=\"90\"/></g><g class=\"ds-n\"><use href=\"#ds-hm-sw\" x=\"40\" y=\"60\"/><use href=\"#ds-hm-rtr\" x=\"130\" y=\"30\"/><use href=\"#ds-hm-rtr\" x=\"130\" y=\"90\"/><use href=\"#ds-hm-rtr\" x=\"230\" y=\"30\"/><use href=\"#ds-hm-rtr\" x=\"230\" y=\"90\"/><use href=\"#ds-hm-isp\" x=\"330\" y=\"30\"/><use href=\"#ds-hm-isp\" x=\"330\" y=\"90\"/></g></svg></div></div>",
-      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-hmesh{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 62%)}.ds-hmesh svg{display:block;width:100%;height:auto}.ds-l line{stroke:color-mix(in srgb,#3fcbe2 24%,#000);stroke-width:1}.ds-n{stroke:color-mix(in srgb,#3fcbe2 52%,#000);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}"
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-hmesh svg{display:block;width:100%;height:auto}.ds-l line{stroke:color-mix(in srgb,#3fcbe2 24%,#000);stroke-width:1}.ds-n{stroke:color-mix(in srgb,#3fcbe2 52%,#000);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}"
     },
     {
       "name": "Topology drawing (signature)",
@@ -667,12 +671,12 @@
       "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-topo{margin:0}.ds-topo svg{display:block;width:100%;height:auto;color:#3fcbe2}.ds-area{fill:none;stroke:#272b32;stroke-width:1.5}.ds-ospf{fill:none;stroke:#a4abb6;stroke-width:1.2;stroke-dasharray:5 5;opacity:.7}.ds-links line{stroke:currentColor;stroke-width:2}.ds-links .ds-ibgp{stroke-width:3.5}.ds-nodes circle{fill:#000;stroke:currentColor;stroke-width:2.2}.ds-topo figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 36px;margin-top:28px;padding-top:22px;border-top:1px solid #272b32}.ds-big{font-size:22px;font-weight:800}.ds-big b{font-size:44px;font-weight:900;letter-spacing:-.02em;color:#3fcbe2;margin-right:10px}.ds-weak b{color:#a4abb6}"
     },
     {
-      "name": "Hop counter and rail",
+      "name": "Delivery counter and rail",
       "kind": "nav",
-      "refersTo": "hop-counter",
-      "description": "Six hops, one per section; reads \"HOP n/6 · section\" and ends cyan on \"HOP 6/6 · Next hop: your team ✓\". aria-hidden, hidden without motion. At 1320px+ a 2px rule rail with hop markers and a cyan packet runs down the left edge and the counter continues it vertically.",
-      "html": "<div class=\"ds-stage\"><div class=\"ds-row\"><div class=\"ds-rail\"><span class=\"ds-hop ds-on\" style=\"top:0%\"></span><span class=\"ds-hop ds-on\" style=\"top:30%\"></span><span class=\"ds-hop\" style=\"top:60%\"></span><span class=\"ds-dot\" style=\"top:40%\"></span></div><div class=\"ds-vc\" aria-hidden=\"true\">HOP <b>2</b>/6 · <i>Case studies</i></div><div class=\"ds-vc ds-done\" aria-hidden=\"true\">HOP <b>6</b>/6 · <i>Next hop: your team</i> ✓</div></div></div>",
-      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-row{display:flex;gap:24px;align-items:center}.ds-rail{position:relative;width:2px;height:140px;background:#272b32}.ds-hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#000;border:2px solid #272b32}.ds-hop.ds-on{border-color:#3fcbe2}.ds-dot{position:absolute;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#3fcbe2}.ds-vc{font:500 13px/44px 'Martian Mono',ui-monospace,monospace;color:#a4abb6;white-space:nowrap;font-variant-numeric:tabular-nums}.ds-vc b,.ds-vc i{color:#e7e9ec;font-weight:500;font-style:normal}.ds-vc.ds-done,.ds-vc.ds-done b,.ds-vc.ds-done i{color:#3fcbe2}"
+      "refersTo": "delivery-counter",
+      "description": "Counter: \"0%\" to \"100%\" of the page scrolled, cyan, with \"[delivered]\" under it, fixed at the bottom right in the empty margin from 1440px; a compact \"74%\" in the top bar below that. Rail (1320px+): a 2px rule line from below the top bar to the bottom of the screen, a cyan packet that moves with the scroll and a hop marker per section. Both aria-hidden and hidden without motion.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-row\"><div class=\"ds-rail\"><span class=\"ds-hop ds-on\" style=\"top:6%\"></span><span class=\"ds-hop ds-on\" style=\"top:30%\"></span><span class=\"ds-hop\" style=\"top:60%\"></span><span class=\"ds-dot\" style=\"top:40%\"></span></div><div class=\"ds-vc\" aria-hidden=\"true\"><b>74%</b><span>[delivered]</span></div></div></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-row{display:flex;gap:24px;align-items:center}.ds-rail{position:relative;width:2px;height:140px;background:#272b32}.ds-hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#000;border:2px solid #272b32}.ds-hop.ds-on{border-color:#3fcbe2}.ds-dot{position:absolute;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#3fcbe2}.ds-vc{margin-left:auto;text-align:right;color:#3fcbe2;line-height:1;font-variant-numeric:tabular-nums}.ds-vc b{display:block;font-size:56px;font-weight:900;letter-spacing:-.02em}.ds-vc span{display:block;margin-top:6px;font-size:13px;font-weight:500;color:#a4abb6}"
     },
     {
       "name": "Ticker",
@@ -728,7 +732,7 @@
     "overview": "**Creative North Star: \"Proof first\"**\n\nA recruiter should leave with one sentence: ping says a network is up, Oussema's validator says whether it is right (9 of 9 injected faults caught, ping caught 1). The hero says it as a point-of-view headline, with Oussema standing in front of a faint copy of the lab network. Right under it, the same network is drawn in full, in cyan, with 9/9 and 1/9 as its caption. Then the evidence: five case studies that each end in a measured outcome, experience, skills, and certifications that can be checked.",
     "keyCharacteristics": [
       "Black ground (graphite for raised surfaces), one cyan accent, dark by default.",
-      "A sticky top bar: initials, hop counter, Motion and theme buttons.",
+      "A sticky top bar: initials, the delivery counter (below 1440px), Motion and theme buttons.",
       "Hero: name, role, availability label, headline, sub-line, Download CV and Email me; the cut-out portrait on the right, the lab network faint behind it.",
       "A slow, pausable ticker of certifications and key skills under the hero.",
       "The signature: the netops-intent-lab topology as a full-width cyan line drawing.",
