@@ -136,10 +136,16 @@ typography:
     fontSize: "13px"
     fontWeight: 500
     letterSpacing: "0.02em"
-  hop-counter:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "13px"
-    fontWeight: 500
+  delivery-counter:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "clamp(32px, calc((100vw - 1295px) / 4.8), 56px)"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  delivery-counter-compact:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 800
   caption-figure:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "44px"
@@ -238,7 +244,7 @@ A recruiter should leave with one sentence: ping says a network is up, Oussema's
 
 **Key characteristics:**
 - Black ground (graphite for raised surfaces), one cyan accent, dark by default.
-- A sticky top bar: initials, hop counter, Motion and theme buttons.
+- A sticky top bar: initials, the delivery counter (below 1440px), Motion and theme buttons.
 - Hero: name, role, availability label, headline, sub-line, Download CV and Email me; the cut-out portrait on the right, the lab network faint behind it.
 - A slow, pausable ticker of certifications and key skills under the hero.
 - The signature: the netops-intent-lab topology as a full-width cyan line drawing.
@@ -271,7 +277,7 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 **Sans:** Hanken Grotesk (variable, 100 to 900), self-hosted in `fonts/` as WOFF2 (latin and latin-ext), `font-display: swap`, with a metric-matched "Hanken Fallback" so the swap does not shift the layout.
 
-**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the case IDs (CS-01 to CS-05), the five section labels, the photo tag (NODE-00 · BIZERTE) and the hop counter. Nothing else is mono.
+**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the case IDs (CS-01 to CS-05), the five section labels and the photo tag (NODE-00 · BIZERTE). Nothing else is mono.
 
 ### Hierarchy
 - **Headline** (900, `clamp(36px, 3.5vw, 50px)`, line-height 1.04, -0.03em; each sentence on its own line, never wrapping on desktop; `clamp(34px, 10vw, 44px)` and free wrap on phones). It is the largest text on the page: "Ping says it's up. / That doesn't mean it's right." An h2.
@@ -287,14 +293,15 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 - **Outcome line** (800, 20px; 24px for CS-01; 18px on phones).
 - **Body** (400, 17px, line-height 1.6; 16px on phones), at most 60 to 70ch wide.
 - **Meta** (15px) and **small meta** (14px): dates, issuers, the ticker, the footer.
-- **Mono tags**: case IDs (14px in the case rows), the photo tag (13px, uppercase, +0.02em) and the hop counter (13px).
+- **Mono tags**: case IDs (14px in the case rows) and the photo tag (13px, uppercase, +0.02em).
+- **Delivery counter** (900, cyan, tabular figures): `clamp(32px, calc((100vw - 1295px) / 4.8), 56px)` in the margin, with "[delivered]" under it (500, 13px, muted); 800, 15px in the top bar.
 - **Drawing labels** (in SVG units): node names 17 (wide) and 14 (tall); protocol labels 16 and 13; they render at 11px or more at every width.
 
 ## Layout
 
 One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px vertical padding (48px on phones) and a 1px rule on top. Order: top bar, hero, ticker, topology, 01 Case studies, 02 Experience, 03 Skills, 04 Education and certifications, 05 Contact, footer.
 
-**Top bar.** Sticky, ground-coloured, 68px tall (62px on phones) with a 1px rule below. Left: the "ON" initials (links to the top). Right: the hop counter (below 1320px wide), the Motion button and the theme button. On phones the two buttons show icons only, their names visually hidden, and the counter shows only "HOP n/6". Anchors land below it (`scroll-padding-top`).
+**Top bar.** Sticky, ground-coloured, 68px tall (62px on phones) with a 1px rule below. Left: the "ON" initials (links to the top). Right: the delivery counter as a compact "74%" (below 1440px wide), the Motion button and the theme button. On phones the two buttons show icons only, their names visually hidden. Anchors land below it (`scroll-padding-top`).
 
 **Hero (desktop, 900px and up).** Two columns: the text (`minmax(0, 1fr)`) and the portrait (`clamp(290px, 29vw, 400px)`), gap `clamp(40px, 6vw, 96px)`, vertically centred; 64px padding on top, 72px below. Text column: name, role line, availability label, headline, sub-line, the two buttons.
 
@@ -332,9 +339,9 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Motion toggle.** Same shape as the theme toggle: a pulse icon, "Motion" and a mono "on" (cyan) or "off" (muted), with `aria-pressed`. It turns every animation on the page on or off and remembers the choice.
 
-**Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. The bottom fades into the ground from 72% of the height, and the cropped left and right edges fade over 4%. The photo tag sits at the lower left: "NODE-00 · BIZERTE" (mono, uppercase, ground background, 1px rule border, 4px radius); availability lives in the label, not the tag.
+**Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. The bottom fades into the ground from 72% of the height, and the cropped left and right edges fade over 4%. A backing in the ground colour, shaped by the cut-out's own transparency (the same image as a mask, fading only over the last 10%), sits behind the picture so the background network stays behind the whole figure, also where the photo fades out. The photo tag sits at the lower left (9% from the bottom on desktop, clear of the network's bottom row): "NODE-00 · BIZERTE" (mono, uppercase, ground background, 1px rule border, 4px radius); availability lives in the label, not the tag.
 
-**Hero background.** The lab network again, faint (links at 24% cyan, icons at 52%; 30% and 58% in light), across the whole hero. A curve in x (`p = 0.55`) crowds the nodes toward the portrait, so it is densest around the shoulders and passes behind the cut-out; a mask fades it toward the left edge (to 30%) and toward the top and bottom. Its rows sit at shoulder height (41% to 61% of the hero on desktop; 69% to 79% on phones, where it uses an even spread). A feathered ground-coloured panel behind the text block (the clear zone) keeps it from under any text. Every node stays on the page. Router, switch and host icons are the same as the drawing's. Only packets move: 9 on desktop and 6 on touch screens, at 80 to 120 px/s on real links (host, switch, core, edge, ISP, edge, core, switch, host), pausing 160 to 300 ms at each router; nearby nodes brighten slightly under the pointer. No fault story in the hero. It is a still SVG first (written by `scripts/topology.py`, which also writes the placement as `data-box-*`), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with motion off or under reduced motion, the still frame stays.
+**Hero background.** The lab network again, faint (links at 24% cyan, icons at 52%; 30% and 58% in light), framing the whole hero: on desktop the lab's wide layout spread evenly over 7.5% to 95.5% of the width and 17% to 86% of the height, so the routers run in a row along the top and the bottom and the hosts sit in the four corners; on phones the lab's tall layout over 10% to 90% of the width and 5% to 95% of the height. A mask fades it only at the very top and bottom. It passes behind the cut-out (never in front of the face or body), and a feathered ground-coloured panel behind the text block (the clear zone) keeps it from under any text. Every node stays on the page. Router, switch and host icons are the same as the drawing's. Only packets move: 9 on desktop and 6 on touch screens, at 80 to 120 px/s on real links (host, switch, core, edge, ISP, edge, core, switch, host), pausing 160 to 300 ms at each router; nearby nodes brighten slightly under the pointer. No fault story in the hero. It is a still SVG first (written by `scripts/topology.py`, which also writes the placement as `data-box-*`: x0 x1 y0 y1 and a curve, 1 for even), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with motion off or under reduced motion, the still frame stays.
 
 **Topology drawing (signature).** Generated by `scripts/topology.py --write` between the `topology:start` and `topology:end` markers; don't hand-edit the SVG. It holds the lab's real nodes and links only: ISP 1 and ISP 2, each linked to the first or second edge router of both sites; per site, two edge routers with iBGP (the thicker link), a full mesh to two core routers that share VRRP, OSPF around edges and cores, an access switch carrying VLANs, two hosts. Two layouts, switched by a container query at 860px: wide (ISPs in the middle, sites left and right) and tall (ISPs between the sites, stacked). Lines and nodes use `currentColor` (cyan); node fills use the ground colour so lines stop at nodes; labels are ink, protocol labels muted (iBGP in cyan). Labels never cross a line or a boundary. With motion on: links draw in on load (1.4 s), packets travel real paths, and every few seconds a real fault from the ledger (`topology.json`, faults that map to one link) turns its link red with a marker, while the fault log under the drawing says which fault was injected, which validator check caught it, and that ping missed it.
 
@@ -342,7 +349,9 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Section label.** Mono, muted, the number in cyan: one per main section, five in all ("01 / Case studies", "02 / Experience", "03 / Skills", "04 / Education and certifications", "05 / Contact"). The label names the section; the heading below it is a short statement from `content/my-lines.md`. No other labels above headings.
 
-**Hop counter and rail.** Six hops, one per section the rail marks: Intro (the hero and the drawing), Case studies, Experience, Skills, Education and certifications, Next hop: your team. It reads "HOP n/6 · section" and ends on "HOP 6/6 · Next hop: your team ✓" in cyan. A section counts as reached when its top passes 40% of the window height, the same rule that lights the rail's markers. On screens at least 1320px wide and 640px tall, the rail (a 2px rule line at 36px from the left, with a cyan packet that moves with the scroll and a marker per hop) stops `4vh + 314px` above the bottom, and the counter continues it downward, written top to bottom, left of all content. Otherwise the counter sits in the top bar. It is `aria-hidden` and hidden without motion.
+**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom, in cyan. From 1440px wide it is fixed at the bottom right (20px from the edge, 24px from the bottom), in the empty margin outside the content column: a large number with "[delivered]" under it, its size set by the width of the margin (32px at 1440, 56px from about 1570), so it keeps at least 30px from the content. Below 1440px the margin is too narrow, and a compact "74%" sits in the top bar instead. It is `aria-hidden` and hidden without motion.
+
+**Rail.** On screens at least 1320px wide: a 2px rule line 36px from the left, from just below the top bar (85px) to the bottom of the screen. A cyan packet moves down it with the scroll, and six small hop markers, one per section (Intro with the drawing, Case studies, Experience, Skills, Education and certifications, Contact), light up as the packet passes them; a section counts as reached when its top passes 40% of the window height. The packet and markers keep 8px inside each end. `aria-hidden`, hidden without motion.
 
 **Ticker.** 70 s per loop, linear; pauses on hover, on keyboard focus and with its Pause button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
@@ -362,19 +371,19 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 ## Motion
 
-One switch: the `motion` class on `<html>`. A head script sets it when the visitor has not asked for reduced motion, unless the Motion button has stored "off" (or "on") in `localStorage` (`motion`). Without the class, every animation and transition is off: the drawing appears complete, the hero shows its still network, the ticker stands still, numbers show their final values, sections are visible at once, the rail and hop counter are hidden, and smooth scrolling is off.
+One switch: the `motion` class on `<html>`. A head script sets it when the visitor has not asked for reduced motion, unless the Motion button has stored "off" (or "on") in `localStorage` (`motion`). Without the class, every animation and transition is off: the drawing appears complete, the hero shows its still network, the ticker stands still, numbers show their final values, sections are visible at once, the rail and the delivery counter are hidden, and smooth scrolling is off.
 
 With motion on:
 - **Hero background** packets and **CS-01** packets and faults. At most one of the two runs at a time, whichever is more on screen; neither runs while the tab is hidden.
 - **Ticker**, as above.
 - **Section fade-ins**: once, 0.7 s, 18px rise, `cubic-bezier(.16,1,.3,1)`, only if motion was on at load.
-- **Count-ups**, the **rail** and the **hop counter**, the **stacking case cards** (1100px and up).
+- **Count-ups**, the **rail** and the **delivery counter**, the **stacking case cards** (1100px and up).
 
 All moving parts are decorative and `aria-hidden`; the same facts are in the text. Nothing that moves or sticks covers content. No layout shift.
 
 ## Hidden: Notes
 
-A Notes section is planned but hidden until Oussema writes the posts. No placeholders on the live site. When the first post exists, add it between Education and Contact with the label "05 / Notes" (Contact becomes 06, and the hop counter gets a seventh hop): one row per post (date, title as the link, one-line summary), in the same 1px-rule rows as the case studies.
+A Notes section is planned but hidden until Oussema writes the posts. No placeholders on the live site. When the first post exists, add it between Education and Contact with the label "05 / Notes" (Contact becomes 06, and the rail gets a seventh hop marker): one row per post (date, title as the link, one-line summary), in the same 1px-rule rows as the case studies.
 
 ## Do's and Don'ts
 
