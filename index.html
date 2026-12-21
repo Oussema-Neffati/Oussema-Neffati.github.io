@@ -301,8 +301,8 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 html{scroll-padding-top:84px}
 .topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
-.home{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px}
-.home svg{width:30px;height:30px}
+.home{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--rule);border-radius:10px;color:var(--ink);font:800 17px/1 var(--sans);letter-spacing:.01em;text-decoration:none}
+.home:hover{border-color:var(--cyan)}
 .tools{display:flex;align-items:center;gap:10px}
 .tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:700 15px var(--sans);cursor:pointer}
 .tbtn svg{width:18px;height:18px;flex:none}
@@ -384,7 +384,7 @@ html{scroll-padding-top:84px}
 <body>
 <header class="topbar">
   <div class="wrap top">
-    <a class="home" href="#top" aria-label="Back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="var(--rule)" stroke-width="3"/><path d="M14 44h12l6-24 6 24h12" fill="none" stroke="var(--cyan)" stroke-width="6" stroke-linejoin="round"/></svg></a>
+    <a class="home" href="#top" aria-label="Oussema Neffati, back to top">ON</a>
     <div class="tools">
       <div class="vc" aria-hidden="true">HOP <b>1</b>/6<span class="nm"> · <i>Intro</i></span><span class="ok"> ✓</span></div>
       <button class="tbtn mo" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="tx">Motion</span><span class="st" aria-hidden="true">on</span></button>
