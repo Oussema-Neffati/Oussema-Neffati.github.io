@@ -125,17 +125,19 @@ def svg(layout, cls, label):
 
 # Hero background: the same nodes and links, faint, across the whole hero.
 # HERO_BOX gives, per layout, where the drawing sits in the hero (x0, x1, y0, y1 as 0-1
-# fractions) and a curve p for x: with p < 1 the nodes crowd toward the right, so the
-# network is densest around the portrait's shoulders and thins out toward the text.
-# The page's canvas reads the same values from data-box-*, so still and live frames match.
-HERO_BOX = {"wide": (0.05, 0.97, 0.41, 0.61, 0.55), "narrow": (0.05, 0.95, 0.69, 0.79, 1.0)}
+# fractions) and a curve p for x (1 = linear). The wide layout frames the whole hero:
+# routers in a row along the top and bottom, hosts in the four corners. Phones use the
+# lab's tall layout over the full hero height. The page's canvas reads the same values
+# from data-box-*, so still and live frames match.
+HERO_BOX = {"wide": (0.075, 0.955, 0.17, 0.86, 1.0), "narrow": (0.1, 0.9, 0.05, 0.95, 1.0)}
 ARROWS = "M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5"
 
 def hero_positions(layout):
-    xs = [n["x"] for n in DATA["nodes"]]; ys = [n["y"] for n in DATA["nodes"]]
+    q = {n["id"]: (n["tall"] if layout == "narrow" else n) for n in DATA["nodes"]}
+    xs = [v["x"] for v in q.values()]; ys = [v["y"] for v in q.values()]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); X0, X1, Y0, Y1, p = HERO_BOX[layout]
-    return {n["id"]: (round((X0 + ((n["x"] - x0) / (x1 - x0)) ** p * (X1 - X0)) * 100, 2),
-                      round((Y0 + (n["y"] - y0) / (y1 - y0) * (Y1 - Y0)) * 100, 2)) for n in DATA["nodes"]}
+    return {i: (round((X0 + ((v["x"] - x0) / (x1 - x0)) ** p * (X1 - X0)) * 100, 2),
+                round((Y0 + (v["y"] - y0) / (y1 - y0) * (Y1 - Y0)) * 100, 2)) for i, v in q.items()}
 
 def hero_mesh():
     bg, no = 'style="fill:var(--bg)"', 'style="fill:none"'

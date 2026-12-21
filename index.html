@@ -313,21 +313,25 @@ html{scroll-padding-top:84px}
 
 /* Portrait: 2:3, uncropped, bottom fades into the page */
 .portrait{position:relative;margin:0}
-/* keeps the background network from showing through the faded bottom of the photo */
 /* cut-out: no card or frame; the sides and the bottom (where the photo is cropped) fade into the page */
 .portrait picture{position:relative;display:block}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:2/3;
+/* backing in the page colour, shaped by the cut-out's own transparency: the background network
+   stays behind the whole figure, also where the photo fades out at the bottom */
+.portrait picture::before{content:"";position:absolute;inset:0;background:var(--bg);
+  -webkit-mask-image:url(portrait-cut-1000.webp),linear-gradient(180deg,#000 90%,transparent);-webkit-mask-composite:source-in;-webkit-mask-size:100% 100%;
+  mask-image:url(portrait-cut-1000.webp),linear-gradient(180deg,#000 90%,transparent);mask-composite:intersect;mask-size:100% 100%}
+@media (max-width:899px){.portrait picture::before{-webkit-mask-image:url(portrait-cut-600.webp),linear-gradient(180deg,#000 90%,transparent);mask-image:url(portrait-cut-600.webp),linear-gradient(180deg,#000 90%,transparent)}}
+.portrait img{position:relative;display:block;width:100%;height:auto;aspect-ratio:2/3;
   -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 98%),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(180deg,#000 72%,transparent 98%),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 .node-tag{position:absolute;left:14px;bottom:6%;padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);
   font:500 13px/1.3 var(--mono);color:var(--ink);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 
-/* Background: the lab topology across the whole hero, faint; packets move, nothing else.
-   Densest around the portrait's shoulders (it passes behind the cut-out), fainter toward the left edge;
-   the clear zone keeps it from under the text. Placement comes from scripts/topology.py (data-box-*). */
+/* Background: the lab topology framing the whole hero, faint; packets move, nothing else.
+   Routers along the top and bottom, hosts in the corners; it passes behind the cut-out and the
+   clear zone keeps it from under the text. Placement comes from scripts/topology.py (data-box-*). */
 .hmesh{position:absolute;inset:0;z-index:0;color:var(--cyan);pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 62%),linear-gradient(180deg,transparent 12%,#000 30%,#000 82%,transparent 96%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 62%),linear-gradient(180deg,transparent 12%,#000 30%,#000 82%,transparent 96%);mask-composite:intersect}
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent)}
 .hmesh .narrow{display:none}
 .hmesh svg,.hmesh canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hmesh .l line{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-link) * 100%),var(--bg));stroke-width:1}
@@ -357,11 +361,10 @@ html{scroll-padding-top:84px}
   .headline{font-size:clamp(34px,10vw,44px);margin:24px 0 16px}
   .hero .sub{font-size:18px}
   .portrait{width:min(82%,340px);justify-self:center}
-  .hmesh{-webkit-mask-image:linear-gradient(180deg,transparent 52%,#000 62%,#000 84%,transparent 92%);mask-image:linear-gradient(180deg,transparent 52%,#000 62%,#000 84%,transparent 92%)}
   .hmesh .wide{display:none}.hmesh .narrow{display:inline}
   .btn{flex:1 1 0;justify-content:center;padding:0 12px;white-space:nowrap}
 }
-@media (min-width:900px){.headline .ln{white-space:nowrap}}
+@media (min-width:900px){.headline .ln{white-space:nowrap}.node-tag{bottom:9%}}  /* the tag stays clear of the hero network's bottom row */
 </style>
 </head>
 <body>
@@ -377,7 +380,7 @@ html{scroll-padding-top:84px}
 </header>
 <main>
   <section class="hero" id="top" aria-labelledby="hero-name" data-hop="Intro">
-    <div class="hmesh" aria-hidden="true" data-box-wide="0.05 0.97 0.41 0.61 0.55" data-box-narrow="0.05 0.95 0.69 0.79 1.0">
+    <div class="hmesh" aria-hidden="true" data-box-wide="0.075 0.955 0.17 0.86 1.0" data-box-narrow="0.1 0.9 0.05 0.95 1.0">
 <!-- hero-mesh:start -->
 <svg class="snap" focusable="false"><defs>
 <g id="hm-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
@@ -386,86 +389,86 @@ html{scroll-padding-top:84px}
 <g id="hm-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
 </defs>
 <g class="wide"><g class="l">
-<line x1="67.84%" y1="41.0%" x2="57.87%" y2="41.0%"/>
-<line x1="67.84%" y1="61.0%" x2="57.87%" y2="61.0%"/>
-<line x1="67.84%" y1="41.0%" x2="76.65%" y2="41.0%"/>
-<line x1="67.84%" y1="61.0%" x2="76.65%" y2="61.0%"/>
-<line x1="57.87%" y1="41.0%" x2="45.59%" y2="41.0%"/>
-<line x1="57.87%" y1="41.0%" x2="45.59%" y2="61.0%"/>
-<line x1="57.87%" y1="61.0%" x2="45.59%" y2="41.0%"/>
-<line x1="57.87%" y1="61.0%" x2="45.59%" y2="61.0%"/>
-<line x1="57.87%" y1="41.0%" x2="57.87%" y2="61.0%"/>
-<line x1="45.59%" y1="41.0%" x2="31.64%" y2="51.0%"/>
-<line x1="45.59%" y1="61.0%" x2="31.64%" y2="51.0%"/>
-<line x1="31.64%" y1="51.0%" x2="5.0%" y2="43.0%"/>
-<line x1="31.64%" y1="51.0%" x2="5.0%" y2="59.0%"/>
-<line x1="76.65%" y1="41.0%" x2="84.92%" y2="41.0%"/>
-<line x1="76.65%" y1="41.0%" x2="84.92%" y2="61.0%"/>
-<line x1="76.65%" y1="61.0%" x2="84.92%" y2="41.0%"/>
-<line x1="76.65%" y1="61.0%" x2="84.92%" y2="61.0%"/>
-<line x1="76.65%" y1="41.0%" x2="76.65%" y2="61.0%"/>
-<line x1="84.92%" y1="41.0%" x2="91.55%" y2="51.0%"/>
-<line x1="84.92%" y1="61.0%" x2="91.55%" y2="51.0%"/>
-<line x1="91.55%" y1="51.0%" x2="97.0%" y2="43.0%"/>
-<line x1="91.55%" y1="51.0%" x2="97.0%" y2="59.0%"/>
+<line x1="51.5%" y1="17.0%" x2="39.64%" y2="17.0%"/>
+<line x1="51.5%" y1="86.0%" x2="39.64%" y2="86.0%"/>
+<line x1="51.5%" y1="17.0%" x2="63.36%" y2="17.0%"/>
+<line x1="51.5%" y1="86.0%" x2="63.36%" y2="86.0%"/>
+<line x1="39.64%" y1="17.0%" x2="27.37%" y2="17.0%"/>
+<line x1="39.64%" y1="17.0%" x2="27.37%" y2="86.0%"/>
+<line x1="39.64%" y1="86.0%" x2="27.37%" y2="17.0%"/>
+<line x1="39.64%" y1="86.0%" x2="27.37%" y2="86.0%"/>
+<line x1="39.64%" y1="17.0%" x2="39.64%" y2="86.0%"/>
+<line x1="27.37%" y1="17.0%" x2="16.74%" y2="51.5%"/>
+<line x1="27.37%" y1="86.0%" x2="16.74%" y2="51.5%"/>
+<line x1="16.74%" y1="51.5%" x2="7.5%" y2="23.9%"/>
+<line x1="16.74%" y1="51.5%" x2="7.5%" y2="79.1%"/>
+<line x1="63.36%" y1="17.0%" x2="75.63%" y2="17.0%"/>
+<line x1="63.36%" y1="17.0%" x2="75.63%" y2="86.0%"/>
+<line x1="63.36%" y1="86.0%" x2="75.63%" y2="17.0%"/>
+<line x1="63.36%" y1="86.0%" x2="75.63%" y2="86.0%"/>
+<line x1="63.36%" y1="17.0%" x2="63.36%" y2="86.0%"/>
+<line x1="75.63%" y1="17.0%" x2="86.26%" y2="51.5%"/>
+<line x1="75.63%" y1="86.0%" x2="86.26%" y2="51.5%"/>
+<line x1="86.26%" y1="51.5%" x2="95.5%" y2="23.9%"/>
+<line x1="86.26%" y1="51.5%" x2="95.5%" y2="79.1%"/>
 </g><g class="n">
-<use href="#hm-isp" x="67.84%" y="41.0%"/>
-<use href="#hm-isp" x="67.84%" y="61.0%"/>
-<use href="#hm-rtr" x="57.87%" y="41.0%"/>
-<use href="#hm-rtr" x="57.87%" y="61.0%"/>
-<use href="#hm-rtr" x="45.59%" y="41.0%"/>
-<use href="#hm-rtr" x="45.59%" y="61.0%"/>
-<use href="#hm-sw" x="31.64%" y="51.0%"/>
-<use href="#hm-host" x="5.0%" y="43.0%"/>
-<use href="#hm-host" x="5.0%" y="59.0%"/>
-<use href="#hm-rtr" x="76.65%" y="41.0%"/>
-<use href="#hm-rtr" x="76.65%" y="61.0%"/>
-<use href="#hm-rtr" x="84.92%" y="41.0%"/>
-<use href="#hm-rtr" x="84.92%" y="61.0%"/>
-<use href="#hm-sw" x="91.55%" y="51.0%"/>
-<use href="#hm-host" x="97.0%" y="43.0%"/>
-<use href="#hm-host" x="97.0%" y="59.0%"/>
+<use href="#hm-isp" x="51.5%" y="17.0%"/>
+<use href="#hm-isp" x="51.5%" y="86.0%"/>
+<use href="#hm-rtr" x="39.64%" y="17.0%"/>
+<use href="#hm-rtr" x="39.64%" y="86.0%"/>
+<use href="#hm-rtr" x="27.37%" y="17.0%"/>
+<use href="#hm-rtr" x="27.37%" y="86.0%"/>
+<use href="#hm-sw" x="16.74%" y="51.5%"/>
+<use href="#hm-host" x="7.5%" y="23.9%"/>
+<use href="#hm-host" x="7.5%" y="79.1%"/>
+<use href="#hm-rtr" x="63.36%" y="17.0%"/>
+<use href="#hm-rtr" x="63.36%" y="86.0%"/>
+<use href="#hm-rtr" x="75.63%" y="17.0%"/>
+<use href="#hm-rtr" x="75.63%" y="86.0%"/>
+<use href="#hm-sw" x="86.26%" y="51.5%"/>
+<use href="#hm-host" x="95.5%" y="23.9%"/>
+<use href="#hm-host" x="95.5%" y="79.1%"/>
 </g></g>
 <g class="narrow"><g class="l">
-<line x1="50.0%" y1="69.0%" x2="37.87%" y2="69.0%"/>
-<line x1="50.0%" y1="79.0%" x2="37.87%" y2="79.0%"/>
-<line x1="50.0%" y1="69.0%" x2="62.13%" y2="69.0%"/>
-<line x1="50.0%" y1="79.0%" x2="62.13%" y2="79.0%"/>
-<line x1="37.87%" y1="69.0%" x2="25.33%" y2="69.0%"/>
-<line x1="37.87%" y1="69.0%" x2="25.33%" y2="79.0%"/>
-<line x1="37.87%" y1="79.0%" x2="25.33%" y2="69.0%"/>
-<line x1="37.87%" y1="79.0%" x2="25.33%" y2="79.0%"/>
-<line x1="37.87%" y1="69.0%" x2="37.87%" y2="79.0%"/>
-<line x1="25.33%" y1="69.0%" x2="14.45%" y2="74.0%"/>
-<line x1="25.33%" y1="79.0%" x2="14.45%" y2="74.0%"/>
-<line x1="14.45%" y1="74.0%" x2="5.0%" y2="70.0%"/>
-<line x1="14.45%" y1="74.0%" x2="5.0%" y2="78.0%"/>
-<line x1="62.13%" y1="69.0%" x2="74.67%" y2="69.0%"/>
-<line x1="62.13%" y1="69.0%" x2="74.67%" y2="79.0%"/>
-<line x1="62.13%" y1="79.0%" x2="74.67%" y2="69.0%"/>
-<line x1="62.13%" y1="79.0%" x2="74.67%" y2="79.0%"/>
-<line x1="62.13%" y1="69.0%" x2="62.13%" y2="79.0%"/>
-<line x1="74.67%" y1="69.0%" x2="85.55%" y2="74.0%"/>
-<line x1="74.67%" y1="79.0%" x2="85.55%" y2="74.0%"/>
-<line x1="85.55%" y1="74.0%" x2="95.0%" y2="70.0%"/>
-<line x1="85.55%" y1="74.0%" x2="95.0%" y2="78.0%"/>
+<line x1="10.0%" y1="50.0%" x2="10.0%" y2="38.08%"/>
+<line x1="90.0%" y1="50.0%" x2="90.0%" y2="38.08%"/>
+<line x1="10.0%" y1="50.0%" x2="10.0%" y2="61.92%"/>
+<line x1="90.0%" y1="50.0%" x2="90.0%" y2="61.92%"/>
+<line x1="10.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
+<line x1="10.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
+<line x1="90.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
+<line x1="90.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
+<line x1="10.0%" y1="38.08%" x2="90.0%" y2="38.08%"/>
+<line x1="10.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
+<line x1="90.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
+<line x1="50.0%" y1="13.94%" x2="16.86%" y2="5.0%"/>
+<line x1="50.0%" y1="13.94%" x2="83.14%" y2="5.0%"/>
+<line x1="10.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
+<line x1="10.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
+<line x1="90.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
+<line x1="90.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
+<line x1="10.0%" y1="61.92%" x2="90.0%" y2="61.92%"/>
+<line x1="10.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
+<line x1="90.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
+<line x1="50.0%" y1="86.06%" x2="16.86%" y2="95.0%"/>
+<line x1="50.0%" y1="86.06%" x2="83.14%" y2="95.0%"/>
 </g><g class="n">
-<use href="#hm-isp" x="50.0%" y="69.0%"/>
-<use href="#hm-isp" x="50.0%" y="79.0%"/>
-<use href="#hm-rtr" x="37.87%" y="69.0%"/>
-<use href="#hm-rtr" x="37.87%" y="79.0%"/>
-<use href="#hm-rtr" x="25.33%" y="69.0%"/>
-<use href="#hm-rtr" x="25.33%" y="79.0%"/>
-<use href="#hm-sw" x="14.45%" y="74.0%"/>
-<use href="#hm-host" x="5.0%" y="70.0%"/>
-<use href="#hm-host" x="5.0%" y="78.0%"/>
-<use href="#hm-rtr" x="62.13%" y="69.0%"/>
-<use href="#hm-rtr" x="62.13%" y="79.0%"/>
-<use href="#hm-rtr" x="74.67%" y="69.0%"/>
-<use href="#hm-rtr" x="74.67%" y="79.0%"/>
-<use href="#hm-sw" x="85.55%" y="74.0%"/>
-<use href="#hm-host" x="95.0%" y="70.0%"/>
-<use href="#hm-host" x="95.0%" y="78.0%"/>
+<use href="#hm-isp" x="10.0%" y="50.0%"/>
+<use href="#hm-isp" x="90.0%" y="50.0%"/>
+<use href="#hm-rtr" x="10.0%" y="38.08%"/>
+<use href="#hm-rtr" x="90.0%" y="38.08%"/>
+<use href="#hm-rtr" x="10.0%" y="24.67%"/>
+<use href="#hm-rtr" x="90.0%" y="24.67%"/>
+<use href="#hm-sw" x="50.0%" y="13.94%"/>
+<use href="#hm-host" x="16.86%" y="5.0%"/>
+<use href="#hm-host" x="83.14%" y="5.0%"/>
+<use href="#hm-rtr" x="10.0%" y="61.92%"/>
+<use href="#hm-rtr" x="90.0%" y="61.92%"/>
+<use href="#hm-rtr" x="10.0%" y="75.33%"/>
+<use href="#hm-rtr" x="90.0%" y="75.33%"/>
+<use href="#hm-sw" x="50.0%" y="86.06%"/>
+<use href="#hm-host" x="16.86%" y="95.0%"/>
+<use href="#hm-host" x="83.14%" y="95.0%"/>
 </g></g>
 </svg>
 <!-- hero-mesh:end -->
@@ -1097,8 +1100,10 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   // placement per layout, written by scripts/topology.py: x0 x1 y0 y1 and a curve p for x
   const BOXES = { wide: mesh.dataset.boxWide.split(' ').map(Number), narrow: mesh.dataset.boxNarrow.split(' ').map(Number) };
   const wideMQ = matchMedia('(min-width: 900px)');
-  const xs = data.nodes.map(n => n.x), ys = data.nodes.map(n => n.y);
-  const SPAN = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const at0 = (n, k) => k === 'narrow' ? n.tall : n;   // phones use the lab's tall layout
+  const span = k => { const q = data.nodes.map(n => at0(n, k)), xs = q.map(v => v.x), ys = q.map(v => v.y);
+                      return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; };
+  const SPAN = { wide: span('wide'), narrow: span('narrow') };
 
   let W = 0, H = 0, P = {}, col = {}, mouse = null;
 
@@ -1112,9 +1117,9 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   function layout() {
     const r = mesh.getBoundingClientRect();
     W = r.width; H = r.height;
-    const [X0, X1, Y0, Y1, p] = BOXES[wideMQ.matches ? 'wide' : 'narrow'], [x0, x1, y0, y1] = SPAN;
-    data.nodes.forEach(q => {
-      P[q.id] = [(X0 + ((q.x - x0) / (x1 - x0)) ** p * (X1 - X0)) * W, (Y0 + (q.y - y0) / (y1 - y0) * (Y1 - Y0)) * H]; });
+    const k = wideMQ.matches ? 'wide' : 'narrow', [X0, X1, Y0, Y1, p] = BOXES[k], [x0, x1, y0, y1] = SPAN[k];
+    data.nodes.forEach(n => { const q = at0(n, k);
+      P[n.id] = [(X0 + ((q.x - x0) / (x1 - x0)) ** p * (X1 - X0)) * W, (Y0 + (q.y - y0) / (y1 - y0) * (Y1 - Y0)) * H]; });
     for (const cv of [cvS, cvL]) { cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
   }
 
