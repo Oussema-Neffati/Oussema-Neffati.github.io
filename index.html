@@ -273,12 +273,16 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 /* Scroll rail with a packet dot and hop markers (wide screens only) */
 .rail{display:none}
 @media (min-width:1320px){
-  .motion .rail{display:block;position:fixed;left:36px;top:14vh;bottom:calc(4vh + 300px);width:2px;background:var(--rule);z-index:10;pointer-events:none}
-  /* the counter continues the rail downward, read top to bottom, left of all content */
-  .motion .vc{display:block;position:fixed;left:28px;top:calc(96vh - 286px);padding:0;writing-mode:vertical-rl;font-size:12px;line-height:16px;letter-spacing:.04em;z-index:10}
+  .motion .rail{display:block;position:fixed;left:36px;top:14vh;bottom:14vh;width:2px;background:var(--rule);z-index:10;pointer-events:none}
   .rail .hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
   .rail .hop.on{border-color:var(--cyan)}
   .rail .dot{position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 25%,transparent);will-change:transform}
+}
+
+/* Wide and tall enough: the counter continues the rail downward, read top to bottom, left of all content */
+@media (min-width:1320px) and (min-height:640px){
+  .motion .rail{bottom:calc(4vh + 300px)}
+  .motion .vc{display:block;position:fixed;left:28px;top:calc(96vh - 286px);padding:0;writing-mode:vertical-rl;font-size:12px;line-height:16px;letter-spacing:.04em;z-index:10}
 }
 
 /* Case studies stack as you scroll (wide screens) */
