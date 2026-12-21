@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T15:56:16+00:00",
+  "title": "Design System: Oussema Neffati portfolio",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ground (light)",
+        "canonical": "#f4f5f7",
+        "cssVar": "--bg",
+        "purpose": "Page ground; also the top bar, the node tag and node fills in the drawings.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "bg-dark": {
+        "role": "neutral",
+        "displayName": "Ground (dark)",
+        "canonical": "#000000",
+        "cssVar": "--bg",
+        "purpose": "Page ground; also the top bar, the node tag and node fills in the drawings.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised (light)",
+        "canonical": "#ffffff",
+        "cssVar": "--raised",
+        "purpose": "Ticker band, contact section, stacked case cards.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "raised-dark": {
+        "role": "neutral",
+        "displayName": "Raised (dark)",
+        "canonical": "#0e1013",
+        "cssVar": "--raised",
+        "purpose": "Ticker band, contact section, stacked case cards.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#808286",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule (light)",
+        "canonical": "#d6dae1",
+        "cssVar": "--rule",
+        "purpose": "Row rules, section borders, drawing site outlines, the rail, button and toggle borders, the Known limit outline.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404246",
+          "#5e6167",
+          "#7f8289",
+          "#a2a5aa",
+          "#c7c9cd",
+          "#edeef0"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "canonical": "#272b32",
+        "cssVar": "--rule",
+        "purpose": "Row rules, section borders, drawing site outlines, the rail, button and toggle borders, the Known limit outline.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4248",
+          "#5d6169",
+          "#7e838b",
+          "#a1a5ac",
+          "#c7c9ce",
+          "#edeef1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink (light)",
+        "canonical": "#14161a",
+        "cssVar": "--ink",
+        "purpose": "Body text, headings, labels in the drawing.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5f6166",
+          "#808287",
+          "#a3a5a9",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#e7e9ec",
+        "cssVar": "--ink",
+        "purpose": "Body text, headings, labels in the drawing.",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted (light)",
+        "canonical": "#4b525e",
+        "cssVar": "--muted",
+        "purpose": "Secondary text, section labels, the 1/9 figure, protocol labels.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252a",
+          "#3d424b",
+          "#5b626d",
+          "#7b838f",
+          "#9fa5b0",
+          "#c5c9d0",
+          "#eceef2"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark)",
+        "canonical": "#a4abb6",
+        "cssVar": "--muted",
+        "purpose": "Secondary text, section labels, the 1/9 figure, protocol labels.",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3e4249",
+          "#5c626b",
+          "#7c838d",
+          "#a0a5ae",
+          "#c6c9cf",
+          "#edeef1"
+        ]
+      },
+      "cyan": {
+        "role": "primary",
+        "displayName": "Cyan (light)",
+        "canonical": "#00708a",
+        "cssVar": "--cyan",
+        "purpose": "The one accent: links, case IDs, section-label numbers, outcome numbers, 9/9, the drawing and hero network, packets, availability outline and dot, focus ring.",
+        "tonalRamp": [
+          "#020d12",
+          "#032a35",
+          "#004a5d",
+          "#086c85",
+          "#3a8ea8",
+          "#71b0c5",
+          "#a9d1df",
+          "#dff2fa"
+        ]
+      },
+      "cyan-dark": {
+        "role": "primary",
+        "displayName": "Cyan (dark)",
+        "canonical": "#3fcbe2",
+        "cssVar": "--cyan",
+        "purpose": "The one accent: links, case IDs, section-label numbers, outcome numbers, 9/9, the drawing and hero network, packets, availability outline and dot, focus ring.",
+        "tonalRamp": [
+          "#000e12",
+          "#002b32",
+          "#004b56",
+          "#096e7c",
+          "#0f92a5",
+          "#57b5c6",
+          "#9cd4df",
+          "#d9f4fa"
+        ]
+      },
+      "cyan-fill": {
+        "role": "primary",
+        "displayName": "Cyan fill (light)",
+        "canonical": "#007f9c",
+        "cssVar": "--cyan-fill",
+        "purpose": "Download CV button fill and the 'in progress' dot.",
+        "tonalRamp": [
+          "#010d13",
+          "#002a36",
+          "#004a5c",
+          "#0d6c84",
+          "#2e8fab",
+          "#6bb1c8",
+          "#a6d1e0",
+          "#ddf3fb"
+        ]
+      },
+      "cyan-fill-dark": {
+        "role": "primary",
+        "displayName": "Cyan fill (dark)",
+        "canonical": "#3fcbe2",
+        "cssVar": "--cyan-fill",
+        "purpose": "Download CV button fill and the 'in progress' dot.",
+        "tonalRamp": [
+          "#000e12",
+          "#002b32",
+          "#004b56",
+          "#096e7c",
+          "#0f92a5",
+          "#57b5c6",
+          "#9cd4df",
+          "#d9f4fa"
+        ]
+      },
+      "on-cyan": {
+        "role": "primary",
+        "displayName": "On cyan (light)",
+        "canonical": "#ffffff",
+        "cssVar": "--on-cyan",
+        "purpose": "Text on the Download CV button.",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-cyan-dark": {
+        "role": "primary",
+        "displayName": "On cyan (dark)",
+        "canonical": "#0e1a1d",
+        "cssVar": "--on-cyan",
+        "purpose": "Text on the Download CV button.",
+        "tonalRamp": [
+          "#090c0c",
+          "#202628",
+          "#3a4447",
+          "#576467",
+          "#778589",
+          "#9ca7aa",
+          "#c3cbcd",
+          "#ebeff0"
+        ]
+      },
+      "cyan-wash": {
+        "role": "primary",
+        "displayName": "Cyan wash (light)",
+        "canonical": "#e2f4f8",
+        "cssVar": "--cyan-wash",
+        "purpose": "Text selection only.",
+        "tonalRamp": [
+          "#090c0c",
+          "#202628",
+          "#394447",
+          "#556468",
+          "#768689",
+          "#9ba8ab",
+          "#c2cbcd",
+          "#ebeff0"
+        ]
+      },
+      "cyan-wash-dark": {
+        "role": "primary",
+        "displayName": "Cyan wash (dark)",
+        "canonical": "#0e2328",
+        "cssVar": "--cyan-wash",
+        "purpose": "Text selection only.",
+        "tonalRamp": [
+          "#080c0d",
+          "#1d2729",
+          "#354549",
+          "#50656b",
+          "#70878d",
+          "#96a9ae",
+          "#bfcccf",
+          "#e9f0f1"
+        ]
+      },
+      "fault": {
+        "role": "status",
+        "displayName": "Fault red (light)",
+        "canonical": "#c62828",
+        "cssVar": "--fault",
+        "purpose": "Only the injected fault in the CS-01 drawing and the word 'injected' in the fault log.",
+        "tonalRamp": [
+          "#1b0302",
+          "#490808",
+          "#7f080e",
+          "#b31b1e",
+          "#db4841",
+          "#f47d72",
+          "#fdb4ab",
+          "#fee9e6"
+        ]
+      },
+      "fault-dark": {
+        "role": "status",
+        "displayName": "Fault red (dark)",
+        "canonical": "#ff6b6b",
+        "cssVar": "--fault",
+        "purpose": "Only the injected fault in the CS-01 drawing and the word 'injected' in the fault log.",
+        "tonalRamp": [
+          "#1a0304",
+          "#470b0f",
+          "#7b111c",
+          "#ae242f",
+          "#d64d4f",
+          "#ef7f7c",
+          "#feb2ae",
+          "#ffe9e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Hero point-of-view headline (h2), the largest text on the page; each sentence on its own line, never wrapping at 900px and up."
+      },
+      "headline-phone": {
+        "displayName": "Headline, phone",
+        "purpose": "Headline below 900px; wraps freely."
+      },
+      "hero-name": {
+        "displayName": "Hero name",
+        "purpose": "\"Oussema Neffati\", the page's h1, above the headline."
+      },
+      "hero-name-phone": {
+        "displayName": "Hero name, phone",
+        "purpose": "Hero name below 900px."
+      },
+      "hero-sub": {
+        "displayName": "Hero sub-line",
+        "purpose": "Muted sub-line under the headline; \"9 of 9\" in cyan 800."
+      },
+      "hero-sub-phone": {
+        "displayName": "Hero sub-line, phone",
+        "purpose": "Hero sub-line below 900px."
+      },
+      "facts-figure": {
+        "displayName": "Facts figure",
+        "purpose": "16 nodes, 100 checks, ~70 s under the topology caption, with 15px muted words."
+      },
+      "facts-figure-phone": {
+        "displayName": "Facts figure, phone",
+        "purpose": "Facts figures at 700px and below."
+      },
+      "contact-title": {
+        "displayName": "Contact title",
+        "purpose": "\"Next hop: your team.\"; clamp(34px, 4.4vw, 56px) in the build."
+      },
+      "contact-title-phone": {
+        "displayName": "Contact title, phone",
+        "purpose": "Contact title at its clamp minimum."
+      },
+      "section": {
+        "displayName": "Section heading",
+        "purpose": "Section h2 statements from content/my-lines.md."
+      },
+      "lead-case-title": {
+        "displayName": "Lead case title",
+        "purpose": "CS-01 title only."
+      },
+      "section-phone": {
+        "displayName": "Section heading, phone",
+        "purpose": "Section h2 at 700px and below."
+      },
+      "case-title": {
+        "displayName": "Case title",
+        "purpose": "CS-02 to CS-05 titles; 22px on phones."
+      },
+      "row-title": {
+        "displayName": "Row title",
+        "purpose": "Experience and education row titles (800, 20px)."
+      },
+      "result": {
+        "displayName": "Outcome line",
+        "purpose": "Case outcome line; 24px for CS-01."
+      },
+      "result-phone": {
+        "displayName": "Outcome line, phone",
+        "purpose": "Outcome line at 700px and below."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, at most 60 to 70ch wide; 16px on phones."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Known limit, experience bullets, credential names."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, column heads, skill qualifiers, the availability label."
+      },
+      "meta-small": {
+        "displayName": "Meta small",
+        "purpose": "Credential issuer and date, the ticker, the footer."
+      },
+      "case-id": {
+        "displayName": "Case ID",
+        "purpose": "CS-01 to CS-05, mono, cyan."
+      },
+      "section-label": {
+        "displayName": "Section label",
+        "purpose": "\"01 / Case studies\" and the other four; mono, muted, number in cyan, 12px above the heading."
+      },
+      "node-tag": {
+        "displayName": "Node tag",
+        "purpose": "Photo tag \"NODE-00 · BIZERTE\", uppercase; the only all-caps text."
+      },
+      "hop-counter": {
+        "displayName": "Hop counter",
+        "purpose": "\"HOP n/6 · section\"; in the top bar, or vertical at the end of the rail at 1320px+ and 640px+ tall."
+      },
+      "caption-figure": {
+        "displayName": "Caption figure",
+        "purpose": "9/9 (cyan) and 1/9 (muted) under the topology drawing."
+      },
+      "caption-figure-phone": {
+        "displayName": "Caption figure, phone",
+        "purpose": "Caption figures at 700px and below."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "motion-switch",
+        "value": "html.motion (head script: on unless prefers-reduced-motion, or localStorage 'motion' = on/off)",
+        "purpose": "One switch. Without the class every animation and transition is off: the drawing is complete, the hero shows its still network, the ticker stands still, numbers show final values, sections are visible, rail and hop counter hidden, smooth scroll off."
+      },
+      {
+        "name": "reduced-motion",
+        "value": ":root:not(.motion) *{animation:none!important;transition:none!important}",
+        "purpose": "Enforces the switch globally."
+      },
+      {
+        "name": "hero-packets",
+        "value": "canvas; 9 packets (6 on touch), 80-120 px/s, 160-300 ms pause at each router; DPR cap 2 (1.5 touch); 30 fps on phones",
+        "purpose": "Only packets move in the hero network, on real paths (host, switch, core, edge, ISP, edge, core, switch, host); nearby nodes brighten slightly under the pointer. Still SVG on low-power devices or without motion."
+      },
+      {
+        "name": "hero-canvas-fade",
+        "value": "opacity .9s ease",
+        "purpose": "The live canvas fades in over the still SVG frame after load."
+      },
+      {
+        "name": "topology-draw",
+        "value": "draw 1.4s cubic-bezier(.16,1,.3,1) .15s forwards",
+        "purpose": "CS-01 drawing's links draw in on load."
+      },
+      {
+        "name": "topology-packets",
+        "value": "Web Animations API, linear, 170 svg units/s",
+        "purpose": "Packets travel real paths in the drawing."
+      },
+      {
+        "name": "fault-marker",
+        "value": "ping 1.2s ease-out infinite (scale .6 to 1.6, fade out)",
+        "purpose": "Marker on the injected fault link every few seconds; the fault log names the fault, the check that caught it, and that ping missed it."
+      },
+      {
+        "name": "one-at-a-time",
+        "value": "visibility arbitration",
+        "purpose": "Hero packets and CS-01 packets/faults: at most one runs, whichever is more on screen; neither runs while the tab is hidden."
+      },
+      {
+        "name": "ticker",
+        "value": "tick 70s linear infinite (translateX(-50%))",
+        "purpose": "Pauses on hover, keyboard focus and its Pause button; 28px faded edges. Marquee and cramped-padding detector flags waived in index.html on purpose."
+      },
+      {
+        "name": "section-fade-in",
+        "value": "opacity and transform .7s cubic-bezier(.16,1,.3,1), translateY(18px)",
+        "purpose": "Once per section, only if motion was on at load; no layout shift."
+      },
+      {
+        "name": "count-up",
+        "value": "1200 ms, ease-out cubic, once at 60% visibility",
+        "purpose": "9/9 and the facts (16, 100, ~70 s); screen readers get final values from visually hidden text."
+      },
+      {
+        "name": "rail-and-hop-counter",
+        "value": "scroll-linked; a section is reached when its top passes 40% of the window height",
+        "purpose": "Rail packet and markers (1320px+) and the HOP n/6 counter; aria-hidden."
+      },
+      {
+        "name": "stacking-case-cards",
+        "value": "position:sticky; top:calc(92px + var(--i) * 16px)",
+        "purpose": "From 1100px with motion on, the five case cards stack as you scroll; each card is as tall as its content."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "html.motion{scroll-behavior:smooth}",
+        "purpose": "Anchor jumps; off without motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "check-min",
+        "value": "360px",
+        "purpose": "Required check: no horizontal scroll."
+      },
+      {
+        "name": "check-phone",
+        "value": "375px",
+        "purpose": "Screenshot width; name, headline and both buttons in the first screen."
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 700px",
+        "purpose": "18px gutters, 48px section padding, phone type steps, stacked case rows, stacked contact rows."
+      },
+      {
+        "name": "topology-tall (container)",
+        "value": "@container max-width: 859px",
+        "purpose": "Drawing switches from the wide to the tall layout below 860px of figure width."
+      },
+      {
+        "name": "hero-one-column",
+        "value": "max-width: 899px / min-width: 900px",
+        "purpose": "Hero to one column, top bar 62px with icon-only toggles, counter shows only HOP n/6, hero network uses the narrow layout; headline lines never wrap at 900px+."
+      },
+      {
+        "name": "one-column",
+        "value": "max-width: 980px",
+        "purpose": "Case outcome under the text; education/certifications, contact and skills to one column."
+      },
+      {
+        "name": "stacking-cards",
+        "value": "min-width: 1100px",
+        "purpose": "Case rows become sticky stacking cards (with motion)."
+      },
+      {
+        "name": "rail",
+        "value": "min-width: 1320px",
+        "purpose": "Scroll rail with hop markers (with motion)."
+      },
+      {
+        "name": "rail-counter",
+        "value": "min-width: 1320px and min-height: 640px",
+        "purpose": "Hop counter leaves the top bar and continues the rail downward."
+      },
+      {
+        "name": "max-width",
+        "value": "1200px",
+        "purpose": "Content width (.wrap)."
+      }
+    ],
+    "focus": [
+      {
+        "name": "default",
+        "value": "3px solid var(--cyan), outline-offset 3px, radius 4px",
+        "purpose": "All links and buttons (:focus-visible)."
+      },
+      {
+        "name": "ticker-view",
+        "value": "3px solid var(--cyan), outline-offset 3px",
+        "purpose": "The focusable ticker region; focus also pauses it."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Download CV button",
+      "kind": "button",
+      "refersTo": "button-cv",
+      "description": "Primary hero action: filled cyan, 50px tall, 10px radius, 18px stroked icon; turns ink on hover.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M12 4v11m-5-5 5 5 5-5M5 20h14\"/></svg>Download CV</a></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-btn{font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;border:2px solid #3fcbe2}.ds-btn svg{width:18px;height:18px}.ds-btn:hover{background:#e7e9ec;border-color:#e7e9ec;color:#000}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}.ds-btn-primary{background:#3fcbe2;color:#0e1a1d}"
+    },
+    {
+      "name": "Email me button",
+      "kind": "button",
+      "refersTo": "button-mail",
+      "description": "Secondary hero action: cyan outline, ink text; turns ink on hover.",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-btn ds-btn-ghost\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m4 7 8 6 8-6\"/></svg>Email me</a></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-btn{font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;border:2px solid #3fcbe2}.ds-btn svg{width:18px;height:18px}.ds-btn:hover{background:#e7e9ec;border-color:#e7e9ec;color:#000}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}.ds-btn-ghost{color:#e7e9ec}"
+    },
+    {
+      "name": "Logo (ON)",
+      "kind": "nav",
+      "refersTo": "logo",
+      "description": "Initials in a 44px square with a 1.5px rule border, cyan on hover; links to the top. Accessible name starts with the visible \"ON\".",
+      "html": "<div class=\"ds-stage\"><a class=\"ds-home\" href=\"#\">ON<span class=\"ds-sr\"> (Oussema Neffati), back to top</span></a></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-home{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid #272b32;border-radius:10px;color:#e7e9ec;font:800 17px/1 'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;letter-spacing:.01em;text-decoration:none}.ds-home:hover,.ds-home:active{border-color:#3fcbe2}.ds-home:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
+    },
+    {
+      "name": "Motion toggle",
+      "kind": "button",
+      "refersTo": "motion-toggle",
+      "description": "Top-bar button with aria-pressed: pulse icon, \"Motion\" and a mono on (cyan) / off (muted). Turns every animation on or off and remembers the choice.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-tbtn ds-mo\" type=\"button\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l3-7 4 14 3-7h4\"/></svg><span>Motion</span><span class=\"ds-st\" aria-hidden=\"true\">on</span></button></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #272b32;border-radius:10px;background:transparent;color:#e7e9ec;font:700 15px 'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;cursor:pointer}.ds-tbtn svg{width:18px;height:18px;flex:none}.ds-tbtn:hover{border-color:#3fcbe2}.ds-tbtn:active{border-color:#3fcbe2}.ds-tbtn:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}.ds-mo .ds-st{font:500 13px 'Martian Mono',ui-monospace,monospace;color:#3fcbe2;min-width:3ch}.ds-mo[aria-pressed=\"false\"] .ds-st{color:#a4abb6}"
+    },
+    {
+      "name": "Theme toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Top-bar button: sun icon and the theme a click gives (\"Light theme\" / \"Dark theme\"); text visually hidden on phones.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-tbtn\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/></svg><span>Light theme</span></button></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #272b32;border-radius:10px;background:transparent;color:#e7e9ec;font:700 15px 'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;cursor:pointer}.ds-tbtn svg{width:18px;height:18px;flex:none}.ds-tbtn:hover{border-color:#3fcbe2}.ds-tbtn:active{border-color:#3fcbe2}.ds-tbtn:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Availability label",
+      "kind": "chip",
+      "refersTo": "availability-label",
+      "description": "Static label in the hero: 1.5px cyan outline with a cyan dot, 15px 700 ink text. Not a button.",
+      "html": "<div class=\"ds-stage\"><p class=\"ds-avail\">Open to a 6-month PFE · January 2027</p></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-avail{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border:1.5px solid #3fcbe2;border-radius:10px;font-size:15px;font-weight:700;color:#e7e9ec}.ds-avail::before{content:\"\";width:8px;height:8px;border-radius:50%;background:#3fcbe2}"
+    },
+    {
+      "name": "Cut-out portrait with node tag",
+      "kind": "custom",
+      "refersTo": "node-tag",
+      "description": "2:3 transparent cut-out, no card or frame; bottom fades from 72%, sides over 4%. Mono uppercase photo tag at the lower left. Served via <picture> (600 webp on phones, 1000 webp on desktop, PNG fallback).",
+      "html": "<div class=\"ds-stage\"><figure class=\"ds-portrait\"><img src=\"portrait-cut-600.webp\" width=\"1000\" height=\"1500\" alt=\"Portrait of Oussema Neffati\"><figcaption class=\"ds-node-tag\">Node-00 · Bizerte</figcaption></figure></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-portrait{position:relative;margin:0;width:260px}.ds-portrait img{display:block;width:100%;height:auto;aspect-ratio:2/3;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 98%),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 72%,transparent 98%),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}.ds-node-tag{position:absolute;left:14px;bottom:6%;padding:6px 9px;border:1px solid #272b32;border-radius:4px;background:#000;font:500 13px/1.3 'Martian Mono',ui-monospace,monospace;color:#e7e9ec;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}"
+    },
+    {
+      "name": "Hero background network",
+      "kind": "custom",
+      "refersTo": "hero-network",
+      "description": "The lab network, faint, across the whole hero (links 24% cyan, icons 52%; 30%/58% light), densest behind the portrait's shoulders, masked toward the left edge. Still SVG from scripts/topology.py, then a canvas with moving packets. Excerpt: a few links and the shared icons.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-hmesh\"><svg viewBox=\"0 0 400 120\" aria-hidden=\"true\"><defs><g id=\"ds-hm-rtr\"><circle r=\"9\" fill=\"#000\"/><path d=\"M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5\" stroke-width=\"1.2\" fill=\"none\"/></g><g id=\"ds-hm-isp\"><circle r=\"12.5\" stroke-width=\".9\" fill=\"none\"/><circle r=\"9\" fill=\"#000\"/><path d=\"M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5\" stroke-width=\"1.2\" fill=\"none\"/></g><g id=\"ds-hm-sw\"><rect x=\"-12\" y=\"-7\" width=\"24\" height=\"14\" rx=\"3\" fill=\"#000\"/><path d=\"M-7 -2h14M7 2.5h-14\" stroke-width=\"1.2\" fill=\"none\"/></g></defs><g class=\"ds-l\"><line x1=\"40\" y1=\"60\" x2=\"130\" y2=\"30\"/><line x1=\"40\" y1=\"60\" x2=\"130\" y2=\"90\"/><line x1=\"130\" y1=\"30\" x2=\"230\" y2=\"30\"/><line x1=\"130\" y1=\"90\" x2=\"230\" y2=\"90\"/><line x1=\"130\" y1=\"30\" x2=\"230\" y2=\"90\"/><line x1=\"230\" y1=\"30\" x2=\"330\" y2=\"30\"/><line x1=\"230\" y1=\"90\" x2=\"330\" y2=\"90\"/></g><g class=\"ds-n\"><use href=\"#ds-hm-sw\" x=\"40\" y=\"60\"/><use href=\"#ds-hm-rtr\" x=\"130\" y=\"30\"/><use href=\"#ds-hm-rtr\" x=\"130\" y=\"90\"/><use href=\"#ds-hm-rtr\" x=\"230\" y=\"30\"/><use href=\"#ds-hm-rtr\" x=\"230\" y=\"90\"/><use href=\"#ds-hm-isp\" x=\"330\" y=\"30\"/><use href=\"#ds-hm-isp\" x=\"330\" y=\"90\"/></g></svg></div></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-hmesh{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 62%)}.ds-hmesh svg{display:block;width:100%;height:auto}.ds-l line{stroke:color-mix(in srgb,#3fcbe2 24%,#000);stroke-width:1}.ds-n{stroke:color-mix(in srgb,#3fcbe2 52%,#000);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Topology drawing (signature)",
+      "kind": "custom",
+      "refersTo": "topology-site",
+      "description": "netops-intent-lab as a full-width cyan line drawing, generated by scripts/topology.py; sites are 16px-radius rule outlines, OSPF areas 10px dashed, iBGP thicker; node fills are the ground so lines stop at nodes. Excerpt of the wide layout, then the 9/9 vs 1/9 caption.",
+      "html": "<div class=\"ds-stage\"><figure class=\"ds-topo\"><svg viewBox=\"260 30 420 260\" role=\"img\" aria-label=\"Excerpt of the netops-intent-lab topology\"><g font-family=\"Hanken Grotesk,Hanken Fallback,Arial,sans-serif\" font-size=\"17\"><rect class=\"ds-area\" x=\"18\" y=\"34\" width=\"506\" height=\"330\" rx=\"16\"/><rect class=\"ds-ospf\" x=\"262\" y=\"70\" width=\"236\" height=\"252\" rx=\"10\"/><g class=\"ds-links\"><line x1=\"600\" y1=\"120\" x2=\"455\" y2=\"120\"/><line x1=\"600\" y1=\"270\" x2=\"455\" y2=\"270\"/><line x1=\"455\" y1=\"120\" x2=\"305\" y2=\"120\"/><line x1=\"455\" y1=\"120\" x2=\"305\" y2=\"270\"/><line x1=\"455\" y1=\"270\" x2=\"305\" y2=\"120\"/><line x1=\"455\" y1=\"270\" x2=\"305\" y2=\"270\"/><line class=\"ds-ibgp\" x1=\"455\" y1=\"120\" x2=\"455\" y2=\"270\"/></g><g class=\"ds-nodes\"><circle cx=\"455\" cy=\"120\" r=\"16\"/><circle cx=\"455\" cy=\"270\" r=\"16\"/><circle cx=\"305\" cy=\"120\" r=\"16\"/><circle cx=\"305\" cy=\"270\" r=\"16\"/><circle cx=\"600\" cy=\"120\" r=\"16\"/><circle cx=\"600\" cy=\"270\" r=\"16\"/></g></g></svg><figcaption><span class=\"ds-big\"><b>9/9</b> faults caught by my validator</span> <span class=\"ds-big ds-weak\"><b>1/9</b> by a ping test</span></figcaption></figure></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-topo{margin:0}.ds-topo svg{display:block;width:100%;height:auto;color:#3fcbe2}.ds-area{fill:none;stroke:#272b32;stroke-width:1.5}.ds-ospf{fill:none;stroke:#a4abb6;stroke-width:1.2;stroke-dasharray:5 5;opacity:.7}.ds-links line{stroke:currentColor;stroke-width:2}.ds-links .ds-ibgp{stroke-width:3.5}.ds-nodes circle{fill:#000;stroke:currentColor;stroke-width:2.2}.ds-topo figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 36px;margin-top:28px;padding-top:22px;border-top:1px solid #272b32}.ds-big{font-size:22px;font-weight:800}.ds-big b{font-size:44px;font-weight:900;letter-spacing:-.02em;color:#3fcbe2;margin-right:10px}.ds-weak b{color:#a4abb6}"
+    },
+    {
+      "name": "Hop counter and rail",
+      "kind": "nav",
+      "refersTo": "hop-counter",
+      "description": "Six hops, one per section; reads \"HOP n/6 · section\" and ends cyan on \"HOP 6/6 · Next hop: your team ✓\". aria-hidden, hidden without motion. At 1320px+ a 2px rule rail with hop markers and a cyan packet runs down the left edge and the counter continues it vertically.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-row\"><div class=\"ds-rail\"><span class=\"ds-hop ds-on\" style=\"top:0%\"></span><span class=\"ds-hop ds-on\" style=\"top:30%\"></span><span class=\"ds-hop\" style=\"top:60%\"></span><span class=\"ds-dot\" style=\"top:40%\"></span></div><div class=\"ds-vc\" aria-hidden=\"true\">HOP <b>2</b>/6 · <i>Case studies</i></div><div class=\"ds-vc ds-done\" aria-hidden=\"true\">HOP <b>6</b>/6 · <i>Next hop: your team</i> ✓</div></div></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-row{display:flex;gap:24px;align-items:center}.ds-rail{position:relative;width:2px;height:140px;background:#272b32}.ds-hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#000;border:2px solid #272b32}.ds-hop.ds-on{border-color:#3fcbe2}.ds-dot{position:absolute;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#3fcbe2}.ds-vc{font:500 13px/44px 'Martian Mono',ui-monospace,monospace;color:#a4abb6;white-space:nowrap;font-variant-numeric:tabular-nums}.ds-vc b,.ds-vc i{color:#e7e9ec;font-weight:500;font-style:normal}.ds-vc.ds-done,.ds-vc.ds-done b,.ds-vc.ds-done i{color:#3fcbe2}"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "ticker",
+      "description": "Raised band of certifications and key skills, 70s linear loop, pausable by button, hover and focus, 28px faded edges; a still line without motion. Marquee and cramped-padding detector flags are intentional exceptions recorded in index.html.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-ticker\"><div class=\"ds-tk\"><div class=\"ds-tk-view\" tabindex=\"0\" role=\"region\" aria-label=\"Certifications and key skills, scrolling\"><ul class=\"ds-tk-track\"><li><b>CCNA 200-301</b> in preparation</li><li><b>CyberOps Associate</b> NetAcad course</li><li><b>LFC108</b> Cybersecurity Essentials</li><li>OSPF</li><li>BGP (working knowledge)</li><li>VRRP</li></ul></div><div class=\"ds-tk-side\"><button class=\"ds-tk-btn\" type=\"button\">Pause ticker</button><a href=\"#\">Verify each</a></div></div></div></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-ticker{border-top:1px solid #272b32;border-bottom:1px solid #272b32;background:#0e1013}.ds-tk{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 16px}.ds-tk-view{flex:1;min-width:0;overflow:hidden;position:relative}.ds-tk-view::before,.ds-tk-view::after{content:\"\";position:absolute;top:0;bottom:0;width:28px;z-index:1;pointer-events:none}.ds-tk-view::before{left:0;background:linear-gradient(90deg,#0e1013,transparent)}.ds-tk-view::after{right:0;background:linear-gradient(270deg,#0e1013,transparent)}.ds-tk-view:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px}.ds-tk-track{list-style:none;margin:0;padding:6px 0;display:flex;flex-wrap:nowrap;font-size:14px;color:#a4abb6}.ds-tk-track li{white-space:nowrap}.ds-tk-track li::after{content:\"\";display:inline-block;width:5px;height:5px;border-radius:50%;background:#272b32;margin:0 14px;vertical-align:3px}.ds-tk-track b{color:#e7e9ec;font-weight:700}.ds-tk-side{display:flex;align-items:center;gap:14px;flex:none;font-size:14px}.ds-tk-side a{color:#3fcbe2;font-weight:700}.ds-tk-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid #272b32;border-radius:10px;background:transparent;color:#e7e9ec;font:700 14px 'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;cursor:pointer}.ds-tk-btn:hover,.ds-tk-btn:active{border-color:#3fcbe2}.ds-tk-btn:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}.ds-tk-side a:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Case card",
+      "kind": "card",
+      "refersTo": "case-card",
+      "description": "Case study row: mono cyan ID and date, title, bold run-in Problem/What I did, outcome and repo link. From 1100px with motion on it becomes a raised sticky card (16px radius, 1px rule border, 30px 34px padding) as tall as its content.",
+      "html": "<div class=\"ds-stage\"><article class=\"ds-case\"><div class=\"ds-meta\"><span class=\"ds-id\">CS-04</span><span>Sept 2026</span></div><div><h3>CCNA master lab: two-office enterprise</h3><p><span class=\"ds-k\">Problem.</span> Practise the full CCNA scope on one realistic network, then break it on purpose.</p></div><div><p class=\"ds-result\"><span aria-hidden=\"true\">→ </span><span class=\"ds-n\">8</span> injected faults diagnosed and documented.</p><a class=\"ds-repo\" href=\"#\">ccna-master-lab on GitHub</a></div></article></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-case{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.9fr);gap:12px 40px;background:#0e1013;border:1px solid #272b32;border-radius:16px;padding:30px 34px}.ds-meta{display:flex;flex-direction:column;gap:4px}.ds-id{font:500 14px 'Martian Mono',ui-monospace,monospace;letter-spacing:.02em;color:#3fcbe2}.ds-meta span+span{color:#a4abb6;font-size:15px}.ds-case h3{margin:0 0 12px;font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em}.ds-case p{margin:0;max-width:60ch}.ds-k{font-weight:800}.ds-result{font-size:20px;font-weight:800;line-height:1.35}.ds-n{color:#3fcbe2}.ds-repo{display:inline-block;margin-top:14px;font-weight:700;color:#3fcbe2;text-underline-offset:3px}.ds-repo:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Outcome line",
+      "kind": "custom",
+      "refersTo": "outcome-line",
+      "description": "Plain 800-weight text starting with an aria-hidden arrow; only the measured numbers are cyan. No box or tint.",
+      "html": "<div class=\"ds-stage\"><p class=\"ds-result\"><span aria-hidden=\"true\">→ </span><span class=\"ds-n\">9/9</span> injected faults caught by the validator, <span class=\"ds-n\">1/9</span> by ping. 3 real design bugs found.</p></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-result{margin:0;font-size:24px;font-weight:800;line-height:1.35}.ds-n{color:#3fcbe2}"
+    },
+    {
+      "name": "Known limit",
+      "kind": "custom",
+      "refersTo": "known-limit",
+      "description": "Under the CS-01 outcome: 1.5px rule outline, 10px radius, bold \"Known limit:\" run-in.",
+      "html": "<div class=\"ds-stage\"><p class=\"ds-limit\"><b>Known limit:</b> the validator checks control-plane state and pings, not the forwarding path of every flow.</p></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-limit{margin:0;max-width:62ch;padding:12px 16px;border:1.5px solid #272b32;border-radius:10px;font-size:16px}"
+    },
+    {
+      "name": "Credential row",
+      "kind": "custom",
+      "refersTo": "credential-row",
+      "description": "Name (700, 16px), issuer and date (muted, 14px), Verify on the right with the credential name visually hidden; the in-progress row gets a cyan-fill dot and no link.",
+      "html": "<div class=\"ds-stage\"><ul class=\"ds-cl\"><li class=\"ds-wip\"><b>CCNA 200-301</b><span class=\"ds-m\">Cisco, in preparation</span></li><li><b>Cybersecurity Essentials (LFC108)</b><span class=\"ds-m\">The Linux Foundation, Jan 2026</span><a class=\"ds-v\" href=\"#\">Verify<span class=\"ds-sr\"> Cybersecurity Essentials (LFC108)</span></a></li></ul></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-cl{list-style:none;margin:0;padding:0}.ds-cl li{padding:10px 0;border-top:1px solid #272b32;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline}.ds-cl li:last-child{border-bottom:1px solid #272b32}.ds-cl b{font-weight:700;font-size:16px;line-height:1.35}.ds-m{grid-column:1;color:#a4abb6;font-size:14px}.ds-v{grid-column:2;grid-row:1/span 2;align-self:center;font-weight:700;font-size:15px;padding:6px 0;color:#3fcbe2;text-underline-offset:3px}.ds-v:focus-visible{outline:3px solid #3fcbe2;outline-offset:3px;border-radius:4px}.ds-wip b::after{content:\"\";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fcbe2;margin-left:8px;vertical-align:2px}.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"
+    },
+    {
+      "name": "Section label and heading",
+      "kind": "custom",
+      "refersTo": "section-label",
+      "description": "Mono muted label with the number in cyan, 12px above a plain statement heading; five in all, no other labels above headings.",
+      "html": "<div class=\"ds-stage\"><p class=\"ds-lbl\"><span>01</span> / Case studies</p><h2 class=\"ds-sh\">Five projects, each with a measured result.</h2></div>",
+      "css": ".ds-stage{background:#000;color:#e7e9ec;padding:20px;font-family:'Hanken Grotesk','Hanken Fallback',system-ui,sans-serif;font-size:17px;line-height:1.6}.ds-lbl{margin:0 0 12px;font:500 13px 'Martian Mono',ui-monospace,monospace;letter-spacing:.02em;color:#a4abb6}.ds-lbl span{color:#3fcbe2}.ds-sh{margin:0;font-size:32px;font-weight:900;letter-spacing:-.015em;line-height:1.15}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Proof first",
+    "overview": "**Creative North Star: \"Proof first\"**\n\nA recruiter should leave with one sentence: ping says a network is up, Oussema's validator says whether it is right (9 of 9 injected faults caught, ping caught 1). The hero says it as a point-of-view headline, with Oussema standing in front of a faint copy of the lab network. Right under it, the same network is drawn in full, in cyan, with 9/9 and 1/9 as its caption. Then the evidence: five case studies that each end in a measured outcome, experience, skills, and certifications that can be checked.",
+    "keyCharacteristics": [
+      "Black ground (graphite for raised surfaces), one cyan accent, dark by default.",
+      "A sticky top bar: initials, hop counter, Motion and theme buttons.",
+      "Hero: name, role, availability label, headline, sub-line, Download CV and Email me; the cut-out portrait on the right, the lab network faint behind it.",
+      "A slow, pausable ticker of certifications and key skills under the hero.",
+      "The signature: the netops-intent-lab topology as a full-width cyan line drawing.",
+      "Small mono section labels (\"01 / Case studies\") over plain statement headings.",
+      "Rows and rules; the only cards are the case studies, which stack as you scroll on wide screens. Flat: no shadows."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Cyan is the only accent. Fault red is a status colour, limited to the CS-01 fault story. No gradients as decoration, no glow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Number Rule",
+        "body": "In an outcome line, only the measured numbers (9/9, 1/9, 4, 6, 9, 8, 3) are cyan; the words stay ink. In the topology caption, 9/9 is cyan and 1/9 is muted.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** keep the name, headline and both buttons in the first screen at 375px and 1440px.",
+      "**Do** end every case study with an outcome line, and keep CS-01's Known limit.",
+      "**Do** regenerate the drawing and the hero background with `scripts/topology.py` if the lab changes, and keep them to the lab's real nodes and links.",
+      "**Do** check every Verify link logged-out before adding it.",
+      "**Do** check at 360px: no horizontal scroll, visible focus, alt text on the portrait, reduced motion respected, both themes.",
+      "**Do** keep the hero network behind the portrait and away from the text."
+    ],
+    "donts": [
+      "**Don't** add badge images or logo walls for certifications.",
+      "**Don't** add skill percentages, bars, chips or self-ratings, or present tools as projects.",
+      "**Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.",
+      "**Don't** add shadows, glows or a second accent colour; fault red stays in the CS-01 fault story.",
+      "**Don't** put the fault story, or any red, in the hero.",
+      "**Don't** add motion beyond the list above, or a second marquee.",
+      "**Don't** put the portrait back in a card or frame.",
+      "**Don't** nest cards.",
+      "**Don't** write the Notes posts or rewrite Oussema's lines."
+    ]
+  }
+}
