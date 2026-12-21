@@ -9,8 +9,8 @@
 <meta property="og:title" content="Oussema Neffati | Network &amp; Security Engineering Student">
 <meta property="og:image" content="https://oussemaneffati.me/photo.jpg">
 <meta property="og:description" content="Network automation, routing and security projects. Open to a PFE internship from January 2027.">
-<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15171b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#15171b">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171b'/%3E%3Cpath d='M14 44h12l6-24 6 24h12' fill='none' stroke='%233fcbe2' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -22,7 +22,7 @@
 @font-face{font-family:"Hanken Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:98%;ascent-override:100%;descent-override:26%;line-gap-override:0%}
 
 :root{
-  color-scheme:dark light;
+  color-scheme:dark;
   --bg:light-dark(#f4f5f7,#15171b);
   --raised:light-dark(#ffffff,#1c1f24);
   --rule:light-dark(#d6dae1,#2c3038);
@@ -35,6 +35,7 @@
   --sans:"Hanken Grotesk","Hanken Fallback",system-ui,sans-serif;
   --mono:"Martian Mono",ui-monospace,monospace;
 }
+:root[data-theme="light"]{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -50,7 +51,7 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .id{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.02em}
 
 /* Hero */
-.hero{padding:56px 0 64px;border-top:0}
+.hero{padding:76px 0 56px;border-top:0}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
 .who h1{font-size:22px;font-weight:800;line-height:1.25}
 .who p{font-weight:500;font-size:16px;color:var(--muted)}
@@ -65,6 +66,12 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .btn.ghost{color:var(--ink)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .photo{justify-self:end;width:100%;max-width:440px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}
+
+/* Theme toggle */
+.hero .wrap{position:relative}
+.theme{position:absolute;top:-36px;right:40px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.theme svg{width:18px;height:18px}
+.theme:hover{border-color:var(--cyan)}
 
 /* Credential strip */
 .creds{background:var(--raised);padding:40px 0}
@@ -151,6 +158,8 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .trace{margin:20px 0 24px}
   .btn{flex:1 1 0;justify-content:center;padding:0 12px;white-space:nowrap}
   .sh{font-size:26px}
+  .theme{position:static;justify-self:end;grid-column:1/-1;margin-bottom:12px}
+  .theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .creds .cols{grid-template-columns:minmax(0,1fr)}
   .case{grid-template-columns:minmax(0,1fr);padding:26px 0}
   .case .meta{flex-direction:row;gap:12px;align-items:baseline}
@@ -169,6 +178,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   <section class="hero" aria-label="Introduction">
     <div class="wrap grid">
       <div>
+        <button class="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Light theme</span></button>
         <div class="who"><h1>Oussema Neffati</h1><p>Network &amp; security engineering student, ESPRIT, Tunis</p></div>
         <h2 class="pov">Ping caught 1 of 9 faults. My validator caught all 9.</h2>
         <p class="pov-note">I build networks as code and test them against their design. Looking for a 6-month PFE from January 2027.</p>
@@ -465,5 +475,11 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   </section>
 </main>
 <footer><div class="wrap">Built and maintained by Oussema Neffati. Last updated December 2026.</div></footer>
+<script>
+(()=>{const b=document.querySelector('.theme'),r=document.documentElement,t=b.querySelector('span');
+const set=l=>{if(l)r.dataset.theme='light';else delete r.dataset.theme;t.textContent=l?'Dark theme':'Light theme';};
+set(r.dataset.theme==='light');
+b.addEventListener('click',()=>{const l=r.dataset.theme!=='light';set(l);try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}});})();
+</script>
 </body>
 </html>
