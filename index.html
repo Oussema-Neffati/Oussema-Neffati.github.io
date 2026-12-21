@@ -238,37 +238,35 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
       <h2 class="sr" id="topo-title">The network behind the headline</h2>
       <figure>
 <!-- topology:start -->
-<svg class="t-wide" viewBox="0 0 1200 380" role="img" aria-label="netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway, OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.">
+<svg class="t-wide" viewBox="0 0 1200 380" role="img" aria-label="netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway over the access switch, OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.">
 <g font-family="Hanken Grotesk,Hanken Fallback,Arial,sans-serif" font-size="17">
 <rect class="area" x="18" y="34" width="506" height="330" rx="16"/>
 <rect class="area" x="676" y="34" width="506" height="330" rx="16"/>
 <rect class="ospf" x="262" y="70" width="236" height="252" rx="10"/>
 <rect class="ospf" x="702" y="70" width="236" height="252" rx="10"/>
 <g class="links">
-<line x1="600" y1="120" x2="455" y2="120" pathLength="1"/>
-<line x1="600" y1="120" x2="745" y2="120" pathLength="1"/>
-<line x1="600" y1="270" x2="455" y2="270" pathLength="1"/>
-<line x1="600" y1="270" x2="745" y2="270" pathLength="1"/>
-<line class="ibgp" x1="455" y1="120" x2="455" y2="270" pathLength="1"/>
-<line x1="455" y1="120" x2="305" y2="120" pathLength="1"/>
-<line x1="455" y1="120" x2="305" y2="270" pathLength="1"/>
-<line x1="455" y1="270" x2="305" y2="120" pathLength="1"/>
-<line x1="455" y1="270" x2="305" y2="270" pathLength="1"/>
-<line x1="305" y1="120" x2="305" y2="270" pathLength="1"/>
-<line x1="305" y1="120" x2="175" y2="195" pathLength="1"/>
-<line x1="305" y1="270" x2="175" y2="195" pathLength="1"/>
-<line x1="175" y1="195" x2="62" y2="135" pathLength="1"/>
-<line x1="175" y1="195" x2="62" y2="255" pathLength="1"/>
-<line class="ibgp" x1="745" y1="120" x2="745" y2="270" pathLength="1"/>
-<line x1="745" y1="120" x2="895" y2="120" pathLength="1"/>
-<line x1="745" y1="120" x2="895" y2="270" pathLength="1"/>
-<line x1="745" y1="270" x2="895" y2="120" pathLength="1"/>
-<line x1="745" y1="270" x2="895" y2="270" pathLength="1"/>
-<line x1="895" y1="120" x2="895" y2="270" pathLength="1"/>
-<line x1="895" y1="120" x2="1025" y2="195" pathLength="1"/>
-<line x1="895" y1="270" x2="1025" y2="195" pathLength="1"/>
-<line x1="1025" y1="195" x2="1138" y2="135" pathLength="1"/>
-<line x1="1025" y1="195" x2="1138" y2="255" pathLength="1"/>
+<line data-link="W1" data-a="ISP1" data-b="A-E1" x1="600" y1="120" x2="455" y2="120" pathLength="1"/>
+<line data-link="W2" data-a="ISP2" data-b="A-E2" x1="600" y1="270" x2="455" y2="270" pathLength="1"/>
+<line data-link="W3" data-a="ISP1" data-b="B-E1" x1="600" y1="120" x2="745" y2="120" pathLength="1"/>
+<line data-link="W4" data-a="ISP2" data-b="B-E2" x1="600" y1="270" x2="745" y2="270" pathLength="1"/>
+<line data-link="A1" data-a="A-E1" data-b="A-C1" x1="455" y1="120" x2="305" y2="120" pathLength="1"/>
+<line data-link="A2" data-a="A-E1" data-b="A-C2" x1="455" y1="120" x2="305" y2="270" pathLength="1"/>
+<line data-link="A3" data-a="A-E2" data-b="A-C1" x1="455" y1="270" x2="305" y2="120" pathLength="1"/>
+<line data-link="A4" data-a="A-E2" data-b="A-C2" x1="455" y1="270" x2="305" y2="270" pathLength="1"/>
+<line class="ibgp" data-link="A5" data-a="A-E1" data-b="A-E2" x1="455" y1="120" x2="455" y2="270" pathLength="1"/>
+<line data-link="A-T1" data-a="A-C1" data-b="A-SW" x1="305" y1="120" x2="175" y2="195" pathLength="1"/>
+<line data-link="A-T2" data-a="A-C2" data-b="A-SW" x1="305" y1="270" x2="175" y2="195" pathLength="1"/>
+<line data-link="A-H1" data-a="A-SW" data-b="h-a1" x1="175" y1="195" x2="62" y2="135" pathLength="1"/>
+<line data-link="A-H2" data-a="A-SW" data-b="h-a2" x1="175" y1="195" x2="62" y2="255" pathLength="1"/>
+<line data-link="B1" data-a="B-E1" data-b="B-C1" x1="745" y1="120" x2="895" y2="120" pathLength="1"/>
+<line data-link="B2" data-a="B-E1" data-b="B-C2" x1="745" y1="120" x2="895" y2="270" pathLength="1"/>
+<line data-link="B3" data-a="B-E2" data-b="B-C1" x1="745" y1="270" x2="895" y2="120" pathLength="1"/>
+<line data-link="B4" data-a="B-E2" data-b="B-C2" x1="745" y1="270" x2="895" y2="270" pathLength="1"/>
+<line class="ibgp" data-link="B5" data-a="B-E1" data-b="B-E2" x1="745" y1="120" x2="745" y2="270" pathLength="1"/>
+<line data-link="B-T1" data-a="B-C1" data-b="B-SW" x1="895" y1="120" x2="1025" y2="195" pathLength="1"/>
+<line data-link="B-T2" data-a="B-C2" data-b="B-SW" x1="895" y1="270" x2="1025" y2="195" pathLength="1"/>
+<line data-link="B-H1" data-a="B-SW" data-b="h-b1" x1="1025" y1="195" x2="1138" y2="135" pathLength="1"/>
+<line data-link="B-H2" data-a="B-SW" data-b="h-b2" x1="1025" y1="195" x2="1138" y2="255" pathLength="1"/>
 </g><g class="nodes">
 <circle cx="600" cy="120" r="28" class="ring"/><circle cx="600" cy="120" r="22"/><path class="ico" d="M592 116h16M605 112l3 4-3 4M608 124h-16M595 120l-3 4 3 4"/>
 <circle cx="600" cy="270" r="28" class="ring"/><circle cx="600" cy="270" r="22"/><path class="ico" d="M592 266h16M605 262l3 4-3 4M608 274h-16M595 270l-3 4 3 4"/>
@@ -304,47 +302,45 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 <text class="nl" x="1138" y="173" text-anchor="middle">h-b1</text>
 <text class="nl" x="1138" y="293" text-anchor="middle">h-b2</text>
 <text class="pl acc" x="443" y="201" text-anchor="end" font-size="16">iBGP</text>
-<text class="pl p" x="317" y="201" text-anchor="start" font-size="16">VRRP</text>
+<text class="pl p" x="305" y="201" text-anchor="middle" font-size="16">VRRP</text>
 <text class="pl p" x="380" y="258" text-anchor="middle" font-size="16">OSPF</text>
 <text class="pl p" x="175" y="232" text-anchor="middle" font-size="16">VLANs</text>
 <text class="pl acc" x="757" y="201" text-anchor="start" font-size="16">iBGP</text>
-<text class="pl p" x="883" y="201" text-anchor="end" font-size="16">VRRP</text>
+<text class="pl p" x="895" y="201" text-anchor="middle" font-size="16">VRRP</text>
 <text class="pl p" x="820" y="258" text-anchor="middle" font-size="16">OSPF</text>
 <text class="pl p" x="1025" y="232" text-anchor="middle" font-size="16">VLANs</text>
 <text class="sl" x="38" y="60" text-anchor="start">Site A, AS 65001</text>
 <text class="sl" x="1162" y="60" text-anchor="end">Site B, AS 65002</text>
 </g></svg>
-<svg class="t-tall" viewBox="0 0 340 720" role="img" aria-label="netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway, OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.">
+<svg class="t-tall" viewBox="0 0 340 720" role="img" aria-label="netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway over the access switch, OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.">
 <g font-family="Hanken Grotesk,Hanken Fallback,Arial,sans-serif" font-size="14">
 <rect class="area" x="4" y="4" width="332" height="318" rx="16"/>
 <rect class="area" x="4" y="398" width="332" height="318" rx="16"/>
 <rect class="ospf" x="62" y="150" width="216" height="160" rx="10"/>
 <rect class="ospf" x="62" y="410" width="216" height="160" rx="10"/>
 <g class="links">
-<line x1="100" y1="360" x2="100" y2="280" pathLength="1"/>
-<line x1="100" y1="360" x2="100" y2="440" pathLength="1"/>
-<line x1="240" y1="360" x2="240" y2="280" pathLength="1"/>
-<line x1="240" y1="360" x2="240" y2="440" pathLength="1"/>
-<line class="ibgp" x1="100" y1="280" x2="240" y2="280" pathLength="1"/>
-<line x1="100" y1="280" x2="100" y2="190" pathLength="1"/>
-<line x1="100" y1="280" x2="240" y2="190" pathLength="1"/>
-<line x1="240" y1="280" x2="100" y2="190" pathLength="1"/>
-<line x1="240" y1="280" x2="240" y2="190" pathLength="1"/>
-<line x1="100" y1="190" x2="240" y2="190" pathLength="1"/>
-<line x1="100" y1="190" x2="170" y2="118" pathLength="1"/>
-<line x1="240" y1="190" x2="170" y2="118" pathLength="1"/>
-<line x1="170" y1="118" x2="112" y2="58" pathLength="1"/>
-<line x1="170" y1="118" x2="228" y2="58" pathLength="1"/>
-<line class="ibgp" x1="100" y1="440" x2="240" y2="440" pathLength="1"/>
-<line x1="100" y1="440" x2="100" y2="530" pathLength="1"/>
-<line x1="100" y1="440" x2="240" y2="530" pathLength="1"/>
-<line x1="240" y1="440" x2="100" y2="530" pathLength="1"/>
-<line x1="240" y1="440" x2="240" y2="530" pathLength="1"/>
-<line x1="100" y1="530" x2="240" y2="530" pathLength="1"/>
-<line x1="100" y1="530" x2="170" y2="602" pathLength="1"/>
-<line x1="240" y1="530" x2="170" y2="602" pathLength="1"/>
-<line x1="170" y1="602" x2="112" y2="662" pathLength="1"/>
-<line x1="170" y1="602" x2="228" y2="662" pathLength="1"/>
+<line data-link="W1" data-a="ISP1" data-b="A-E1" x1="100" y1="360" x2="100" y2="280" pathLength="1"/>
+<line data-link="W2" data-a="ISP2" data-b="A-E2" x1="240" y1="360" x2="240" y2="280" pathLength="1"/>
+<line data-link="W3" data-a="ISP1" data-b="B-E1" x1="100" y1="360" x2="100" y2="440" pathLength="1"/>
+<line data-link="W4" data-a="ISP2" data-b="B-E2" x1="240" y1="360" x2="240" y2="440" pathLength="1"/>
+<line data-link="A1" data-a="A-E1" data-b="A-C1" x1="100" y1="280" x2="100" y2="190" pathLength="1"/>
+<line data-link="A2" data-a="A-E1" data-b="A-C2" x1="100" y1="280" x2="240" y2="190" pathLength="1"/>
+<line data-link="A3" data-a="A-E2" data-b="A-C1" x1="240" y1="280" x2="100" y2="190" pathLength="1"/>
+<line data-link="A4" data-a="A-E2" data-b="A-C2" x1="240" y1="280" x2="240" y2="190" pathLength="1"/>
+<line class="ibgp" data-link="A5" data-a="A-E1" data-b="A-E2" x1="100" y1="280" x2="240" y2="280" pathLength="1"/>
+<line data-link="A-T1" data-a="A-C1" data-b="A-SW" x1="100" y1="190" x2="170" y2="118" pathLength="1"/>
+<line data-link="A-T2" data-a="A-C2" data-b="A-SW" x1="240" y1="190" x2="170" y2="118" pathLength="1"/>
+<line data-link="A-H1" data-a="A-SW" data-b="h-a1" x1="170" y1="118" x2="112" y2="58" pathLength="1"/>
+<line data-link="A-H2" data-a="A-SW" data-b="h-a2" x1="170" y1="118" x2="228" y2="58" pathLength="1"/>
+<line data-link="B1" data-a="B-E1" data-b="B-C1" x1="100" y1="440" x2="100" y2="530" pathLength="1"/>
+<line data-link="B2" data-a="B-E1" data-b="B-C2" x1="100" y1="440" x2="240" y2="530" pathLength="1"/>
+<line data-link="B3" data-a="B-E2" data-b="B-C1" x1="240" y1="440" x2="100" y2="530" pathLength="1"/>
+<line data-link="B4" data-a="B-E2" data-b="B-C2" x1="240" y1="440" x2="240" y2="530" pathLength="1"/>
+<line class="ibgp" data-link="B5" data-a="B-E1" data-b="B-E2" x1="100" y1="440" x2="240" y2="440" pathLength="1"/>
+<line data-link="B-T1" data-a="B-C1" data-b="B-SW" x1="100" y1="530" x2="170" y2="602" pathLength="1"/>
+<line data-link="B-T2" data-a="B-C2" data-b="B-SW" x1="240" y1="530" x2="170" y2="602" pathLength="1"/>
+<line data-link="B-H1" data-a="B-SW" data-b="h-b1" x1="170" y1="602" x2="112" y2="662" pathLength="1"/>
+<line data-link="B-H2" data-a="B-SW" data-b="h-b2" x1="170" y1="602" x2="228" y2="662" pathLength="1"/>
 </g><g class="nodes">
 <circle cx="100" cy="360" r="28" class="ring"/><circle cx="100" cy="360" r="22"/><path class="ico" d="M92 356h16M105 352l3 4-3 4M108 364h-16M95 360l-3 4 3 4"/>
 <circle cx="240" cy="360" r="28" class="ring"/><circle cx="240" cy="360" r="22"/><path class="ico" d="M232 356h16M245 352l3 4-3 4M248 364h-16M235 360l-3 4 3 4"/>

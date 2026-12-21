@@ -13,13 +13,16 @@ Standard library only.
 import sys
 from pathlib import Path
 
-LINKS = [("ISP1", "A-E1"), ("ISP1", "B-E1"), ("ISP2", "A-E2"), ("ISP2", "B-E2")]
+# Links as in intent/network.yml of netops-intent-lab, with the lab's link IDs.
+# There is no core-to-core link: VRRP runs over the trunks through the access switch.
+LINKS = [("ISP1", "A-E1", "W1"), ("ISP2", "A-E2", "W2"), ("ISP1", "B-E1", "W3"), ("ISP2", "B-E2", "W4")]
 for s in "AB":
-    LINKS += [(f"{s}-E1", f"{s}-E2", "ibgp"),
-              (f"{s}-E1", f"{s}-C1"), (f"{s}-E1", f"{s}-C2"), (f"{s}-E2", f"{s}-C1"), (f"{s}-E2", f"{s}-C2"),
-              (f"{s}-C1", f"{s}-C2"),
-              (f"{s}-C1", f"{s}-SW"), (f"{s}-C2", f"{s}-SW"),
-              (f"{s}-SW", f"h-{s.lower()}1"), (f"{s}-SW", f"h-{s.lower()}2")]
+    h = s.lower()
+    LINKS += [(f"{s}-E1", f"{s}-C1", f"{s}1"), (f"{s}-E1", f"{s}-C2", f"{s}2"),
+              (f"{s}-E2", f"{s}-C1", f"{s}3"), (f"{s}-E2", f"{s}-C2", f"{s}4"),
+              (f"{s}-E1", f"{s}-E2", f"{s}5"),                      # edge cross-link, carries iBGP
+              (f"{s}-C1", f"{s}-SW", f"{s}-T1"), (f"{s}-C2", f"{s}-SW", f"{s}-T2"),   # trunks
+              (f"{s}-SW", f"h-{h}1", f"{s}-H1"), (f"{s}-SW", f"h-{h}2", f"{s}-H2")]
 
 def kind(n):
     if n.startswith("ISP"): return "isp"
@@ -49,7 +52,7 @@ def wide():
         f = (lambda x: W - x) if mir else (lambda x: x)
         side_out = "start" if not mir else "end"
         proto += [(f(443), 201, "iBGP", "end" if not mir else "start", "acc"),
-                  (f(317), 201, "VRRP", "start" if not mir else "end", "p"),
+                  (f(305), 201, "VRRP", "middle", "p"),
                   (f(380), 258, "OSPF", "middle", "p"),
                   (f(175), 232, "VLANs", "middle", "p")]
     areas = [(18, 34, 506, 330, "Site A, AS 65001", 38, 60, "start"),
@@ -101,8 +104,8 @@ def svg(layout, cls, label):
     o.append('<g class="links">')
     for l in LINKS:
         (x1, y1), (x2, y2) = pos[l[0]], pos[l[1]]
-        c = ' class="ibgp"' if len(l) > 2 else ""
-        o.append(f'<line{c} x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" pathLength="1"/>')
+        c = ' class="ibgp"' if l[2].endswith("5") and l[2][0] in "AB" else ""
+        o.append(f'<line{c} data-link="{l[2]}" data-a="{l[0]}" data-b="{l[1]}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" pathLength="1"/>')
     o.append('</g><g class="nodes">')
     for n, (x, y) in pos.items():
         k = kind(n)
@@ -129,7 +132,7 @@ def svg(layout, cls, label):
     return "\n".join(o)
 
 LABEL = ("netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. "
-         "Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway, "
+         "Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway over the access switch, "
          "OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.")
 def main():
     out = svg(wide, "t-wide", LABEL) + "\n" + svg(tall, "t-tall", LABEL)
