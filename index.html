@@ -114,7 +114,7 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .case p+p{margin-top:8px}
 .case .k{font-weight:800}
 .case .out{align-self:start}
-.result{font-size:20px;font-weight:800;line-height:1.35;padding:14px 18px;background:var(--cyan-wash);border-radius:10px}
+.result{font-size:20px;font-weight:800;line-height:1.35;margin-top:2px}
 .result .n{color:var(--cyan)}
 .case .nolink{display:block;margin-top:14px;color:var(--muted);font-size:15px}
 .case.lead h3{font-size:30px}
@@ -394,7 +394,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p><span class="k">What I did.</span> Described a 16-node, two-site network with two providers in one YAML intent file. Ansible and Jinja2 generate every router config; Containerlab and FRRouting run it. A Python validator runs 100 checks (OSPF, BGP, BFD, VRRP, reachability) in about 12 s.</p>
           </div>
           <div class="out">
-            <p class="result"><span class="n">9/9</span> injected faults caught by the validator, <span class="n">1/9</span> by ping. 3 real design bugs found.</p>
+            <p class="result"><span aria-hidden="true">→ </span><span class="n">9/9</span> injected faults caught by the validator, <span class="n">1/9</span> by ping. 3 real design bugs found.</p>
             <p class="limit"><b>Known limit:</b> the validator checks control-plane state and pings, not the forwarding path of every flow.</p>
             <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab">netops-intent-lab on GitHub</a>
           </div>
@@ -407,7 +407,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p><span class="k">What I did.</span> Built a 4-zone network behind OPNsense and pfSense firewalls and integrated 6 security platforms, including Wazuh, Suricata and TheHive. ESPRIT project.</p>
           </div>
           <div class="out">
-            <p class="result"><span class="n">4</span> network zones, <span class="n">6</span> security platforms integrated.</p>
+            <p class="result"><span aria-hidden="true">→ </span><span class="n">4</span> network zones, <span class="n">6</span> security platforms integrated.</p>
             <span class="nolink">No public repository</span>
           </div>
         </li>
@@ -419,7 +419,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p><span class="k">What I did.</span> A Jenkins pipeline for a Spring Boot API with blocking secret, image and port-exposure gates (Gitleaks, Trivy, Nmap), plus SonarQube and OWASP ZAP. It deploys to Kubernetes (Minikube), monitored with Prometheus and Grafana.</p>
           </div>
           <div class="out">
-            <p class="result">Trivy blocked the pipeline on <span class="n">9</span> critical image vulnerabilities; all patched.</p>
+            <p class="result"><span aria-hidden="true">→ </span>Trivy blocked the pipeline on <span class="n">9</span> critical image vulnerabilities; all patched.</p>
             <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management">devsecops-student-management on GitHub</a>
           </div>
         </li>
@@ -431,7 +431,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p><span class="k">What I did.</span> A 17-device Packet Tracer network with 6 VLANs and 7 OSPF routers: Rapid PVST+, LACP, HSRP, ACLs, NAT, port security, DHCP snooping and DAI, built in 11 phases.</p>
           </div>
           <div class="out">
-            <p class="result"><span class="n">8</span> injected faults diagnosed and documented.</p>
+            <p class="result"><span aria-hidden="true">→ </span><span class="n">8</span> injected faults diagnosed and documented.</p>
             <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab">ccna-master-lab on GitHub</a>
           </div>
         </li>
@@ -443,7 +443,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p><span class="k">What I did.</span> Ran ARP spoofing, a TCP SYN flood and a Smurf attack from Kali Linux against Metasploitable (Metasploit, Scapy) and analysed each in Wireshark.</p>
           </div>
           <div class="out">
-            <p class="result"><span class="n">3</span> attacks reproduced, with mitigations documented (DAI, SYN cookies, uRPF).</p>
+            <p class="result"><span aria-hidden="true">→ </span><span class="n">3</span> attacks reproduced, with mitigations documented (DAI, SYN cookies, uRPF).</p>
             <a class="repo" href="https://github.com/Oussema-Neffati/network-security-lab">network-security-lab on GitHub</a>
           </div>
         </li>
