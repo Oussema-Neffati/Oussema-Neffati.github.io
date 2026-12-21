@@ -1,0 +1,379 @@
+{
+ "_about": "netops-intent-lab topology (github.com/Oussema-Neffati/netops-intent-lab): nodes and links from intent/network.yml, faults from results/fault-ledger.md (only the ones tied to one link: 6, 7 and 8 are not). x,y: wide layout in 0-1 space (the CS-01 drawing is 1200x380); tall: phone layout (340x720). Single source for scripts/topology.py and the hero.",
+ "nodes": [
+  {
+   "id": "ISP1",
+   "kind": "isp",
+   "site": null,
+   "x": 0.5,
+   "y": 0.31579,
+   "tall": {
+    "x": 0.29412,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "ISP2",
+   "kind": "isp",
+   "site": null,
+   "x": 0.5,
+   "y": 0.71053,
+   "tall": {
+    "x": 0.70588,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "A-E1",
+   "kind": "edge",
+   "site": "A",
+   "x": 0.37917,
+   "y": 0.31579,
+   "tall": {
+    "x": 0.29412,
+    "y": 0.38889
+   }
+  },
+  {
+   "id": "A-E2",
+   "kind": "edge",
+   "site": "A",
+   "x": 0.37917,
+   "y": 0.71053,
+   "tall": {
+    "x": 0.70588,
+    "y": 0.38889
+   }
+  },
+  {
+   "id": "A-C1",
+   "kind": "core",
+   "site": "A",
+   "x": 0.25417,
+   "y": 0.31579,
+   "tall": {
+    "x": 0.29412,
+    "y": 0.26389
+   }
+  },
+  {
+   "id": "A-C2",
+   "kind": "core",
+   "site": "A",
+   "x": 0.25417,
+   "y": 0.71053,
+   "tall": {
+    "x": 0.70588,
+    "y": 0.26389
+   }
+  },
+  {
+   "id": "A-SW",
+   "kind": "sw",
+   "site": "A",
+   "x": 0.14583,
+   "y": 0.51316,
+   "tall": {
+    "x": 0.5,
+    "y": 0.16389
+   }
+  },
+  {
+   "id": "h-a1",
+   "kind": "host",
+   "site": "A",
+   "x": 0.05167,
+   "y": 0.35526,
+   "tall": {
+    "x": 0.32941,
+    "y": 0.08056
+   }
+  },
+  {
+   "id": "h-a2",
+   "kind": "host",
+   "site": "A",
+   "x": 0.05167,
+   "y": 0.67105,
+   "tall": {
+    "x": 0.67059,
+    "y": 0.08056
+   }
+  },
+  {
+   "id": "B-E1",
+   "kind": "edge",
+   "site": "B",
+   "x": 0.62083,
+   "y": 0.31579,
+   "tall": {
+    "x": 0.29412,
+    "y": 0.61111
+   }
+  },
+  {
+   "id": "B-E2",
+   "kind": "edge",
+   "site": "B",
+   "x": 0.62083,
+   "y": 0.71053,
+   "tall": {
+    "x": 0.70588,
+    "y": 0.61111
+   }
+  },
+  {
+   "id": "B-C1",
+   "kind": "core",
+   "site": "B",
+   "x": 0.74583,
+   "y": 0.31579,
+   "tall": {
+    "x": 0.29412,
+    "y": 0.73611
+   }
+  },
+  {
+   "id": "B-C2",
+   "kind": "core",
+   "site": "B",
+   "x": 0.74583,
+   "y": 0.71053,
+   "tall": {
+    "x": 0.70588,
+    "y": 0.73611
+   }
+  },
+  {
+   "id": "B-SW",
+   "kind": "sw",
+   "site": "B",
+   "x": 0.85417,
+   "y": 0.51316,
+   "tall": {
+    "x": 0.5,
+    "y": 0.83611
+   }
+  },
+  {
+   "id": "h-b1",
+   "kind": "host",
+   "site": "B",
+   "x": 0.94833,
+   "y": 0.35526,
+   "tall": {
+    "x": 0.32941,
+    "y": 0.91944
+   }
+  },
+  {
+   "id": "h-b2",
+   "kind": "host",
+   "site": "B",
+   "x": 0.94833,
+   "y": 0.67105,
+   "tall": {
+    "x": 0.67059,
+    "y": 0.91944
+   }
+  }
+ ],
+ "links": [
+  {
+   "id": "W1",
+   "a": "ISP1",
+   "b": "A-E1",
+   "type": "wan"
+  },
+  {
+   "id": "W2",
+   "a": "ISP2",
+   "b": "A-E2",
+   "type": "wan"
+  },
+  {
+   "id": "W3",
+   "a": "ISP1",
+   "b": "B-E1",
+   "type": "wan"
+  },
+  {
+   "id": "W4",
+   "a": "ISP2",
+   "b": "B-E2",
+   "type": "wan"
+  },
+  {
+   "id": "A1",
+   "a": "A-E1",
+   "b": "A-C1",
+   "type": "ospf"
+  },
+  {
+   "id": "A2",
+   "a": "A-E1",
+   "b": "A-C2",
+   "type": "ospf"
+  },
+  {
+   "id": "A3",
+   "a": "A-E2",
+   "b": "A-C1",
+   "type": "ospf"
+  },
+  {
+   "id": "A4",
+   "a": "A-E2",
+   "b": "A-C2",
+   "type": "ospf"
+  },
+  {
+   "id": "A5",
+   "a": "A-E1",
+   "b": "A-E2",
+   "type": "ibgp"
+  },
+  {
+   "id": "A-T1",
+   "a": "A-C1",
+   "b": "A-SW",
+   "type": "trunk"
+  },
+  {
+   "id": "A-T2",
+   "a": "A-C2",
+   "b": "A-SW",
+   "type": "trunk"
+  },
+  {
+   "id": "A-H1",
+   "a": "A-SW",
+   "b": "h-a1",
+   "type": "access"
+  },
+  {
+   "id": "A-H2",
+   "a": "A-SW",
+   "b": "h-a2",
+   "type": "access"
+  },
+  {
+   "id": "B1",
+   "a": "B-E1",
+   "b": "B-C1",
+   "type": "ospf"
+  },
+  {
+   "id": "B2",
+   "a": "B-E1",
+   "b": "B-C2",
+   "type": "ospf"
+  },
+  {
+   "id": "B3",
+   "a": "B-E2",
+   "b": "B-C1",
+   "type": "ospf"
+  },
+  {
+   "id": "B4",
+   "a": "B-E2",
+   "b": "B-C2",
+   "type": "ospf"
+  },
+  {
+   "id": "B5",
+   "a": "B-E1",
+   "b": "B-E2",
+   "type": "ibgp"
+  },
+  {
+   "id": "B-T1",
+   "a": "B-C1",
+   "b": "B-SW",
+   "type": "trunk"
+  },
+  {
+   "id": "B-T2",
+   "a": "B-C2",
+   "b": "B-SW",
+   "type": "trunk"
+  },
+  {
+   "id": "B-H1",
+   "a": "B-SW",
+   "b": "h-b1",
+   "type": "access"
+  },
+  {
+   "id": "B-H2",
+   "a": "B-SW",
+   "b": "h-b2",
+   "type": "access"
+  }
+ ],
+ "faults": [
+  {
+   "n": 1,
+   "link": "W1",
+   "fault": "WAN link W1 shut down (isp1 eth1, towards a-edge1)",
+   "caught_by": [
+    "BGP session",
+    "BFD",
+    "BGP prefixes",
+    "path count (ECMP)"
+   ],
+   "ping": "missed"
+  },
+  {
+   "n": 2,
+   "link": "A1",
+   "fault": "passive-interface on a router-to-router link (a-edge1 eth2, link A1)",
+   "caught_by": [
+    "OSPF adjacency",
+    "path count (ECMP)"
+   ],
+   "ping": "missed"
+  },
+  {
+   "n": 3,
+   "link": "A3",
+   "fault": "MTU lowered to 1400 on a-edge2 eth2 (link A3, a-core1 keeps its MTU)",
+   "caught_by": [
+    "OSPF adjacency",
+    "path count (ECMP)"
+   ],
+   "ping": "missed"
+  },
+  {
+   "n": 4,
+   "link": "B1",
+   "fault": "hello interval 5 s on b-edge1 eth2 (link B1, b-core1 keeps 10 s)",
+   "caught_by": [
+    "OSPF adjacency",
+    "path count (ECMP)"
+   ],
+   "ping": "missed"
+  },
+  {
+   "n": 5,
+   "link": "B4",
+   "fault": "b-core2 puts link B4 in area 1 (b-edge2 keeps area 0)",
+   "caught_by": [
+    "OSPF adjacency",
+    "path count (ECMP)"
+   ],
+   "ping": "missed"
+  },
+  {
+   "n": 9,
+   "link": "A-T1",
+   "fault": "a-core1 loses its trunk to a-sw1: a-core2 must take over the gateway",
+   "caught_by": [
+    "path count (ECMP)",
+    "VRRP role"
+   ],
+   "ping": "missed"
+  }
+ ]
+}

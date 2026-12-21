@@ -5,41 +5,35 @@
     python3 scripts/topology.py --write   replace them in index.html, between
                                           <!-- topology:start --> and <!-- topology:end -->
 
-Nodes and links are the lab's real ones (github.com/Oussema-Neffati/netops-intent-lab):
+Nodes, links and their 0-1 positions come from topology.json (the single source for this
+drawing and the hero). They are the lab's real ones (github.com/Oussema-Neffati/netops-intent-lab):
 2 ISPs, and per site 2 edge routers (iBGP), 2 core routers (VRRP), OSPF between them,
 1 access switch and 2 hosts: 16 nodes. Colours come from the page's CSS (currentColor).
 Standard library only.
 """
+import json
 import sys
 from pathlib import Path
 
+DATA = json.loads((Path(__file__).resolve().parent.parent / "topology.json").read_text(encoding="utf-8"))
 # Links as in intent/network.yml of netops-intent-lab, with the lab's link IDs.
 # There is no core-to-core link: VRRP runs over the trunks through the access switch.
-LINKS = [("ISP1", "A-E1", "W1"), ("ISP2", "A-E2", "W2"), ("ISP1", "B-E1", "W3"), ("ISP2", "B-E2", "W4")]
-for s in "AB":
-    h = s.lower()
-    LINKS += [(f"{s}-E1", f"{s}-C1", f"{s}1"), (f"{s}-E1", f"{s}-C2", f"{s}2"),
-              (f"{s}-E2", f"{s}-C1", f"{s}3"), (f"{s}-E2", f"{s}-C2", f"{s}4"),
-              (f"{s}-E1", f"{s}-E2", f"{s}5"),                      # edge cross-link, carries iBGP
-              (f"{s}-C1", f"{s}-SW", f"{s}-T1"), (f"{s}-C2", f"{s}-SW", f"{s}-T2"),   # trunks
-              (f"{s}-SW", f"h-{h}1", f"{s}-H1"), (f"{s}-SW", f"h-{h}2", f"{s}-H2")]
+LINKS = [(l["a"], l["b"], l["id"]) for l in DATA["links"]]
 
+def positions(W, H, tall=False):
+    """Node positions in px for a W x H drawing, from the 0-1 coordinates in topology.json."""
+    return {n["id"]: (round((n["tall"] if tall else n)["x"] * W), round((n["tall"] if tall else n)["y"] * H)) for n in DATA["nodes"]}
+
+KIND = {n["id"]: n["kind"] for n in DATA["nodes"]}
 def kind(n):
-    if n.startswith("ISP"): return "isp"
-    if n.endswith("SW"): return "sw"
-    if n.startswith("h-"): return "host"
-    return "rtr"
+    k = KIND[n]
+    return "rtr" if k in ("edge", "core") else k
 
 def wide():
     W, H = 1200, 380
-    pos = {"ISP1": (600, 120), "ISP2": (600, 270)}
-    lab = {"ISP1": (600, 88, "middle"), "ISP2": (600, 316, "middle")}
-    A = {"E1": (455, 120), "E2": (455, 270), "C1": (305, 120), "C2": (305, 270), "SW": (175, 195), "h1": (62, 135), "h2": (62, 255)}
+    pos = positions(W, H)
+    lab = {"ISP1": (pos["ISP1"][0], pos["ISP1"][1] - 32, "middle"), "ISP2": (pos["ISP2"][0], pos["ISP2"][1] + 46, "middle")}
     for s, mir in (("A", False), ("B", True)):
-        f = (lambda x: W - x) if mir else (lambda x: x)
-        for k, (x, y) in A.items():
-            name = f"{s}-{k}" if not k.startswith("h") else f"h-{s.lower()}{k[1]}"
-            pos[name] = (f(x), y)
         for k in ("E1", "C1"):
             x, y = pos[f"{s}-{k}"]; lab[f"{s}-{k}"] = (x, y - 32, "middle")
         for k in ("E2", "C2"):
@@ -62,14 +56,9 @@ def wide():
 
 def tall():
     W, H = 340, 720
-    pos = {"ISP1": (100, 360), "ISP2": (240, 360)}
-    lab = {"ISP1": (66, 365, "end"), "ISP2": (274, 365, "start")}
-    A = {"E1": (100, 280), "E2": (240, 280), "C1": (100, 190), "C2": (240, 190), "SW": (170, 118), "h1": (112, 58), "h2": (228, 58)}
+    pos = positions(W, H, tall=True)
+    lab = {"ISP1": (pos["ISP1"][0] - 34, pos["ISP1"][1] + 5, "end"), "ISP2": (pos["ISP2"][0] + 34, pos["ISP2"][1] + 5, "start")}
     for s, mir in (("A", False), ("B", True)):
-        f = (lambda y: H - y) if mir else (lambda y: y)
-        for k, (x, y) in A.items():
-            name = f"{s}-{k}" if not k.startswith("h") else f"h-{s.lower()}{k[1]}"
-            pos[name] = (x, f(y))
         for k in ("E1", "C1"):
             x, y = pos[f"{s}-{k}"]; lab[f"{s}-{k}"] = (x - 34, y + 5, "end")
         for k in ("E2", "C2"):

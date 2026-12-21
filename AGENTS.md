@@ -5,6 +5,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 ## Stack and files
 - Plain HTML + CSS + a little vanilla JS. No framework, no build step, no npm dependencies in the site itself.
 - `index.html` — the whole site (styles and script inline).
+- `topology.json` — the netops-intent-lab topology as data: 16 nodes (0–1 positions, kind, site), the 22 real links with their lab IDs, and the faults from the fault ledger that map to one link. Single source for `scripts/topology.py` and the hero.
 - `content/my-lines.md` — my own lines, copied into index.html by `scripts/my-lines.py`.
 - `photo.jpg` — portrait (480×480). `Oussema-Neffati-CV.pdf` — the CV linked by "Download CV".
 - `DESIGN.md` — design decisions. Read it before any visual change and update it when a decision changes.
