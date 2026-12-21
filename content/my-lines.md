@@ -39,3 +39,6 @@ An MSSP internship and 1.5 years as an officer.
 
 ## edu-heading
 Where I learned it, and courses you can verify.
+
+## skills-heading
+What I work with.

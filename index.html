@@ -127,6 +127,14 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .limit{margin-top:14px;max-width:62ch;padding:12px 16px;border:1.5px solid var(--rule);border-radius:10px;font-size:16px}
 .repo{display:inline-block;margin-top:14px;font-weight:700}
 
+/* Skills: three plain text lines */
+.skills{margin:22px 0 0;max-width:980px}
+.skills div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--rule)}
+.skills div:last-child{border-bottom:1px solid var(--rule)}
+.skills dt{font-weight:800}
+.skills dt span{display:block;font-weight:500;font-size:15px;color:var(--muted)}
+.skills dd{margin:0;color:var(--muted);max-width:70ch}
+
 /* Experience, education and certifications */
 .col{font-size:15px;font-weight:800;color:var(--muted);margin-top:22px}
 .certs h4{font-size:15px;font-weight:700;margin:22px 0 4px}
@@ -168,6 +176,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .case{grid-template-columns:120px minmax(0,1fr)}
   .case .out{grid-column:2}
   .two,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .skills div{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
   .wrap{padding:0 18px}
@@ -479,9 +488,21 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
     </div>
   </section>
 
+  <section aria-labelledby="skills-title">
+    <div class="wrap">
+      <p class="lbl"><span>03</span> / Skills</p>
+      <h2 class="sh" id="skills-title" data-line="skills-heading">What I work with.</h2>
+      <dl class="skills">
+        <div><dt>Networking</dt><dd>VLANs / 802.1Q, Rapid PVST+, LACP, HSRP / VRRP, OSPF, static routing, NAT, ACLs, port security, DAI, subnetting, BFD, BGP (working knowledge)</dd></div>
+        <div><dt>Automation and platforms <span>(working knowledge)</span></dt><dd>Linux, Docker, Git, Ansible, Jinja2, Python, YAML, Containerlab, FRRouting, Kubernetes (lab), Jenkins</dd></div>
+        <div><dt>Security and monitoring</dt><dd>Segmentation / DMZ, pfSense, OPNsense, Suricata, Wazuh, TheHive, Prometheus, Grafana</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section id="certs" aria-labelledby="edu-title">
     <div class="wrap">
-      <p class="lbl"><span>03</span> / Education and certifications</p>
+      <p class="lbl"><span>04</span> / Education and certifications</p>
       <h2 class="sh" id="edu-title" data-line="edu-heading">Where I learned it, and courses you can verify.</h2>
       <div class="two">
         <div>
@@ -529,7 +550,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap grid">
       <div>
-        <p class="lbl"><span>04</span> / Contact</p>
+        <p class="lbl"><span>05</span> / Contact</p>
         <h2 class="sh" id="contact-title">Next hop: your team.</h2>
         <p data-line="contact">I'm looking for a 6-month PFE from January 2027, in network infrastructure, automation, monitoring or network security. If you have a subject in that area, send me a packet.</p>
       </div>
