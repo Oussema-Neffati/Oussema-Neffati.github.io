@@ -954,7 +954,7 @@ document.addEventListener('visibilitychange', () => Stage.decide());
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { equalise(); measure(); onScroll(); placeLayer(); }, 150); });
+    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { measure(); onScroll(); placeLayer(); }, 150); });
     addEventListener('load', () => { measure(); onScroll(); });
 
     /* ---------- Sections fade in once (only if motion is on at load) ---------- */
@@ -989,19 +989,11 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       }
     });
 
-    /* ---------- Case cards: equal heights so the stack lines up ---------- */
-    const cards = $$('.case');
-    function equalise() {
-      cards.forEach(c => c.style.minHeight = '');
-      if (!MO.on || innerWidth < 1100) return;
-      const h = Math.max(...cards.map(c => c.offsetHeight));
-      cards.forEach(c => c.style.minHeight = h + 'px');
-    }
-    equalise(); measure(); onScroll();
+    measure(); onScroll();
 
     document.addEventListener('motionchange', e => {
       if (!e.detail) { cus.forEach(el => el.textContent = el.dataset.final); $$('.rv').forEach(s => s.classList.add('in')); }
-      equalise(); measure(); onScroll();
+      measure(); onScroll();
     });
 
     /* ---------- CS-01 topology: packets and injected faults ---------- */
