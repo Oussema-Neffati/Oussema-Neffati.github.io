@@ -123,31 +123,39 @@ def svg(layout, cls, label):
     o.append('</g></svg>')
     return "\n".join(o)
 
-# Hero background: the same nodes and links, faint, in a box around the portrait.
-# HERO_BOX is where the drawing sits inside that box (x0, x1, y0, y1, as 0-1 fractions);
-# the page's canvas reads it from data-box, so the still frame and the live one match.
-HERO_BOX = (0.04, 0.96, 0.4, 0.64)
+# Hero background: the same nodes and links, faint, across the whole hero.
+# HERO_BOX gives, per layout, where the drawing sits in the hero (x0, x1, y0, y1 as 0-1
+# fractions) and a curve p for x: with p < 1 the nodes crowd toward the right, so the
+# network is densest around the portrait's shoulders and thins out toward the text.
+# The page's canvas reads the same values from data-box-*, so still and live frames match.
+HERO_BOX = {"wide": (0.05, 0.97, 0.41, 0.61, 0.55), "narrow": (0.05, 0.95, 0.69, 0.79, 1.0)}
 ARROWS = "M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5"
 
-def hero_mesh():
+def hero_positions(layout):
     xs = [n["x"] for n in DATA["nodes"]]; ys = [n["y"] for n in DATA["nodes"]]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); X0, X1, Y0, Y1 = HERO_BOX
-    P = {n["id"]: (round((X0 + (n["x"] - x0) / (x1 - x0) * (X1 - X0)) * 100, 2),
-                   round((Y0 + (n["y"] - y0) / (y1 - y0) * (Y1 - Y0)) * 100, 2)) for n in DATA["nodes"]}
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); X0, X1, Y0, Y1, p = HERO_BOX[layout]
+    return {n["id"]: (round((X0 + ((n["x"] - x0) / (x1 - x0)) ** p * (X1 - X0)) * 100, 2),
+                      round((Y0 + (n["y"] - y0) / (y1 - y0) * (Y1 - Y0)) * 100, 2)) for n in DATA["nodes"]}
+
+def hero_mesh():
     bg, no = 'style="fill:var(--bg)"', 'style="fill:none"'
     o = ['<svg class="snap" focusable="false"><defs>',
          f'<g id="hm-rtr"><circle r="9" {bg}/><path d="{ARROWS}" stroke-width="1.2" {no}/></g>',
          f'<g id="hm-isp"><circle r="12.5" stroke-width=".9" {no}/><circle r="9" {bg}/><path d="{ARROWS}" stroke-width="1.2" {no}/></g>',
          f'<g id="hm-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" {bg}/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" {no}/></g>',
          f'<g id="hm-host"><rect x="-8" y="-6" width="16" height="11" rx="2" {bg}/><path d="M-4 8h8" {no}/></g>',
-         '</defs><g class="l">']
-    for a, b, _ in LINKS:
-        o.append(f'<line x1="{P[a][0]}%" y1="{P[a][1]}%" x2="{P[b][0]}%" y2="{P[b][1]}%"/>')
-    o.append('</g><g class="n">')
-    for n in DATA["nodes"]:
-        ic = {"edge": "rtr", "core": "rtr"}.get(n["kind"], n["kind"])
-        o.append(f'<use href="#hm-{ic}" x="{P[n["id"]][0]}%" y="{P[n["id"]][1]}%"/>')
-    o.append('</g></svg>')
+         '</defs>']
+    for layout in HERO_BOX:
+        P = hero_positions(layout)
+        o.append(f'<g class="{layout}"><g class="l">')
+        for a, b, _ in LINKS:
+            o.append(f'<line x1="{P[a][0]}%" y1="{P[a][1]}%" x2="{P[b][0]}%" y2="{P[b][1]}%"/>')
+        o.append('</g><g class="n">')
+        for n in DATA["nodes"]:
+            ic = {"edge": "rtr", "core": "rtr"}.get(n["kind"], n["kind"])
+            o.append(f'<use href="#hm-{ic}" x="{P[n["id"]][0]}%" y="{P[n["id"]][1]}%"/>')
+        o.append('</g></g>')
+    o.append('</svg>')
     return "\n".join(o)
 
 LABEL = ("netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. "
@@ -170,10 +178,11 @@ def main():
         sys.exit("index.html needs exactly one hero-mesh:start and one hero-mesh:end marker")
     i, j = s.index(a) + len(a), s.index(b)
     s = s[:i] + "\n" + hero_mesh() + "\n" + s[j:]
-    box = 'data-box="' + " ".join(str(v) for v in HERO_BOX) + '"'
-    s, n = re.subn(r'(<div class="hmesh"[^>]*?) data-box="[^"]*"', r"\1 " + box, s)
-    if n != 1:
-        sys.exit("index.html needs one hmesh div with a data-box attribute")
+    for layout, box in HERO_BOX.items():
+        attr = f'data-box-{layout}="' + " ".join(str(v) for v in box) + '"'
+        s, n = re.subn(rf'(<div class="hmesh"[^>]*?) data-box-{layout}="[^"]*"', r"\1 " + attr, s)
+        if n != 1:
+            sys.exit(f"index.html needs one hmesh div with a data-box-{layout} attribute")
     # the page's motion layer reads the same data (packets on real links, real faults)
     tag = '<script type="application/json" id="topology-data">'
     if s.count(tag) != 1:
