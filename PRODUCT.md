@@ -27,7 +27,7 @@ Visitors arrive from a CV, LinkedIn or an email, on a laptop at work or on a pho
 ## Brand Commitments
 - Tone: a confident student, not an expert. No claims like "I architect enterprise networks". Python and Ansible are "working knowledge". CCNA is "in preparation" until confirmed passed.
 - Show results and limits honestly (the validator checks control-plane state and pings, not the forwarding path of every flow).
-- Portrait stays in the first screen, small, next to the name (avatar size, about 80–120px), never a large hero image. The project result gets the main space.
+- Portrait is large in the hero on desktop (up to about 440px), beside the point-of-view headline. On phones it shrinks to about 112px next to the name so the headline and both buttons stay in the first screen.
 
 ## Evidence on Hand
 - netops-intent-lab (Oct–Nov 2026), v2 numbers only: 16 nodes (Containerlab + FRR), 100 checks in about 12 s, about 70 s from empty to validated network, 9/9 injected faults caught by the validator vs 1/9 for ping-only, 3 real design bugs found. Repo: github.com/Oussema-Neffati/netops-intent-lab. Never use the v1 numbers.
