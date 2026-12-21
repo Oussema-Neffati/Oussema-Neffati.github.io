@@ -94,16 +94,13 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .topo .big.weak b{color:var(--muted)}
 .topo .cap{flex-basis:100%;color:var(--muted);max-width:62ch}
 
-/* Credential strip */
-.creds{background:var(--raised);padding:40px 0}
-.creds .cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:32px 40px;margin-top:22px}
-.creds h3{font-size:15px;font-weight:800;color:var(--muted);margin-bottom:8px}
-.creds ul{list-style:none;margin:0;padding:0}
-.creds li{padding:10px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline}
-.creds li b{font-weight:700;font-size:16px;line-height:1.35}
-.creds li .m{grid-column:1;color:var(--muted);font-size:14px}
-.creds li .v{grid-column:2;grid-row:1/span 2;align-self:center;font-weight:700;font-size:15px;padding:6px 0}
-.creds .wip b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan-fill);margin-left:8px;vertical-align:2px}
+/* Certification strip */
+.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--raised)}
+.strip ul{list-style:none;margin:0;padding:14px 0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;row-gap:4px}
+.strip li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rule);margin:0 9px;vertical-align:3px}
+.strip b{color:var(--ink);font-weight:700}
+.strip a{font-weight:700}
+
 
 /* Case studies */
 .cases{list-style:none;margin:36px 0 0;padding:0}
@@ -126,7 +123,17 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .limit{margin-top:14px;max-width:62ch;padding:12px 16px;border:1.5px solid var(--rule);border-radius:10px;font-size:16px}
 .repo{display:inline-block;margin-top:14px;font-weight:700}
 
-/* Experience + education */
+/* Experience, education and certifications */
+.col{font-size:15px;font-weight:800;color:var(--muted);margin-top:22px}
+.certs h4{font-size:15px;font-weight:700;margin:22px 0 4px}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{padding:10px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline}
+.cl li:last-child{border-bottom:1px solid var(--rule)}
+.cl li b{font-weight:700;font-size:16px;line-height:1.35}
+.cl li .m{grid-column:1;color:var(--muted);font-size:14px}
+.cl li .v{grid-column:2;grid-row:1/span 2;align-self:center;font-weight:700;font-size:15px;padding:6px 0}
+.cl .wip b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan-fill);margin-left:8px;vertical-align:2px}
+#xp-title+.tl{max-width:760px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
 .tl{list-style:none;margin:22px 0 0;padding:0}
 .tl li{padding:18px 0;border-top:1px solid var(--rule)}
@@ -154,8 +161,6 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 
 @media (max-width:980px){
   .hero .grid{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
-  .creds .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .creds .cols>div:last-child{grid-column:1/-1}
   .case{grid-template-columns:120px minmax(0,1fr)}
   .case .out{grid-column:2}
   .two,.contact .grid{grid-template-columns:minmax(0,1fr)}
@@ -178,7 +183,6 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .topo .big{font-size:18px}
   .theme{position:static;justify-self:end;grid-column:1/-1;margin-bottom:12px}
   .theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .creds .cols{grid-template-columns:minmax(0,1fr)}
   .case{grid-template-columns:minmax(0,1fr);padding:26px 0}
   .case .meta{flex-direction:row;gap:12px;align-items:baseline}
   .case .out{grid-column:1}
@@ -208,6 +212,11 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
       <img class="photo" src="photo.jpg" width="480" height="480" alt="Portrait of Oussema Neffati">
     </div>
   </section>
+
+  <div class="strip">
+    <h2 class="sr">Certifications at a glance</h2>
+    <div class="wrap"><ul><li><b>CCNA 200-301</b> in preparation</li><li>Cisco NetAcad: CyberOps Associate, Intro to Cybersecurity, Networking Basics</li><li>3 Linux Foundation courses</li><li>Nmap (Coursera)</li><li><a href="#certs">Verify each</a></li></ul></div>
+  </div>
 
   <section class="topo" aria-labelledby="topo-title">
     <div class="wrap">
@@ -372,28 +381,6 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
     </div>
   </section>
 
-  <section class="creds" aria-labelledby="creds-title">
-    <div class="wrap">
-      <h2 class="sh" id="creds-title">Certifications and courses</h2>
-      <div class="cols">
-        <div><h3>In progress</h3><ul>
-          <li class="wip"><b>CCNA 200-301</b><span class="m">Cisco, in preparation</span></li>
-        </ul></div>
-        <div><h3>Cisco Networking Academy</h3><ul>
-          <li><b>CyberOps Associate (NetAcad course)</b><span class="m">Jan 2026</span><a class="v" href="https://www.credly.com/badges/c01775e6-d186-479f-a620-4dbbc16191cd">Verify<span class="sr"> CyberOps Associate (NetAcad course)</span></a></li>
-          <li><b>Introduction to Cybersecurity</b><span class="m">Dec 2025</span><a class="v" href="https://www.credly.com/badges/a0af3b1b-56a2-4799-ae3a-f2581c5e904f">Verify<span class="sr"> Introduction to Cybersecurity</span></a></li>
-          <li><b>Networking Basics</b><span class="m">Sept 2026</span></li>
-        </ul></div>
-        <div><h3>Short courses</h3><ul>
-          <li><b>Cybersecurity Essentials (LFC108)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/cc595f5a-6bd5-44f5-8d9e-0a1200392b79">Verify<span class="sr"> Cybersecurity Essentials (LFC108)</span></a></li>
-          <li><b>Authentication &amp; Authorization for Web/API (LFEL1004)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/97bbe0f3-0fc2-4f4b-a3e5-7531e9ee50b6">Verify<span class="sr"> Authentication &amp; Authorization for Web/API (LFEL1004)</span></a></li>
-          <li><b>XSS Exploits and Defenses (LFEL1010)</b><span class="m">The Linux Foundation, Feb 2026</span><a class="v" href="https://www.credly.com/badges/892be005-47fe-418a-869d-a38580b7760e">Verify<span class="sr"> XSS Exploits and Defenses (LFEL1010)</span></a></li>
-          <li><b>Vulnerability Scanning with Nmap: Network Scanning</b><span class="m">Coursera, Nov 2025</span><a class="v" href="https://www.coursera.org/account/accomplishments/verify/I3PMCAE02L4C">Verify<span class="sr"> Vulnerability Scanning with Nmap: Network Scanning</span></a></li>
-        </ul></div>
-      </div>
-    </div>
-  </section>
-
   <section aria-labelledby="cs-title">
     <div class="wrap">
       <h2 class="sh" id="cs-title">Case studies</h2>
@@ -465,10 +452,9 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   </section>
 
   <section aria-labelledby="xp-title">
-    <div class="wrap two">
-      <div>
-        <h2 class="sh" id="xp-title">Experience</h2>
-        <ol class="tl">
+    <div class="wrap">
+      <h2 class="sh" id="xp-title">Experience</h2>
+      <ol class="tl">
           <li>
             <h3>Network engineering intern, NEXT CONSULT</h3>
             <p class="when">Jul–Aug 2026, Tunis. Managed security services provider.</p>
@@ -484,10 +470,16 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p data-line="lieutenant">Structured problem-solving, clear documentation and staying calm when something breaks.</p>
           </li>
         </ol>
-      </div>
-      <div>
-        <h2 class="sh" id="edu-title">Education</h2>
-        <ol class="tl">
+    </div>
+  </section>
+
+  <section id="certs" aria-labelledby="edu-title">
+    <div class="wrap">
+      <h2 class="sh" id="edu-title">Education and certifications</h2>
+      <div class="two">
+        <div>
+          <h3 class="col">Education</h3>
+          <ol class="tl">
           <li>
             <h3>Engineering degree in IT, ESPRIT</h3>
             <p class="when">Sept 2024 to 2027, Tunis</p>
@@ -502,6 +494,27 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <p>Arabic (native), French (B2), English (B2)</p>
           </li>
         </ol>
+        </div>
+        <div class="certs">
+          <h3 class="col">Certifications and courses</h3>
+          <h4>In progress</h4>
+          <ul class="cl">
+          <li class="wip"><b>CCNA 200-301</b><span class="m">Cisco, in preparation</span></li>
+        </ul>
+          <h4>Cisco Networking Academy</h4>
+          <ul class="cl">
+          <li><b>CyberOps Associate (NetAcad course)</b><span class="m">Jan 2026</span><a class="v" href="https://www.credly.com/badges/c01775e6-d186-479f-a620-4dbbc16191cd">Verify<span class="sr"> CyberOps Associate (NetAcad course)</span></a></li>
+          <li><b>Introduction to Cybersecurity</b><span class="m">Dec 2025</span><a class="v" href="https://www.credly.com/badges/a0af3b1b-56a2-4799-ae3a-f2581c5e904f">Verify<span class="sr"> Introduction to Cybersecurity</span></a></li>
+          <li><b>Networking Basics</b><span class="m">Sept 2026</span></li>
+        </ul>
+          <h4>Short courses</h4>
+          <ul class="cl">
+          <li><b>Cybersecurity Essentials (LFC108)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/cc595f5a-6bd5-44f5-8d9e-0a1200392b79">Verify<span class="sr"> Cybersecurity Essentials (LFC108)</span></a></li>
+          <li><b>Authentication &amp; Authorization for Web/API (LFEL1004)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/97bbe0f3-0fc2-4f4b-a3e5-7531e9ee50b6">Verify<span class="sr"> Authentication &amp; Authorization for Web/API (LFEL1004)</span></a></li>
+          <li><b>XSS Exploits and Defenses (LFEL1010)</b><span class="m">The Linux Foundation, Feb 2026</span><a class="v" href="https://www.credly.com/badges/892be005-47fe-418a-869d-a38580b7760e">Verify<span class="sr"> XSS Exploits and Defenses (LFEL1010)</span></a></li>
+          <li><b>Vulnerability Scanning with Nmap: Network Scanning</b><span class="m">Coursera, Nov 2025</span><a class="v" href="https://www.coursera.org/account/accomplishments/verify/I3PMCAE02L4C">Verify<span class="sr"> Vulnerability Scanning with Nmap: Network Scanning</span></a></li>
+        </ul>
+        </div>
       </div>
     </div>
   </section>
