@@ -7,6 +7,9 @@ and `python3 scripts/my-lines.py` to check that the two match.
 Rules: one paragraph per entry, plain text (no HTML, no Markdown). Keep the `## id` headings as they are;
 each one matches a `data-line="id"` element in `index.html`.
 
+Alternatives (kept here, not on the site; the checker ignores everything above the first `##` entry):
+- Hero headline, earlier version: "Ping caught 1 of 9 faults. My validator caught all 9."
+
 ## cs01-problem
 A ping test can pass while routing, redundancy or gateways are broken. I wanted a way to prove a network matches its design.
 
@@ -42,3 +45,9 @@ Where I learned it, and courses you can verify.
 
 ## skills-heading
 What I work with.
+
+## hero-headline-1
+Ping says it's up.
+
+## hero-headline-2
+That doesn't mean it's right.

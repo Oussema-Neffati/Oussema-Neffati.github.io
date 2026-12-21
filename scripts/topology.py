@@ -3,7 +3,8 @@
 
     python3 scripts/topology.py           print both SVGs (wide and tall)
     python3 scripts/topology.py --write   replace them in index.html, between
-                                          <!-- topology:start --> and <!-- topology:end -->
+                                          <!-- topology:start --> and <!-- topology:end -->,
+                                          and refresh the page's topology-data copy of topology.json
 
 Nodes, links and their 0-1 positions come from topology.json (the single source for this
 drawing and the hero). They are the lab's real ones (github.com/Oussema-Neffati/netops-intent-lab):
@@ -134,8 +135,15 @@ def main():
     if s.count(a) != 1 or s.count(b) != 1:
         sys.exit("index.html needs exactly one topology:start and one topology:end marker")
     i, j = s.index(a) + len(a), s.index(b)
-    page.write_text(s[:i] + "\n" + out + "\n" + s[j:], encoding="utf-8")
-    print("topology written to index.html")
+    s = s[:i] + "\n" + out + "\n" + s[j:]
+    # the page's motion layer reads the same data (packets on real links, real faults)
+    tag = '<script type="application/json" id="topology-data">'
+    if s.count(tag) != 1:
+        sys.exit("index.html needs exactly one topology-data script")
+    k = s.index(tag) + len(tag)
+    s = s[:k] + json.dumps(DATA, separators=(",", ":")) + s[s.index("</script>", k):]
+    page.write_text(s, encoding="utf-8")
+    print("topology and topology-data written to index.html")
 
 
 if __name__ == "__main__":

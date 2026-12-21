@@ -14,7 +14,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 
 ## Commands
 - My lines: `python3 scripts/my-lines.py` (check) or `--write` (copy from content/my-lines.md into index.html)
-- Topology drawing: `python3 scripts/topology.py --write` (regenerates the signature SVGs in index.html)
+- Topology drawing: `python3 scripts/topology.py --write` (regenerates the signature SVGs in index.html and the page's copy of topology.json)
 - Preview locally: `python3 -m http.server 8000` then open http://localhost:8000
 - Anti-slop check: `npx impeccable detect .`
 - Visual check: use the Playwright MCP to screenshot at 375px and 1440px wide, in light and dark mode.
@@ -43,7 +43,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - Do not list Zabbix or IPsec as skills. CCNA is "in preparation" until I say I passed.
 - Do not put my phone number on the page.
 - My own lines live in `content/my-lines.md` (case-study Problem lines, the Lieutenant sentence, the contact text). That file is the source: never edit those lines in `index.html` or reword them; copy them with `python3 scripts/my-lines.py --write`, and check with `python3 scripts/my-lines.py`.
-- Hero headline (mine): "Ping caught 1 of 9 faults. My validator caught all 9."
+- Hero headline (mine): "Ping says it's up. That doesn't mean it's right.", with the sub-line "My validator caught 9 of 9 injected faults; ping caught 1." The headline lines live in content/my-lines.md (hero-headline-1, hero-headline-2); the earlier headline "Ping caught 1 of 9 faults. My validator caught all 9." is kept there as an alternative.
 - Notes section: hidden until I write the posts. No placeholder posts on the live site, and never write posts for me.
 
 ## Design rules

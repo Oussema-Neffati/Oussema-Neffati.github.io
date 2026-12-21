@@ -9,8 +9,9 @@
 <meta property="og:title" content="Oussema Neffati | Network &amp; Security Engineering Student">
 <meta property="og:image" content="https://oussemaneffati.me/photo.jpg">
 <meta property="og:description" content="Network automation, routing and security projects. Open to a PFE internship from January 2027.">
-<meta name="theme-color" content="#15171b">
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}
+(function(){var m=null;try{m=localStorage.getItem("motion")}catch(e){}if(m?m==="on":matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("motion")})()</script>
 <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171b'/%3E%3Cpath d='M14 44h12l6-24 6 24h12' fill='none' stroke='%233fcbe2' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -23,21 +24,21 @@
 
 :root{
   color-scheme:dark;
-  --bg:light-dark(#f4f5f7,#15171b);
-  --raised:light-dark(#ffffff,#1c1f24);
-  --rule:light-dark(#d6dae1,#2c3038);
+  --bg:light-dark(#f4f5f7,#000000);
+  --raised:light-dark(#ffffff,#0e1013);
+  --rule:light-dark(#d6dae1,#272b32);
   --ink:light-dark(#14161a,#e7e9ec);
   --muted:light-dark(#4b525e,#a4abb6);
   --cyan:light-dark(#00708a,#3fcbe2);
   --cyan-fill:light-dark(#007f9c,#3fcbe2);
   --on-cyan:light-dark(#ffffff,#0e1a1d);
-  --cyan-wash:light-dark(#e2f4f8,#15292e);
+  --cyan-wash:light-dark(#e2f4f8,#0e2328);
   --sans:"Hanken Grotesk","Hanken Fallback",system-ui,sans-serif;
   --mono:"Martian Mono",ui-monospace,monospace;
 }
 :root[data-theme="light"]{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}html.motion{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,h4,p{margin:0}
 a{color:var(--cyan);text-underline-offset:3px}
@@ -97,13 +98,6 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .topo .big b{font-size:44px;font-weight:900;letter-spacing:-.02em;color:var(--cyan);margin-right:10px}
 .topo .big.weak b{color:var(--muted)}
 .topo .cap{flex-basis:100%;color:var(--muted);max-width:62ch}
-
-/* Certification strip */
-.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--raised)}
-.strip ul{list-style:none;margin:0;padding:14px 0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;row-gap:4px}
-.strip li+li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rule);margin:0 9px;vertical-align:3px}
-.strip b{color:var(--ink);font-weight:700}
-.strip a{font-weight:700}
 
 
 /* Case studies */
@@ -195,8 +189,6 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .topo .big b{font-size:36px}
   .topo .big{font-size:18px}
   .theme{top:-56px;right:18px}
-  .strip ul{flex-direction:column;row-gap:2px}
-  .strip li+li::before{display:none}
   .theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .case{grid-template-columns:minmax(0,1fr);padding:26px 0}
   .case .meta{flex-direction:row;gap:12px;align-items:baseline}
@@ -207,30 +199,316 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .clist a span,.clist .loc span{text-align:left}
   .clist .loc{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 0}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.topo .links line{stroke-dashoffset:0}}
+:root:not(.motion) *,:root:not(.motion) *::before,:root:not(.motion) *::after{animation:none!important;transition:none!important}
+:root:not(.motion) .topo .links line{stroke-dashoffset:0}
+:root:not(.motion) .pk-layer{display:none}
+
+/* ===== Motion layer. Everything below runs only when <html> has .motion,
+   which the head script sets unless the visitor prefers reduced motion. ===== */
+:root{--fault:light-dark(#c62828,#ff6b6b)}
+
+/* Ticker: certifications and key skills. Static, wrapped list without .motion */
+.ticker{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--raised)}
+.tk{display:flex;align-items:center;gap:16px;min-height:52px;padding:8px 0}
+.tk-view{flex:1;min-width:0;overflow:hidden;border-radius:4px}
+.tk-move{display:flex;width:auto}
+.tk-track{list-style:none;margin:0;padding:6px 0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;color:var(--muted)}
+.tk-track li{white-space:nowrap}
+.tk-track li::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rule);margin:0 14px;vertical-align:3px}
+.tk-track b{color:var(--ink);font-weight:700}
+.tk-track.dup{display:none}
+.tk-side{display:flex;align-items:center;gap:14px;flex:none;font-size:14px}
+.tk-side a{font-weight:700}
+.tk-btn{display:none;min-height:36px;padding:0 12px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:700 14px var(--sans);cursor:pointer}
+.tk-btn:hover{border-color:var(--cyan)}
+.motion .tk-btn{display:inline-flex;align-items:center}
+.motion .tk-view{position:relative}
+.motion .tk-view::before,.motion .tk-view::after{content:"";position:absolute;top:0;bottom:0;width:28px;z-index:1;pointer-events:none}
+.motion .tk-view::before{left:0;background:linear-gradient(90deg,var(--raised),transparent)}
+.motion .tk-view::after{right:0;background:linear-gradient(270deg,var(--raised),transparent)}
+.motion .tk-move{width:max-content;animation:tick 70s linear infinite}
+.motion .tk-track{flex-wrap:nowrap}
+.motion .tk-track.dup{display:flex}
+.motion .tk-view:hover .tk-move,.motion .tk-view:focus-within .tk-move,.motion .tk-view:focus .tk-move,.motion .ticker.paused .tk-move{animation-play-state:paused}
+.tk-view:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Topology: packets and faults */
+.topo figure{position:relative}
+.pk-layer{position:absolute;left:0;top:0;pointer-events:none}
+.pk-layer i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 2px var(--bg);opacity:0;will-change:transform}
+.pk-layer.small i{left:-5px;top:-5px;width:10px;height:10px}
+.topo line.fault{stroke:var(--fault);stroke-dasharray:.05 .035!important;stroke-dashoffset:0!important;animation:none!important}
+.topo .fx circle{fill:none;stroke:var(--fault);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ping 1.2s ease-out infinite}
+.topo .fx path{stroke:var(--fault);stroke-width:3;stroke-linecap:round}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.fault-log{display:none;margin:14px 0 0;min-height:1.6em;font-size:15px;color:var(--muted)}
+.motion .fault-log{display:block}
+.fault-log b{color:var(--fault);font-weight:800}
+.fault-log .ok{color:var(--cyan);font-weight:800}
+
+/* Count-up: final value is in the HTML; JS animates a copy for sighted users */
+.cu{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Facts under the caption */
+.facts{display:flex;flex-wrap:wrap;gap:10px 40px;margin:18px 0 0;padding:0;flex-basis:100%}
+.facts div{display:flex;align-items:baseline;gap:8px}
+.facts dt{order:2;color:var(--muted);font-size:15px}
+.facts dd{order:1;margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+
+/* Sections fade in once (opacity and transform only: no layout shift) */
+.motion .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.motion .rv.in{opacity:1;transform:none}
+
+/* Validator counter */
+.vc{display:none}
+/* Lives in the sticky top bar, so it never covers content */
+.motion .vc{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:500 13px/1.3 var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vc b{color:var(--ink);font-weight:500;display:inline-block;min-width:3ch;text-align:right}
+.vc .ok{display:none;color:var(--cyan)}
+.vc.done b,.vc.done{color:var(--cyan)}
+.vc.done .ok{display:inline}
+
+/* Scroll rail with a packet dot and hop markers (wide screens only) */
+.rail{display:none}
+@media (min-width:1320px){
+  .motion .rail{display:block;position:fixed;left:36px;top:14vh;bottom:14vh;width:2px;background:var(--rule);z-index:10;pointer-events:none}
+  .rail .hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
+  .rail .hop.on{border-color:var(--cyan)}
+  .rail .dot{position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 25%,transparent);will-change:transform}
+}
+
+/* Case studies stack as you scroll (wide screens) */
+@media (min-width:1100px){
+  .motion .cases{display:flex;flex-direction:column;gap:24px;padding-bottom:24px}
+  .motion .case{position:sticky;top:calc(92px + var(--i) * 16px);background:var(--raised);border:1px solid var(--rule);border-radius:16px;padding:30px 34px}
+  .motion .case:last-child{border-bottom:1px solid var(--rule)}
+  .motion .case .limit{border:0;padding:0}
+}
+
+@media (max-width:700px){
+  .tk{flex-wrap:wrap;gap:0 12px;padding-bottom:10px}
+  .tk-view{flex-basis:100%}
+  .fault-log{min-height:5.2em;font-size:14px}
+  .facts{gap:6px 24px}
+  .facts dd{font-size:22px}
+}
+
+/* ===== Sticky top bar: home mark, validator counter, motion and theme ===== */
+html{scroll-padding-top:84px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+.home{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px}
+.home svg{width:30px;height:30px}
+.tools{display:flex;align-items:center;gap:10px}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.tbtn svg{width:18px;height:18px;flex:none}
+.tbtn:hover{border-color:var(--cyan)}
+.tools .theme{position:static}
+.mo .st{font:500 13px var(--mono);color:var(--cyan);min-width:3ch}
+.mo[aria-pressed="false"] .st{color:var(--muted)}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:64px 0 72px;border-top:0;overflow:clip;isolation:isolate}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,29vw,400px);gap:clamp(40px,6vw,96px);align-items:center}
+.hero-copy{position:relative}
+/* the dark clear zone behind the text: a static, feathered panel of the page colour */
+.hero-copy::before{content:"";position:absolute;inset:calc(-1 * var(--fz)) calc(-1 * var(--fz));z-index:-1;background:var(--bg);--fz:64px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent),linear-gradient(180deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent),linear-gradient(180deg,transparent,#000 var(--fz),#000 calc(100% - var(--fz)),transparent);mask-composite:intersect}
+.hero h1{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.role{margin-top:6px;font-size:17px;font-weight:500;color:var(--muted)}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px;border:1.5px solid var(--cyan);border-radius:10px;font-size:15px;font-weight:700;color:var(--ink)}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.headline{font-size:clamp(38px,4.5vw,64px);font-weight:900;line-height:1.04;letter-spacing:-.03em;margin:30px 0 20px}
+.headline .ln{display:block}
+.hero .sub{font-size:19px;color:var(--muted);max-width:60ch;margin-bottom:30px;text-wrap:pretty}
+.hero .sub b{color:var(--cyan);font-weight:800}
+
+/* Portrait: 2:3, uncropped, bottom fades into the page */
+.portrait{position:relative;margin:0}
+/* keeps the background network from showing through the faded bottom of the photo */
+.portrait::before{content:"";position:absolute;inset:-6% -10% -8%;background:radial-gradient(closest-side,var(--bg) 78%,transparent)}
+.portrait img{position:relative}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:18px 18px 0 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 99%);mask-image:linear-gradient(180deg,#000 62%,transparent 99%)}
+.node-tag{position:absolute;left:14px;bottom:6%;padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);
+  font:500 13px/1.3 var(--mono);color:var(--ink);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.node-tag .av{color:var(--cyan)}
+
+/* Background: the lab topology across the whole hero, faint; packets move, nothing else */
+.hmesh{position:absolute;inset:0;z-index:0;color:var(--cyan);pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent)}
+.hmesh svg,.hmesh canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hmesh .tall{display:none}
+.hmesh .l line{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-link) * 100%),var(--bg));stroke-width:1}
+.hmesh .n circle,.hmesh .n rect{fill:var(--bg)}
+.hmesh .n{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-icon) * 100%),var(--bg));stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hmesh .n .ring{stroke-width:.9;fill:none}
+.hmesh .n path{stroke-width:1.2}
+.hmesh canvas{opacity:0;transition:opacity .9s ease}
+.hmesh.live canvas{opacity:1}
+.hmesh.live .snap{opacity:0;transition:opacity .9s ease}
+:root{--hm-link:.24;--hm-icon:.52}
+:root[data-theme="light"]{--hm-link:.3;--hm-icon:.58}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+.probe .c{color:var(--cyan)}.probe .b{color:var(--bg)}
+
+@media (max-width:899px){
+  html{scroll-padding-top:76px}
+  .top{min-height:62px}
+  .tools{gap:8px}
+  .tbtn{padding:0 11px}
+  .tbtn .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .vc .lb{display:none}
+  .hero{padding:36px 0 56px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .hero-copy::before{--fz:32px}
+  .hero h1{font-size:28px}
+  .headline{font-size:clamp(34px,10vw,44px);margin:24px 0 16px}
+  .hero .sub{font-size:18px}
+  .portrait{width:min(82%,340px);justify-self:center}
+  .hmesh .wide{display:none}.hmesh .tall{display:block}
+  .btn{flex:1 1 0;justify-content:center;padding:0 12px;white-space:nowrap}
+}
+@media (min-width:900px){.headline{font-size:clamp(36px,3.5vw,50px)}.headline .ln{white-space:nowrap}}
+@media (max-width:899px){.node-tag .av{display:block}.node-tag .dt{display:none}}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="wrap top">
+    <a class="home" href="#top" aria-label="Back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="var(--rule)" stroke-width="3"/><path d="M14 44h12l6-24 6 24h12" fill="none" stroke="var(--cyan)" stroke-width="6" stroke-linejoin="round"/></svg></a>
+    <div class="tools">
+      <div class="vc" aria-hidden="true"><span class="lb">Checks passed: </span><b>0</b>/100<span class="ok"> ✓</span></div>
+      <button class="tbtn mo" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="tx">Motion</span><span class="st" aria-hidden="true">on</span></button>
+      <button class="tbtn theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="tx">Light theme</span></button>
+    </div>
+  </div>
+</header>
 <main>
-  <section class="hero" aria-label="Introduction">
-    <div class="wrap grid">
-      <div>
-        <button class="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Light theme</span></button>
-        <div class="who"><h1>Oussema Neffati</h1><p>Network &amp; security engineering student, ESPRIT, Tunis</p></div>
-        <h2 class="pov">Ping caught 1 of 9 faults. My validator caught all 9.</h2>
-        <p class="pov-note">I build networks as code and test them against their design. Looking for a 6-month PFE from January 2027.</p>
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <div class="hmesh" aria-hidden="true">
+<svg class="snap wide" focusable="false"><defs>
+<g id="hm-wide-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-wide-isp"><circle r="12.5" stroke-width=".9" style="fill:none"/><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-wide-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" style="fill:var(--bg)"/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-wide-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
+</defs><g class="l">
+<line x1="51.5%" y1="17.0%" x2="39.64%" y2="17.0%"/>
+<line x1="51.5%" y1="86.0%" x2="39.64%" y2="86.0%"/>
+<line x1="51.5%" y1="17.0%" x2="63.36%" y2="17.0%"/>
+<line x1="51.5%" y1="86.0%" x2="63.36%" y2="86.0%"/>
+<line x1="39.64%" y1="17.0%" x2="27.37%" y2="17.0%"/>
+<line x1="39.64%" y1="17.0%" x2="27.37%" y2="86.0%"/>
+<line x1="39.64%" y1="86.0%" x2="27.37%" y2="17.0%"/>
+<line x1="39.64%" y1="86.0%" x2="27.37%" y2="86.0%"/>
+<line x1="39.64%" y1="17.0%" x2="39.64%" y2="86.0%"/>
+<line x1="27.37%" y1="17.0%" x2="16.74%" y2="51.5%"/>
+<line x1="27.37%" y1="86.0%" x2="16.74%" y2="51.5%"/>
+<line x1="16.74%" y1="51.5%" x2="7.5%" y2="23.9%"/>
+<line x1="16.74%" y1="51.5%" x2="7.5%" y2="79.1%"/>
+<line x1="63.36%" y1="17.0%" x2="75.63%" y2="17.0%"/>
+<line x1="63.36%" y1="17.0%" x2="75.63%" y2="86.0%"/>
+<line x1="63.36%" y1="86.0%" x2="75.63%" y2="17.0%"/>
+<line x1="63.36%" y1="86.0%" x2="75.63%" y2="86.0%"/>
+<line x1="63.36%" y1="17.0%" x2="63.36%" y2="86.0%"/>
+<line x1="75.63%" y1="17.0%" x2="86.26%" y2="51.5%"/>
+<line x1="75.63%" y1="86.0%" x2="86.26%" y2="51.5%"/>
+<line x1="86.26%" y1="51.5%" x2="95.5%" y2="23.9%"/>
+<line x1="86.26%" y1="51.5%" x2="95.5%" y2="79.1%"/>
+</g><g class="n">
+<use href="#hm-wide-isp" x="51.5%" y="17.0%"/>
+<use href="#hm-wide-isp" x="51.5%" y="86.0%"/>
+<use href="#hm-wide-rtr" x="39.64%" y="17.0%"/>
+<use href="#hm-wide-rtr" x="39.64%" y="86.0%"/>
+<use href="#hm-wide-rtr" x="27.37%" y="17.0%"/>
+<use href="#hm-wide-rtr" x="27.37%" y="86.0%"/>
+<use href="#hm-wide-sw" x="16.74%" y="51.5%"/>
+<use href="#hm-wide-host" x="7.5%" y="23.9%"/>
+<use href="#hm-wide-host" x="7.5%" y="79.1%"/>
+<use href="#hm-wide-rtr" x="63.36%" y="17.0%"/>
+<use href="#hm-wide-rtr" x="63.36%" y="86.0%"/>
+<use href="#hm-wide-rtr" x="75.63%" y="17.0%"/>
+<use href="#hm-wide-rtr" x="75.63%" y="86.0%"/>
+<use href="#hm-wide-sw" x="86.26%" y="51.5%"/>
+<use href="#hm-wide-host" x="95.5%" y="23.9%"/>
+<use href="#hm-wide-host" x="95.5%" y="79.1%"/>
+</g></svg>
+<svg class="snap tall" focusable="false"><defs>
+<g id="hm-tall-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-tall-isp"><circle r="12.5" stroke-width=".9" style="fill:none"/><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-tall-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" style="fill:var(--bg)"/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" style="fill:none"/></g>
+<g id="hm-tall-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
+</defs><g class="l">
+<line x1="10.0%" y1="50.0%" x2="10.0%" y2="38.08%"/>
+<line x1="90.0%" y1="50.0%" x2="90.0%" y2="38.08%"/>
+<line x1="10.0%" y1="50.0%" x2="10.0%" y2="61.92%"/>
+<line x1="90.0%" y1="50.0%" x2="90.0%" y2="61.92%"/>
+<line x1="10.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
+<line x1="10.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
+<line x1="90.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
+<line x1="90.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
+<line x1="10.0%" y1="38.08%" x2="90.0%" y2="38.08%"/>
+<line x1="10.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
+<line x1="90.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
+<line x1="50.0%" y1="13.94%" x2="16.86%" y2="5.0%"/>
+<line x1="50.0%" y1="13.94%" x2="83.14%" y2="5.0%"/>
+<line x1="10.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
+<line x1="10.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
+<line x1="90.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
+<line x1="90.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
+<line x1="10.0%" y1="61.92%" x2="90.0%" y2="61.92%"/>
+<line x1="10.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
+<line x1="90.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
+<line x1="50.0%" y1="86.06%" x2="16.86%" y2="95.0%"/>
+<line x1="50.0%" y1="86.06%" x2="83.14%" y2="95.0%"/>
+</g><g class="n">
+<use href="#hm-tall-isp" x="10.0%" y="50.0%"/>
+<use href="#hm-tall-isp" x="90.0%" y="50.0%"/>
+<use href="#hm-tall-rtr" x="10.0%" y="38.08%"/>
+<use href="#hm-tall-rtr" x="90.0%" y="38.08%"/>
+<use href="#hm-tall-rtr" x="10.0%" y="24.67%"/>
+<use href="#hm-tall-rtr" x="90.0%" y="24.67%"/>
+<use href="#hm-tall-sw" x="50.0%" y="13.94%"/>
+<use href="#hm-tall-host" x="16.86%" y="5.0%"/>
+<use href="#hm-tall-host" x="83.14%" y="5.0%"/>
+<use href="#hm-tall-rtr" x="10.0%" y="61.92%"/>
+<use href="#hm-tall-rtr" x="90.0%" y="61.92%"/>
+<use href="#hm-tall-rtr" x="10.0%" y="75.33%"/>
+<use href="#hm-tall-rtr" x="90.0%" y="75.33%"/>
+<use href="#hm-tall-sw" x="50.0%" y="86.06%"/>
+<use href="#hm-tall-host" x="16.86%" y="95.0%"/>
+<use href="#hm-tall-host" x="83.14%" y="95.0%"/>
+</g></svg>
+<canvas class="hmesh-static"></canvas><canvas class="hmesh-live"></canvas>
+<span class="probe"><i class="c"></i><i class="b"></i></span>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-name">Oussema Neffati</h1>
+        <p class="role">Network &amp; security engineering student at ESPRIT, Tunis</p>
+        <p class="avail">Open to a 6-month PFE · January 2027</p>
+        <h2 class="headline"><span class="ln" data-line="hero-headline-1">Ping says it's up.</span> <span class="ln" data-line="hero-headline-2">That doesn't mean it's right.</span></h2>
+        <p class="sub">My validator caught <b>9 of 9</b> injected faults; ping caught 1.</p>
         <div class="cta">
           <a class="btn primary" href="Oussema-Neffati-CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download CV</a>
           <a class="btn ghost" href="mailto:Oussema.Neffati@esprit.tn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email me</a>
         </div>
       </div>
-      <img class="photo" src="photo.jpg" width="480" height="480" alt="Portrait of Oussema Neffati">
+      <figure class="portrait">
+        <img src="portrait-900.jpg" srcset="portrait-900.jpg 600w, portrait.jpg 1000w" sizes="(min-width: 900px) clamp(290px, 29vw, 400px), min(82vw, 340px)" width="600" height="900" alt="Portrait of Oussema Neffati" fetchpriority="high">
+        <figcaption class="node-tag">Node-00 · Bizerte<span class="dt"> · </span><span class="av">Available Jan 2027</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <div class="strip">
-    <h2 class="sr">Certifications at a glance</h2>
-    <div class="wrap"><ul><li><b>CCNA 200-301</b> in preparation</li><li>Cisco NetAcad: CyberOps Associate, Intro to Cybersecurity, Networking Basics</li><li>3 Linux Foundation courses</li><li>Nmap (Coursera)</li><li><a href="#certs">Verify each</a></li></ul></div>
+  <div class="ticker">
+    <h2 class="sr">Certifications and key skills</h2>
+    <div class="wrap tk">
+      <div class="tk-view" tabindex="0" role="region" aria-label="Certifications and key skills, scrolling"><div class="tk-move"><ul class="tk-track"><li><b>CCNA 200-301</b> in preparation</li><li><b>CyberOps Associate</b> NetAcad course</li><li><b>Introduction to Cybersecurity</b> Cisco</li><li><b>Networking Basics</b> Cisco</li><li><b>LFC108</b> Cybersecurity Essentials</li><li><b>LFEL1004</b> Authentication &amp; Authorization</li><li><b>LFEL1010</b> XSS Exploits and Defenses</li><li><b>Nmap network scanning</b> Coursera</li><li>OSPF</li><li>BGP (working knowledge)</li><li>VRRP</li><li>VLANs / 802.1Q</li><li>ACLs</li><li>Ansible</li><li>Containerlab</li><li>FRRouting</li><li>Python</li><li>pfSense</li><li>Wazuh</li><li>Suricata</li></ul><ul class="tk-track dup" aria-hidden="true"><li><b>CCNA 200-301</b> in preparation</li><li><b>CyberOps Associate</b> NetAcad course</li><li><b>Introduction to Cybersecurity</b> Cisco</li><li><b>Networking Basics</b> Cisco</li><li><b>LFC108</b> Cybersecurity Essentials</li><li><b>LFEL1004</b> Authentication &amp; Authorization</li><li><b>LFEL1010</b> XSS Exploits and Defenses</li><li><b>Nmap network scanning</b> Coursera</li><li>OSPF</li><li>BGP (working knowledge)</li><li>VRRP</li><li>VLANs / 802.1Q</li><li>ACLs</li><li>Ansible</li><li>Containerlab</li><li>FRRouting</li><li>Python</li><li>pfSense</li><li>Wazuh</li><li>Suricata</li></ul></div></div>
+      <div class="tk-side"><button class="tk-btn" type="button">Pause ticker</button><a href="#certs">Verify each</a></div>
+    </div>
   </div>
 
   <section class="topo" aria-labelledby="topo-title">
@@ -387,7 +665,8 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 <text class="sl" x="14" y="708" text-anchor="start">Site B, AS 65002</text>
 </g></svg>
 <!-- topology:end -->
-        <figcaption><span class="big"><b>9/9</b> faults caught by my validator</span><span class="big weak"><b>1/9</b> by a ping test</span><span class="cap" data-line="topo-caption">netops-intent-lab, Oct–Nov 2026. The 16-node network I built from one YAML file and broke on purpose, nine times.</span></figcaption>
+        <p class="fault-log" aria-hidden="true"></p>
+        <figcaption><span class="big"><b><span aria-hidden="true"><span class="cu" data-to="9">9</span>/9</span><span class="sr">9/9</span></b> faults caught by my validator</span><span class="big weak"><b>1/9</b> by a ping test</span><dl class="facts"><div><dt>nodes</dt><dd><span class="cu" data-to="16" aria-hidden="true">16</span><span class="sr">16</span></dd></div><div><dt>checks, in about 12 s</dt><dd><span class="cu" data-to="100" aria-hidden="true">100</span><span class="sr">100</span></dd></div><div><dt>from empty to a validated network</dt><dd><span class="cu" data-to="70" data-pre="~" data-suf=" s" aria-hidden="true">~70 s</span><span class="sr">about 70 s</span></dd></div></dl><span class="cap" data-line="topo-caption">netops-intent-lab, Oct–Nov 2026. The 16-node network I built from one YAML file and broke on purpose, nine times.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -398,7 +677,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
       <h2 class="sh" id="cs-title" data-line="cs-heading">Five projects, each with a measured result.</h2>
       <p class="lede">Each one: the problem, what I did and what it showed. CS-01 is the one to read if you only have a minute.</p>
       <ol class="cases">
-        <li class="case lead">
+        <li class="case lead" style="--i:0">
           <div class="meta"><span class="id">CS-01</span><span>Oct–Nov 2026</span></div>
           <div>
             <h3>netops-intent-lab: a two-site network as code</h3>
@@ -411,7 +690,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab">netops-intent-lab on GitHub</a>
           </div>
         </li>
-        <li class="case">
+        <li class="case" style="--i:1">
           <div class="meta"><span class="id">CS-02</span><span>May 2026</span></div>
           <div>
             <h3>SOC incident response environment</h3>
@@ -423,7 +702,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <span class="nolink">No public repository</span>
           </div>
         </li>
-        <li class="case">
+        <li class="case" style="--i:2">
           <div class="meta"><span class="id">CS-03</span><span>Nov 2026</span></div>
           <div>
             <h3>DevSecOps CI/CD pipeline</h3>
@@ -435,7 +714,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management">devsecops-student-management on GitHub</a>
           </div>
         </li>
-        <li class="case">
+        <li class="case" style="--i:3">
           <div class="meta"><span class="id">CS-04</span><span>Sept 2026</span></div>
           <div>
             <h3>CCNA master lab: two-office enterprise</h3>
@@ -447,7 +726,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab">ccna-master-lab on GitHub</a>
           </div>
         </li>
-        <li class="case">
+        <li class="case" style="--i:4">
           <div class="meta"><span class="id">CS-05</span><span>Nov 2025</span></div>
           <div>
             <h3>network-security-lab: three layer 2 and 3 attacks</h3>
@@ -562,12 +841,381 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
     </div>
   </section>
 </main>
+<div class="rail" aria-hidden="true"><span class="dot"></span></div>
+
 <footer><div class="wrap">Built and maintained by Oussema Neffati. Last updated December 2026.</div></footer>
 <script>
 (()=>{const b=document.querySelector('.theme'),r=document.documentElement,t=b.querySelector('span');
 const set=l=>{if(l)r.dataset.theme='light';else delete r.dataset.theme;t.textContent=l?'Dark theme':'Light theme';};
 set(r.dataset.theme==='light');
 b.addEventListener('click',()=>{const l=r.dataset.theme!=='light';set(l);try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}});})();
+</script>
+<script type="application/json" id="topology-data">{"_about":"netops-intent-lab topology (github.com/Oussema-Neffati/netops-intent-lab): nodes and links from intent/network.yml, faults from results/fault-ledger.md (only the ones tied to one link: 6, 7 and 8 are not). x,y: wide layout in 0-1 space (the CS-01 drawing is 1200x380); tall: phone layout (340x720). Single source for scripts/topology.py and the hero.","nodes":[{"id":"ISP1","kind":"isp","site":null,"x":0.5,"y":0.31579,"tall":{"x":0.29412,"y":0.5}},{"id":"ISP2","kind":"isp","site":null,"x":0.5,"y":0.71053,"tall":{"x":0.70588,"y":0.5}},{"id":"A-E1","kind":"edge","site":"A","x":0.37917,"y":0.31579,"tall":{"x":0.29412,"y":0.38889}},{"id":"A-E2","kind":"edge","site":"A","x":0.37917,"y":0.71053,"tall":{"x":0.70588,"y":0.38889}},{"id":"A-C1","kind":"core","site":"A","x":0.25417,"y":0.31579,"tall":{"x":0.29412,"y":0.26389}},{"id":"A-C2","kind":"core","site":"A","x":0.25417,"y":0.71053,"tall":{"x":0.70588,"y":0.26389}},{"id":"A-SW","kind":"sw","site":"A","x":0.14583,"y":0.51316,"tall":{"x":0.5,"y":0.16389}},{"id":"h-a1","kind":"host","site":"A","x":0.05167,"y":0.35526,"tall":{"x":0.32941,"y":0.08056}},{"id":"h-a2","kind":"host","site":"A","x":0.05167,"y":0.67105,"tall":{"x":0.67059,"y":0.08056}},{"id":"B-E1","kind":"edge","site":"B","x":0.62083,"y":0.31579,"tall":{"x":0.29412,"y":0.61111}},{"id":"B-E2","kind":"edge","site":"B","x":0.62083,"y":0.71053,"tall":{"x":0.70588,"y":0.61111}},{"id":"B-C1","kind":"core","site":"B","x":0.74583,"y":0.31579,"tall":{"x":0.29412,"y":0.73611}},{"id":"B-C2","kind":"core","site":"B","x":0.74583,"y":0.71053,"tall":{"x":0.70588,"y":0.73611}},{"id":"B-SW","kind":"sw","site":"B","x":0.85417,"y":0.51316,"tall":{"x":0.5,"y":0.83611}},{"id":"h-b1","kind":"host","site":"B","x":0.94833,"y":0.35526,"tall":{"x":0.32941,"y":0.91944}},{"id":"h-b2","kind":"host","site":"B","x":0.94833,"y":0.67105,"tall":{"x":0.67059,"y":0.91944}}],"links":[{"id":"W1","a":"ISP1","b":"A-E1","type":"wan"},{"id":"W2","a":"ISP2","b":"A-E2","type":"wan"},{"id":"W3","a":"ISP1","b":"B-E1","type":"wan"},{"id":"W4","a":"ISP2","b":"B-E2","type":"wan"},{"id":"A1","a":"A-E1","b":"A-C1","type":"ospf"},{"id":"A2","a":"A-E1","b":"A-C2","type":"ospf"},{"id":"A3","a":"A-E2","b":"A-C1","type":"ospf"},{"id":"A4","a":"A-E2","b":"A-C2","type":"ospf"},{"id":"A5","a":"A-E1","b":"A-E2","type":"ibgp"},{"id":"A-T1","a":"A-C1","b":"A-SW","type":"trunk"},{"id":"A-T2","a":"A-C2","b":"A-SW","type":"trunk"},{"id":"A-H1","a":"A-SW","b":"h-a1","type":"access"},{"id":"A-H2","a":"A-SW","b":"h-a2","type":"access"},{"id":"B1","a":"B-E1","b":"B-C1","type":"ospf"},{"id":"B2","a":"B-E1","b":"B-C2","type":"ospf"},{"id":"B3","a":"B-E2","b":"B-C1","type":"ospf"},{"id":"B4","a":"B-E2","b":"B-C2","type":"ospf"},{"id":"B5","a":"B-E1","b":"B-E2","type":"ibgp"},{"id":"B-T1","a":"B-C1","b":"B-SW","type":"trunk"},{"id":"B-T2","a":"B-C2","b":"B-SW","type":"trunk"},{"id":"B-H1","a":"B-SW","b":"h-b1","type":"access"},{"id":"B-H2","a":"B-SW","b":"h-b2","type":"access"}],"faults":[{"n":1,"link":"W1","short":"WAN link W1 shut down (ISP 1 to A-E1)","fault":"WAN link W1 shut down (isp1 eth1, towards a-edge1)","caught_by":["BGP session","BFD","BGP prefixes","path count (ECMP)"],"ping":"missed"},{"n":2,"link":"A1","short":"passive-interface on link A1 (A-E1 to A-C1)","fault":"passive-interface on a router-to-router link (a-edge1 eth2, link A1)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":3,"link":"A3","short":"MTU lowered to 1400 on link A3 (A-E2 to A-C1)","fault":"MTU lowered to 1400 on a-edge2 eth2 (link A3, a-core1 keeps its MTU)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":4,"link":"B1","short":"hello interval 5 s on link B1 (B-E1 to B-C1)","fault":"hello interval 5 s on b-edge1 eth2 (link B1, b-core1 keeps 10 s)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":5,"link":"B4","short":"B-C2 puts link B4 in area 1 (B-E2 keeps area 0)","fault":"b-core2 puts link B4 in area 1 (b-edge2 keeps area 0)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":9,"link":"A-T1","short":"A-C1 loses its trunk to A-SW: A-C2 must take over the gateway","fault":"a-core1 loses its trunk to a-sw1: a-core2 must take over the gateway","caught_by":["path count (ECMP)","VRRP role"],"ping":"missed"}]}</script>
+<script>
+/* Motion switch and stage. MO.on mirrors the .motion class on <html> (set before first
+   paint from localStorage, or from prefers-reduced-motion when nothing is stored).
+   Stage runs at most one network animation at a time: the one that fills more of the
+   viewport. Nothing runs while the tab is hidden or motion is off. */
+const MO = {
+  on: document.documentElement.classList.contains('motion'),
+  set(v) {
+    this.on = v;
+    document.documentElement.classList.toggle('motion', v);
+    try { localStorage.setItem('motion', v ? 'on' : 'off'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('motionchange', { detail: v }));
+    Stage.decide();
+  }
+};
+const Stage = {
+  items: [],
+  add(el, start, stop) {
+    const it = { start, stop, vis: 0, running: false, off: false };
+    this.items.push(it);
+    new IntersectionObserver(es => {
+      es.forEach(e => { it.vis = e.isIntersecting ? e.intersectionRect.height : 0; });
+      Stage.decide();
+    }, { threshold: [0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(el);
+    return it;
+  },
+  decide() {
+    let best = null;
+    if (MO.on && !document.hidden)
+      for (const it of this.items) if (!it.off && it.vis > 40 && (!best || it.vis > best.vis)) best = it;
+    for (const it of this.items) {
+      if (it === best && !it.running) { it.running = true; it.start(); }
+      else if (it !== best && it.running) { it.running = false; it.stop(); }
+    }
+  }
+};
+document.addEventListener('visibilitychange', () => Stage.decide());
+(() => {
+  const b = document.querySelector('.mo');
+  if (!b) return;
+  const st = b.querySelector('.st');
+  const show = () => { b.setAttribute('aria-pressed', MO.on ? 'true' : 'false'); st.textContent = MO.on ? 'on' : 'off'; };
+  show();
+  b.addEventListener('click', () => { MO.set(!MO.on); show(); });
+})();
+
+(() => {
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* Ticker pause button */
+  const ticker = $('.ticker'), tkBtn = $('.tk-btn');
+  if (ticker && tkBtn) tkBtn.addEventListener('click', () => {
+    const p = ticker.classList.toggle('paused');
+    tkBtn.textContent = p ? 'Play ticker' : 'Pause ticker';
+  });
+
+  /* Count-up values: remember the final text before anything changes it */
+  const cus = $$('.cu');
+  cus.forEach(el => { el.dataset.final = el.textContent; el.style.minWidth = el.textContent.length + 'ch'; });
+
+  requestAnimationFrame(() => setTimeout(init, 0));
+
+  function init() {
+    /* ---------- Scroll: validator counter and rail ---------- */
+    const vc = $('.vc'), vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot');
+    const sections = $$('main > section'), contact = $('#contact');
+    let geo = null, last = -1, passed = -1, ticking = false, hopEls = [];
+    const measure = () => {
+      const max = Math.max(1, root.scrollHeight - innerHeight);
+      geo = { max, railH: rail ? rail.getBoundingClientRect().height : 0,
+              end: Math.max(1, contact.offsetTop - innerHeight * .55),
+              marks: sections.map(s => Math.min(1, s.offsetTop / max)) };
+      if (rail) {
+        hopEls.forEach(h => h.replaceWith());
+        hopEls = geo.marks.map(m => { const h = document.createElement('span'); h.className = 'hop'; h.style.top = (m * 100) + '%'; rail.appendChild(h); return h; });
+        passed = -1;
+      }
+    };
+    const onScroll = () => {
+      ticking = false;
+      if (!MO.on) return;
+      const y = scrollY, p = Math.min(1, y / geo.max);
+      const n = Math.round(Math.min(1, y / geo.end) * 100);
+      if (n !== last) { last = n; vcN.textContent = n; vc.classList.toggle('done', n === 100); }
+      if (dot && geo.railH) {
+        dot.style.transform = `translateY(${(p * geo.railH).toFixed(1)}px)`;
+        const k = geo.marks.filter(m => m <= p + .001).length;
+        if (k !== passed) { passed = k; hopEls.forEach((h, i) => h.classList.toggle('on', i < k)); }
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    let rz = 0;
+    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { equalise(); measure(); onScroll(); placeLayer(); }, 150); });
+    addEventListener('load', () => { measure(); onScroll(); });
+
+    /* ---------- Sections fade in once (only if motion is on at load) ---------- */
+    if (MO.on) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px', threshold: .04 });
+      $$('main > section:not(.hero):not(.topo)').forEach(s => {
+        if (s.getBoundingClientRect().top > innerHeight) { s.classList.add('rv'); io.observe(s); }
+      });
+    }
+
+    /* ---------- Count-up, once, when visible ---------- */
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target, to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+      if (!MO.on) { el.textContent = el.dataset.final; return; }
+      const t0 = performance.now(), dur = 1200;
+      const step = t => {
+        if (!MO.on) { el.textContent = el.dataset.final; return; }
+        const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        el.textContent = pre + v + suf;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    if (MO.on) cus.forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight * .9) {
+        el.textContent = (el.dataset.pre || '') + '0' + (el.dataset.suf || '');
+        cio.observe(el);
+      }
+    });
+
+    /* ---------- Case cards: equal heights so the stack lines up ---------- */
+    const cards = $$('.case');
+    function equalise() {
+      cards.forEach(c => c.style.minHeight = '');
+      if (!MO.on || innerWidth < 1100) return;
+      const h = Math.max(...cards.map(c => c.offsetHeight));
+      cards.forEach(c => c.style.minHeight = h + 'px');
+    }
+    equalise(); measure(); onScroll();
+
+    document.addEventListener('motionchange', e => {
+      if (!e.detail) { cus.forEach(el => el.textContent = el.dataset.final); $$('.rv').forEach(s => s.classList.add('in')); }
+      equalise(); measure(); onScroll();
+    });
+
+    /* ---------- CS-01 topology: packets and injected faults ---------- */
+    const data = JSON.parse($('#topology-data').textContent);
+    const FAULTS = data.faults;
+    const fig = $('.topo figure'), log = $('.fault-log');
+    if (!fig) return;
+    // Packets are small HTML dots moved by the Web Animations API (transform only).
+    const layer = document.createElement('div');
+    layer.className = 'pk-layer'; layer.setAttribute('aria-hidden', 'true');
+    fig.appendChild(layer);
+    let svg = null, pos = {}, links = {}, fx = null, packets = [], fault = null, running = false, scale = 1;
+
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const ok = (a, b) => { const l = links[a + '|' + b] || links[b + '|' + a]; return l && (!fault || l.id !== fault.link); };
+    function route() {
+      const [s, d] = pick([['A', 'B'], ['B', 'A']]);
+      const src = pick(['h-' + s.toLowerCase() + '1', 'h-' + s.toLowerCase() + '2']);
+      const dst = pick(['h-' + d.toLowerCase() + '1', 'h-' + d.toLowerCase() + '2']);
+      for (let tries = 0; tries < 30; tries++) {
+        const k = pick(['1', '2']), c1 = pick(['C1', 'C2']), c2 = pick(['C1', 'C2']);
+        const p = [src, s + '-SW', s + '-' + c1, s + '-E' + k, 'ISP' + k, d + '-E' + k, d + '-' + c2, d + '-SW', dst];
+        if (p.every((n, i) => i === 0 || ok(p[i - 1], n))) return p;
+      }
+      return null;
+    }
+    const SPEED = 170; // svg units per second
+    function launch(p, delay) {
+      if (p.anim) { p.anim.onfinish = null; p.anim.cancel(); }
+      const r = route(); if (!r) return;
+      const pts = r.map(n => pos[n]);
+      let total = 0; const cum = [0];
+      for (let i = 1; i < pts.length; i++) { total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); cum.push(total); }
+      const frames = pts.map((q, i) => ({ offset: cum[i] / total, opacity: 1, transform: `translate(${(q[0] * scale).toFixed(1)}px,${(q[1] * scale).toFixed(1)}px)` }));
+      p.anim = p.el.animate(frames, { duration: total / SPEED * 1000, delay: delay || 0, fill: 'none', easing: 'linear' });
+      p.anim.onfinish = () => launch(p, 0);
+      if (!running) p.anim.pause();
+    }
+    function setup() {
+      const vis = $$('svg', fig).find(s => s.getBoundingClientRect().width > 0);
+      if (!vis) return;
+      if (vis !== svg) {
+        if (fx) fx.replaceWith();
+        svg = vis; pos = {}; links = {};
+        $$('line[data-link]', svg).forEach(l => {
+          const a = l.dataset.a, b = l.dataset.b;
+          pos[a] = [+l.getAttribute('x1'), +l.getAttribute('y1')];
+          pos[b] = [+l.getAttribute('x2'), +l.getAttribute('y2')];
+          links[a + '|' + b] = { id: l.dataset.link };
+        });
+        fx = document.createElementNS(NS, 'g'); fx.setAttribute('class', 'fx');
+        $('.nodes', svg).after(fx);
+        if (fault) showFault(fault);
+      }
+      const f = fig.getBoundingClientRect(), r = svg.getBoundingClientRect();
+      scale = r.width / svg.viewBox.baseVal.width;
+      Object.assign(layer.style, { left: (r.left - f.left) + 'px', top: (r.top - f.top) + 'px', width: r.width + 'px', height: r.height + 'px' });
+      layer.classList.toggle('small', svg.viewBox.baseVal.width < 600);
+      if (!packets.length) packets = Array.from({ length: 9 }, () => { const el = document.createElement('i'); layer.appendChild(el); return { el }; });
+      packets.forEach(p => launch(p, Math.random() * 2500));
+    }
+    function placeLayer() { if (running) setup(); }
+    function showFault(f) {
+      $$('line.fault', fig).forEach(l => l.classList.remove('fault'));
+      if (fx) fx.replaceChildren();
+      if (!f) { log.innerHTML = '<span class="ok">All checks passing.</span> Packets take every path again.'; return; }
+      const l = $(`line[data-link="${f.link}"]`, svg);
+      $$(`line[data-link="${f.link}"]`, fig).forEach(x => x.classList.add('fault'));
+      const mx = (+l.getAttribute('x1') + +l.getAttribute('x2')) / 2, my = (+l.getAttribute('y1') + +l.getAttribute('y2')) / 2;
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', mx); c.setAttribute('cy', my); c.setAttribute('r', 11);
+      const x = document.createElementNS(NS, 'path'); x.setAttribute('d', `M${mx - 5} ${my - 5}l10 10m0 -10l-10 10`);
+      fx.append(c, x);
+      log.innerHTML = `<b>Fault ${f.n} injected:</b> ${f.short} <span aria-hidden="true">→</span> <span class="ok">caught by the validator</span> (${f.caught_by[0]}). Ping: missed.`;
+      packets.forEach(p => launch(p, Math.random() * 1600));
+    }
+    let fi = 0, timer = null;
+    function cycle() {
+      fault = FAULTS[fi++ % FAULTS.length]; showFault(fault);
+      timer = setTimeout(() => { fault = null; showFault(null); timer = setTimeout(cycle, 1800); }, 3600);
+    }
+    Stage.add(fig, () => {
+      running = true;
+      if (!svg) setup(); else packets.forEach(p => p.anim && p.anim.play());
+      if (!timer) timer = setTimeout(cycle, 1200);
+    }, () => {
+      running = false; clearTimeout(timer); timer = null;
+      packets.forEach(p => p.anim && p.anim.pause());
+      if (!MO.on) { fault = null; showFault(null); }
+    });
+  }
+})();
+
+/* Hero background: the lab topology across the whole hero, faint, with packets moving on
+   its real links. Static layer (links and icons) drawn once; live layer redrawn per frame
+   (packets only). Plain canvas 2D, no shadowBlur. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const hero = $('.hero'), mesh = $('.hmesh');
+  if (!mesh) return;
+  const data = JSON.parse($('#topology-data').textContent);
+  const cvS = $('.hmesh-static'), cvL = $('.hmesh-live');
+  const ctxS = cvS.getContext('2d'), ctxL = cvL.getContext('2d');
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const c = navigator.connection;
+  const lowPower = !!((c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
+  const DPR = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
+  const FRAME = touch ? 1000 / 30 - 2 : 0;              // 30 fps cap on phones
+  const wideMQ = matchMedia('(min-width: 900px)');
+  const N = {}; data.nodes.forEach(n => N[n.id] = n);
+  const ROUTER = { isp: 1, edge: 1, core: 1 };
+  // Same icons and the same 0-1 placement as the SVG snapshot written by the build.
+  const ICON = {
+    arrows: new Path2D('M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5'),
+    sw: new Path2D('M-7 -2h14M7 2.5h-14'),
+    stand: new Path2D('M-4 8h8')
+  };
+  const BOX = { wide: [.075, .955, .17, .86], tall: [.1, .9, .05, .95] };
+  const span = k => { const q = data.nodes.map(n => k === 'tall' ? n.tall : n), xs = q.map(v => v.x), ys = q.map(v => v.y);
+                      return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; };
+  const SPAN = { wide: span('wide'), tall: span('tall') };
+
+  let W = 0, H = 0, P = {}, col = {}, mouse = null;
+
+  const mixCol = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v * k + b[i] * (1 - k))).join(',')})`;
+  function readColors() {
+    const pr = $('.probe', mesh), g = s => getComputedStyle($(s, pr)).color.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+    const cs = getComputedStyle(document.documentElement), cy = g('.c'), bg = g('.b');
+    const iconK = +cs.getPropertyValue('--hm-icon');
+    col = { cyan: `rgb(${cy})`, bg: `rgb(${bg})`, line: mixCol(cy, bg, +cs.getPropertyValue('--hm-link')), icon: mixCol(cy, bg, iconK), cy, bgv: bg, iconK };
+  }
+  function layout() {
+    const r = mesh.getBoundingClientRect(), k = wideMQ.matches ? 'wide' : 'tall';
+    W = r.width; H = r.height;
+    const [X0, X1, Y0, Y1] = BOX[k], [x0, x1, y0, y1] = SPAN[k];
+    data.nodes.forEach(n => { const q = k === 'tall' ? n.tall : n;
+      P[n.id] = [(X0 + (q.x - x0) / (x1 - x0) * (X1 - X0)) * W, (Y0 + (q.y - y0) / (y1 - y0) * (Y1 - Y0)) * H]; });
+    for (const cv of [cvS, cvL]) { cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
+  }
+
+  function icon(ctx, n, stroke) {
+    const [x, y] = P[n.id];
+    ctx.save(); ctx.translate(x, y); ctx.lineWidth = 1.4; ctx.strokeStyle = stroke; ctx.fillStyle = col.bg;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (ROUTER[n.kind]) {
+      if (n.kind === 'isp') { ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(0, 0, 12.5, 0, 7); ctx.stroke(); ctx.lineWidth = 1.4; }
+      ctx.beginPath(); ctx.arc(0, 0, 9, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1.2; ctx.stroke(ICON.arrows);
+    } else if (n.kind === 'sw') {
+      ctx.beginPath(); ctx.roundRect(-12, -7, 24, 14, 3); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1.2; ctx.stroke(ICON.sw);
+    } else {
+      ctx.beginPath(); ctx.roundRect(-8, -6, 16, 11, 2); ctx.fill(); ctx.stroke(); ctx.stroke(ICON.stand);
+    }
+    ctx.restore();
+  }
+  function drawStatic() {
+    ctxS.setTransform(DPR, 0, 0, DPR, 0, 0); ctxS.clearRect(0, 0, W, H);
+    ctxS.strokeStyle = col.line; ctxS.lineWidth = 1;
+    ctxS.beginPath();
+    data.links.forEach(l => { ctxS.moveTo(...P[l.a]); ctxS.lineTo(...P[l.b]); });
+    ctxS.stroke();
+    data.nodes.forEach(n => icon(ctxS, n, col.icon));
+  }
+
+  /* packets: only on real links (host, switch, core, edge, ISP, edge, core, switch, host),
+     with a short pause at each router */
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function route() {
+    const [s, d] = pick([['A', 'B'], ['B', 'A']]), k = pick(['1', '2']);
+    return ['h-' + s.toLowerCase() + pick(['1', '2']), s + '-SW', s + '-' + pick(['C1', 'C2']), s + '-E' + k,
+            'ISP' + k, d + '-E' + k, d + '-' + pick(['C1', 'C2']), d + '-SW', 'h-' + d.toLowerCase() + pick(['1', '2'])];
+  }
+  const newPacket = wait => ({ r: route(), seg: 0, t: 0, wait, fresh: true, spd: 80 + Math.random() * 40 });
+  const packets = Array.from({ length: touch ? 6 : 9 }, () => newPacket(Math.random() * 3000));
+  function move(p, dt) {
+    if (p.wait > 0) { p.wait -= dt; return; }
+    p.fresh = false;
+    const a = P[p.r[p.seg]], b = P[p.r[p.seg + 1]];
+    p.t += p.spd * dt / 1000 / Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
+    if (p.t >= 1) {
+      p.seg++; p.t = 0;
+      if (p.seg >= p.r.length - 1) { Object.assign(p, newPacket(200 + Math.random() * 900)); return; }
+      if (ROUTER[N[p.r[p.seg]].kind]) p.wait = 160 + Math.random() * 140;
+    }
+  }
+  const at = p => { const a = P[p.r[p.seg]], b = P[p.r[p.seg + 1]]; return [a[0] + (b[0] - a[0]) * p.t, a[1] + (b[1] - a[1]) * p.t]; };
+
+  function render() {
+    ctxL.setTransform(1, 0, 0, 1, 0, 0); ctxL.clearRect(0, 0, cvL.width, cvL.height);
+    ctxL.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (mouse) data.nodes.forEach(n => {          // nearby nodes brighten slightly; nodes never move
+      const d = Math.hypot(P[n.id][0] - mouse[0], P[n.id][1] - mouse[1]);
+      if (d < 150) icon(ctxL, n, mixCol(col.cy, col.bgv, Math.min(1, col.iconK + .35 * (1 - d / 150))));
+    });
+    ctxL.fillStyle = col.cyan;
+    packets.forEach(p => { if (p.fresh) return; const q = at(p); ctxL.beginPath(); ctxL.arc(q[0], q[1], touch ? 2.5 : 3, 0, 7); ctxL.fill(); });
+  }
+
+  let raf = 0, lastT = 0, running = false, ready = false;
+  function frame(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(frame);
+    if (FRAME && lastT && now - lastT < FRAME) return;
+    const dt = lastT ? Math.min(60, now - lastT) : 16; lastT = now;
+    packets.forEach(p => move(p, dt)); render();
+  }
+  const item = Stage.add(hero, () => { if (!ready) return; running = true; lastT = 0; raf = requestAnimationFrame(frame); },
+                               () => { running = false; cancelAnimationFrame(raf); });
+  item.off = lowPower;
+
+  function golive() { mesh.classList.toggle('live', MO.on && !lowPower); }
+  function boot() { readColors(); layout(); drawStatic(); render(); ready = true; golive(); Stage.decide(); }
+  // The static SVG shows first; the canvas fades in once the page has loaded.
+  if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
+
+  document.addEventListener('motionchange', () => { if (ready) golive(); });
+  new MutationObserver(() => { if (!ready) return; readColors(); drawStatic(); render(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!ready) return; layout(); drawStatic(); render(); }, 150); });
+  if (!touch) {
+    hero.addEventListener('pointermove', e => { const r = mesh.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; }, { passive: true });
+    hero.addEventListener('pointerleave', () => { mouse = null; if (!running) render(); });
+  }
+})();
 </script>
 </body>
 </html>
