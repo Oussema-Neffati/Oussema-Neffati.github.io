@@ -240,15 +240,18 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 .motion .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
 .motion .rv.in{opacity:1;transform:none}
 
-/* Hop counter: which of the six sections you have reached, matching the rail's hop markers.
-   In the sticky top bar. Never over content. */
+/* Delivery counter: how much of the page has scrolled past, 0% at the top to 100% at the bottom.
+   A compact "74%" in the sticky top bar; from 1440px wide, a large number fixed in the empty right
+   margin, sized to fit it, so it never covers content. */
 .vc{display:none}
-.motion .vc{display:inline-block;padding:0 4px;font:500 13px/44px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.vc b{color:var(--ink);font-weight:500}
-.vc i{font-style:normal;color:var(--ink)}
-.vc .ok{display:none;color:var(--cyan)}
-.vc.done b,.vc.done i,.vc.done{color:var(--cyan)}
-.vc.done .ok{display:inline}
+.motion .vc{display:inline-block;padding:0 4px;font:800 15px/44px var(--sans);color:var(--cyan);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vc b{font-weight:inherit}
+.vc .lb{display:none}
+@media (min-width:1440px){
+  .motion .vc{display:block;position:fixed;right:20px;bottom:24px;z-index:10;padding:0;text-align:right;line-height:1;pointer-events:none}
+  .vc b{display:block;font-size:clamp(32px,calc((100vw - 1295px) / 4.8),56px);font-weight:900;letter-spacing:-.02em}
+  .vc .lb{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--muted)}
+}
 
 /* Scroll rail, from below the top bar to the bottom of the screen, with a packet dot and a hop
    marker per section (wide screens only) */
@@ -348,7 +351,6 @@ html{scroll-padding-top:84px}
   .tools{gap:8px}
   .tbtn{padding:0 11px}
   .tbtn .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .vc .nm{display:none}
   .hero{padding:36px 0 56px}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
   .hero-copy::before{--fz:32px}
@@ -367,7 +369,7 @@ html{scroll-padding-top:84px}
   <div class="wrap top">
     <a class="home" href="#top">ON<span class="sr"> (Oussema Neffati), back to top</span></a>
     <div class="tools">
-      <div class="vc" aria-hidden="true">HOP <b>1</b>/6<span class="nm"> · <i>Intro</i></span><span class="ok"> ✓</span></div>
+      <div class="vc" aria-hidden="true"><b>0%</b><span class="lb">[delivered]</span></div>
       <button class="tbtn mo" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="tx">Motion</span><span class="st" aria-hidden="true">on</span></button>
       <button class="tbtn theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="tx">Light theme</span></button>
     </div>
@@ -908,8 +910,8 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   requestAnimationFrame(() => setTimeout(init, 0));
 
   function init() {
-    /* ---------- Scroll: validator counter and rail ---------- */
-    const vc = $('.vc'), vcN = $('.vc b'), vcName = $('.vc i'), rail = $('.rail'), dot = $('.rail .dot');
+    /* ---------- Scroll: delivery counter and rail ---------- */
+    const vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot');
     const END = 8;   // the dot and the hop markers stay 8px inside each end of the rail
     const sections = $$('main > section[data-hop]');
     let geo = null, last = -1, passed = -1, ticking = false, hopEls = [];
@@ -928,9 +930,10 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       ticking = false;
       if (!MO.on) return;
       const y = scrollY, p = Math.min(1, y / geo.max);
-      // hop n = how many of the rail's hop markers the packet has passed (the same rule as the rail)
+      const pct = Math.round(p * 100);
+      if (pct !== last) { last = pct; vcN.textContent = pct + '%'; }
+      // hop markers the packet has passed light up
       const k = Math.max(1, geo.marks.filter(m => m <= p + .001).length);
-      if (k !== last) { last = k; vcN.textContent = k; vcName.textContent = sections[k - 1].dataset.hop; vc.classList.toggle('done', k === sections.length); }
       if (dot && geo.railH) {
         dot.style.transform = `translateY(${(END + p * (geo.railH - 2 * END)).toFixed(1)}px)`;
         if (k !== passed) { passed = k; hopEls.forEach((h, i) => h.classList.toggle('on', i < k)); }
