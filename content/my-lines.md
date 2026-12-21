@@ -30,3 +30,12 @@ I'm looking for a 6-month PFE from January 2027, in network infrastructure, auto
 
 ## topo-caption
 netops-intent-lab, Oct–Nov 2026. The 16-node network I built from one YAML file and broke on purpose, nine times.
+
+## cs-heading
+Five projects, each with a measured result.
+
+## xp-heading
+An MSSP internship and 1.5 years as an officer.
+
+## edu-heading
+Where I learned it, and courses you can verify.

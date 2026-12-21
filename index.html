@@ -50,6 +50,10 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .lede{color:var(--muted);max-width:62ch;margin-top:10px}
 .id{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.02em}
 
+/* Section labels: small mono "01 / Case studies" above each main section heading */
+.lbl{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--muted);margin-bottom:12px}
+.lbl span{color:var(--cyan)}
+
 /* Hero */
 .hero{padding:76px 0 56px;border-top:0}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -383,8 +387,9 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 
   <section aria-labelledby="cs-title">
     <div class="wrap">
-      <h2 class="sh" id="cs-title">Case studies</h2>
-      <p class="lede">Five projects, each with the problem, what I did and what it showed. CS-01 is the one to read if you only have a minute.</p>
+      <p class="lbl"><span>01</span> / Case studies</p>
+      <h2 class="sh" id="cs-title" data-line="cs-heading">Five projects, each with a measured result.</h2>
+      <p class="lede">Each one: the problem, what I did and what it showed. CS-01 is the one to read if you only have a minute.</p>
       <ol class="cases">
         <li class="case lead">
           <div class="meta"><span class="id">CS-01</span><span>Oct–Nov 2026</span></div>
@@ -453,7 +458,8 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 
   <section aria-labelledby="xp-title">
     <div class="wrap">
-      <h2 class="sh" id="xp-title">Experience</h2>
+      <p class="lbl"><span>02</span> / Experience</p>
+      <h2 class="sh" id="xp-title" data-line="xp-heading">An MSSP internship and 1.5 years as an officer.</h2>
       <ol class="tl">
           <li>
             <h3>Network engineering intern, NEXT CONSULT</h3>
@@ -475,7 +481,8 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 
   <section id="certs" aria-labelledby="edu-title">
     <div class="wrap">
-      <h2 class="sh" id="edu-title">Education and certifications</h2>
+      <p class="lbl"><span>03</span> / Education and certifications</p>
+      <h2 class="sh" id="edu-title" data-line="edu-heading">Where I learned it, and courses you can verify.</h2>
       <div class="two">
         <div>
           <h3 class="col">Education</h3>
@@ -522,6 +529,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap grid">
       <div>
+        <p class="lbl"><span>04</span> / Contact</p>
         <h2 class="sh" id="contact-title">Next hop: your team.</h2>
         <p data-line="contact">I'm looking for a 6-month PFE from January 2027, in network infrastructure, automation, monitoring or network security. If you have a subject in that area, send me a packet.</p>
       </div>
