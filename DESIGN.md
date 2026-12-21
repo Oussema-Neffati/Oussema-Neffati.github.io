@@ -62,7 +62,7 @@ typography:
     fontWeight: 900
   contact-title:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "56px"
+    fontSize: "clamp(34px, 4.4vw, 56px)"
     fontWeight: 900
     lineHeight: 1.05
     letterSpacing: "-0.025em"
@@ -90,11 +90,11 @@ typography:
     fontSize: "24px"
     fontWeight: 800
     lineHeight: 1.2
-  name:
+  row-title:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "22px"
+    fontSize: "20px"
     fontWeight: 800
-    lineHeight: 1.25
+    lineHeight: 1.3
   result:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "20px"
@@ -123,7 +123,7 @@ typography:
     fontWeight: 400
   case-id:
     fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "13px"
+    fontSize: "14px"
     fontWeight: 500
     letterSpacing: "0.02em"
   section-label:
@@ -283,11 +283,11 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 - **Caption figures** (900, 44px; 36px on phones): 9/9 and 1/9 under the drawing, followed by 22px (18px) weight 800 words. **Facts** under them (900, 26px; 22px on phones, with 15px muted words): 16 nodes, 100 checks in about 12 s, about 70 s from empty to a validated network.
 - **Section heading** (900, 32px, -0.015em; 26px on phones).
 - **Section label** (Martian Mono 500, 13px, +0.02em, muted, number in cyan): "01 / Case studies", 12px above the heading.
-- **Case title** (800, 24px; 30px for CS-01; 22px on phones). **Name** (800, 22px).
+- **Case title** (800, 24px; 30px for CS-01; 22px on phones). **Row title** (800, 20px): experience and education rows.
 - **Outcome line** (800, 20px; 24px for CS-01; 18px on phones).
 - **Body** (400, 17px, line-height 1.6; 16px on phones), at most 60 to 70ch wide.
 - **Meta** (15px) and **small meta** (14px): dates, issuers, the ticker, the footer.
-- **Mono tags** (13px): the photo tag (uppercase, +0.02em) and the hop counter.
+- **Mono tags**: case IDs (14px in the case rows), the photo tag (13px, uppercase, +0.02em) and the hop counter (13px).
 - **Drawing labels** (in SVG units): node names 17 (wide) and 14 (tall); protocol labels 16 and 13; they render at 11px or more at every width.
 
 ## Layout
@@ -312,7 +312,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 ## Elevation & Depth
 
-Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows.
+Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows. The only `box-shadow`s are two hard rings with no blur: 2px of ground colour around the CS-01 packets, so they read against the links, and 4px of 25% cyan around the rail's packet.
 
 ## Shapes
 
