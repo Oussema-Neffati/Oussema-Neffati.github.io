@@ -241,7 +241,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 .motion .rv.in{opacity:1;transform:none}
 
 /* Hop counter: which of the six sections you have reached, matching the rail's hop markers.
-   In the sticky top bar below 1320px; at the end of the rail on wider screens. Never over content. */
+   In the sticky top bar. Never over content. */
 .vc{display:none}
 .motion .vc{display:inline-block;padding:0 4px;font:500 13px/44px var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .vc b{color:var(--ink);font-weight:500}
@@ -250,19 +250,14 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 .vc.done b,.vc.done i,.vc.done{color:var(--cyan)}
 .vc.done .ok{display:inline}
 
-/* Scroll rail with a packet dot and hop markers (wide screens only) */
+/* Scroll rail, from below the top bar to the bottom of the screen, with a packet dot and a hop
+   marker per section (wide screens only) */
 .rail{display:none}
 @media (min-width:1320px){
-  .motion .rail{display:block;position:fixed;left:36px;top:14vh;bottom:14vh;width:2px;background:var(--rule);z-index:10;pointer-events:none}
+  .motion .rail{display:block;position:fixed;left:36px;top:85px;bottom:0;width:2px;background:var(--rule);z-index:10;pointer-events:none}
   .rail .hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
   .rail .hop.on{border-color:var(--cyan)}
   .rail .dot{position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 25%,transparent);will-change:transform}
-}
-
-/* Wide and tall enough: the counter continues the rail downward, read top to bottom, left of all content */
-@media (min-width:1320px) and (min-height:640px){
-  .motion .rail{bottom:calc(4vh + 314px)}
-  .motion .vc{display:block;position:fixed;left:28px;top:calc(96vh - 300px);padding:0;writing-mode:vertical-rl;font-size:13px;line-height:16px;letter-spacing:.04em;z-index:10}
 }
 
 /* Case studies stack as you scroll (wide screens) */
@@ -915,6 +910,7 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   function init() {
     /* ---------- Scroll: validator counter and rail ---------- */
     const vc = $('.vc'), vcN = $('.vc b'), vcName = $('.vc i'), rail = $('.rail'), dot = $('.rail .dot');
+    const END = 8;   // the dot and the hop markers stay 8px inside each end of the rail
     const sections = $$('main > section[data-hop]');
     let geo = null, last = -1, passed = -1, ticking = false, hopEls = [];
     const measure = () => {
@@ -924,7 +920,7 @@ document.addEventListener('visibilitychange', () => Stage.decide());
               marks: sections.map((s, i) => i ? Math.min(1, Math.max(0, s.offsetTop - innerHeight * .4) / max) : 0) };
       if (rail) {
         hopEls.forEach(h => h.replaceWith());
-        hopEls = geo.marks.map(m => { const h = document.createElement('span'); h.className = 'hop'; h.style.top = (m * 100) + '%'; rail.appendChild(h); return h; });
+        hopEls = geo.marks.map(m => { const h = document.createElement('span'); h.className = 'hop'; h.style.top = `calc(${END}px + ${(m * 100).toFixed(3)}% - ${(m * 2 * END).toFixed(2)}px)`; rail.appendChild(h); return h; });
         passed = -1;
       }
     };
@@ -936,7 +932,7 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       const k = Math.max(1, geo.marks.filter(m => m <= p + .001).length);
       if (k !== last) { last = k; vcN.textContent = k; vcName.textContent = sections[k - 1].dataset.hop; vc.classList.toggle('done', k === sections.length); }
       if (dot && geo.railH) {
-        dot.style.transform = `translateY(${(p * geo.railH).toFixed(1)}px)`;
+        dot.style.transform = `translateY(${(END + p * (geo.railH - 2 * END)).toFixed(1)}px)`;
         if (k !== passed) { passed = k; hopEls.forEach((h, i) => h.classList.toggle('on', i < k)); }
       }
     };
