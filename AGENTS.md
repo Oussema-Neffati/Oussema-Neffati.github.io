@@ -5,12 +5,14 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 ## Stack and files
 - Plain HTML + CSS + a little vanilla JS. No framework, no build step, no npm dependencies in the site itself.
 - `index.html` — the whole site (styles and script inline).
+- `content/my-lines.md` — my own lines, copied into index.html by `scripts/my-lines.py`.
 - `photo.jpg` — portrait (480×480). `Oussema-Neffati-CV.pdf` — the CV linked by "Download CV".
 - `DESIGN.md` — design decisions. Read it before any visual change and update it when a decision changes.
 - `CNAME` — custom domain for GitHub Pages (add once the domain is claimed; one line, e.g. `oussemaneffati.me`).
 - Hosted on GitHub Pages from the `main` branch of `Oussema-Neffati/Oussema-Neffati.github.io`.
 
 ## Commands
+- My lines: `python3 scripts/my-lines.py` (check) or `--write` (copy from content/my-lines.md into index.html)
 - Preview locally: `python3 -m http.server 8000` then open http://localhost:8000
 - Anti-slop check: `npx impeccable detect .`
 - Visual check: use the Playwright MCP to screenshot at 375px and 1440px wide, in light and dark mode.
@@ -38,6 +40,9 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - Student tone. No expert claims ("I architect enterprise networks"). Python and Ansible are "working knowledge", not expert.
 - Do not list Zabbix or IPsec as skills. CCNA is "in preparation" until I say I passed.
 - Do not put my phone number on the page.
+- My own lines live in `content/my-lines.md` (case-study Problem lines, the Lieutenant sentence, the contact text). That file is the source: never edit those lines in `index.html` or reword them; copy them with `python3 scripts/my-lines.py --write`, and check with `python3 scripts/my-lines.py`.
+- Hero headline (mine): "Ping caught 1 of 9 faults. My validator caught all 9."
+- Notes section: hidden until I write the posts. No placeholder posts on the live site, and never write posts for me.
 
 ## Design rules
 - Follow DESIGN.md. Use the frontend-design and impeccable skills for any visual work.
