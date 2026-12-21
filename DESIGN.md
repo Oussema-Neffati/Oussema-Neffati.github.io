@@ -1,297 +1,282 @@
 ---
 name: Oussema Neffati portfolio
-description: One-page portfolio told as a route of nine dated hops, from the Military Academy to the visitor's PFE.
+description: One-page portfolio in graphite and cyan. A point-of-view headline from netops-intent-lab, verifiable certifications, and five case studies with a result line each.
 colors:
-  band: "#2234c4"
-  band-dark: "#1b2aa0"
-  band-deep: "#18258f"
-  band-deep-dark: "#121c73"
-  on-band: "#dfe3ff"
-  amber: "#ffb000"
-  warn: "#b77d00"
-  next-ink: "#7a5300"
-  next-fill: "#fff7e0"
-  next-fill-dark: "#30250a"
-  bg: "#ffffff"
-  bg-dark: "#0b1029"
-  wash: "#f2f4fb"
-  wash-dark: "#121a3d"
-  ink: "#10163a"
-  ink-dark: "#e9ecff"
-  muted: "#4d5577"
-  muted-dark: "#b0b7da"
-  rule: "#d9ddec"
-  rule-dark: "#2a3363"
-  accent: "#2234c4"
-  accent-dark: "#a3adff"
-  weak: "#6a7090"
-  weak-dark: "#9097bb"
-  chip: "#e6e9f8"
-  chip-dark: "#1d2654"
-  chip-ink: "#26306b"
-  chip-ink-dark: "#c9cffa"
-  find-line: "#9aa0b8"
-  find-line-dark: "#5a6290"
-  selection: "#c9d0ff"
-  selection-dark: "#3a47b8"
+  bg: "#f4f5f7"
+  bg-dark: "#15171b"
+  raised: "#ffffff"
+  raised-dark: "#1c1f24"
+  rule: "#d6dae1"
+  rule-dark: "#2c3038"
+  ink: "#14161a"
+  ink-dark: "#e7e9ec"
+  muted: "#4b525e"
+  muted-dark: "#a4abb6"
+  cyan: "#00708a"
+  cyan-dark: "#3fcbe2"
+  cyan-fill: "#007f9c"
+  cyan-fill-dark: "#3fcbe2"
+  on-cyan: "#ffffff"
+  on-cyan-dark: "#0e1a1d"
+  cyan-wash: "#e2f4f8"
+  cyan-wash-dark: "#15292e"
   diagram-ink: "#0d1321"
-  diagram-site: "#f3f6fc"
+  diagram-accent: "#00708a"
+  diagram-site: "#f2f6f8"
 typography:
-  name:
+  headline:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "72px"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  headline-phone:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 900
+    lineHeight: 1.02
+  contact-title:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "56px"
     fontWeight: 900
-    lineHeight: 1
+    lineHeight: 1.05
     letterSpacing: "-0.025em"
-  result-big:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "132px"
-    fontWeight: 900
-    lineHeight: 0.82
-    letterSpacing: "-0.04em"
-  result-small:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "64px"
-    fontWeight: 900
-    lineHeight: 0.82
-    letterSpacing: "-0.03em"
-  headline:
+  contact-title-phone:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "34px"
     fontWeight: 900
-    lineHeight: 1.15
-    letterSpacing: "-0.015em"
   section:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "30px"
+    fontSize: "32px"
     fontWeight: 900
     lineHeight: 1.15
-    letterSpacing: "-0.01em"
-  title:
+    letterSpacing: "-0.015em"
+  lead-case-title:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 800
+    lineHeight: 1.2
+  section-phone:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 900
+  case-title:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 800
-    lineHeight: 1.15
+    lineHeight: 1.2
+  name:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 800
+    lineHeight: 1.25
+  result:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 800
+    lineHeight: 1.35
+  result-phone:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 800
   body:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
-  label:
+  body-small:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+  meta:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+  meta-small:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "14px"
-    fontWeight: 700
-    lineHeight: 1.4
-  hop-number:
+    fontWeight: 400
+  case-id:
     fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "14px"
+    fontSize: "13px"
     fontWeight: 500
-    fontFeature: "tnum"
+    letterSpacing: "0.02em"
 rounded:
-  pill: "25px"
-  card: "12px"
-  finding: "10px"
-  chip: "12px"
-  link: "8px"
-  ring: "50%"
+  photo: "18px"
+  photo-phone: "14px"
+  panel: "12px"
+  control: "10px"
+  focus: "4px"
+  trace: "2px"
+  dot: "50%"
 spacing:
   gutter: "40px"
-  gutter-phone: "16px"
-  section: "56px"
-  section-phone: "36px"
-  max-width: "1240px"
+  gutter-phone: "18px"
+  section: "72px"
+  section-phone: "48px"
+  max-width: "1200px"
 components:
   button-cv:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.cyan-fill}"
+    textColor: "{colors.on-cyan}"
+    rounded: "{rounded.control}"
     padding: "0 22px"
     height: "50px"
-  button-cv-hover:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.band-dark}"
   button-mail:
-    backgroundColor: "{colors.band}"
-    textColor: "{colors.bg}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
     padding: "0 22px"
     height: "50px"
-  button-mail-hover:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.band-dark}"
-  hop-ring:
-    backgroundColor: "{colors.band}"
+  button-hover:
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.bg}"
-    typography: "{typography.hop-number}"
-    rounded: "{rounded.ring}"
-    size: "46px"
-  hop-ring-here:
-    backgroundColor: "{colors.bg}"
-    textColor: "{colors.band}"
-    size: "58px"
-  tag:
-    backgroundColor: "{colors.chip}"
-    textColor: "{colors.chip-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.chip}"
-    padding: "3px 10px"
-  finding:
-    backgroundColor: "{colors.bg}"
+  result-line:
+    backgroundColor: "{colors.cyan-wash}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.finding}"
+    typography: "{typography.result}"
+    rounded: "{rounded.control}"
+    padding: "14px 18px"
+  known-limit:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
     padding: "12px 16px"
   diagram-panel:
-    backgroundColor: "{colors.bg}"
-    rounded: "{rounded.card}"
+    backgroundColor: "#ffffff"
+    rounded: "{rounded.panel}"
     width: "820px"
 ---
 
 # Design System: Oussema Neffati portfolio
 
-Read this before any visual change. Update it when a design decision changes. All values below come from the shipped `index.html` (commit b0a4785). Light values are in the frontmatter; `-dark` slugs are the dark-mode values. Both come from one `light-dark()` custom property each.
+Read this before any visual change. Update it when a design decision changes. All values come from the shipped `index.html` (December 2026 rebuild). Light values are in the frontmatter; `-dark` slugs are the dark-mode values. Each colour is one `light-dark()` custom property, and the page follows the visitor's system setting.
 
 ## Overview
 
-**Creative North Star: "The Route"**
+**Creative North Star: "Proof first"**
 
-The page is a route of nine dated hops, drawn as one line: Military Academy, Lieutenant, ESPRIT, SOC lab, NEXT CONSULT, CCNA lab, netops-intent-lab, DevSecOps, and hop 9, "Your PFE". It reads like a traceroute that ends at the visitor's company. A recruiter sees who Oussema is, where Oussema has been, and that the next hop is theirs, in one glance. It replaces the old sidebar-portfolio layout and avoids the terminal costume that most network portfolios wear.
+A recruiter should leave with one sentence: ping caught 1 of 9 faults, Oussema's validator caught all 9. The page says it in the hero as a point-of-view headline, then backs it with evidence: certifications that can be checked, and five case studies that each end in a measured result.
 
-Hop 7 (netops-intent-lab) is opened under the band. Its result, 9/9 faults caught by the validator against 1/9 for a ping test, is the biggest thing on the page after the name. Its known limit sits right below it. Everything else (the project table, each hop in detail, skills, contact) is plain and quiet.
+The ground is graphite in dark mode and a cool near-white in light mode. Cyan is the one accent: links, numbers inside result lines, the case IDs, the CV button and the single line drawn under the headline. The portrait is large beside the headline on desktop.
 
-The ultramarine band carries white type, a white route line and numbered hop rings. Below the band the ground is white (light) or deep navy (dark). Dark mode follows the visitor's system.
-
-**Key Characteristics:**
-- One ultramarine band at the top: name, photo, two buttons, the nine-hop line.
-- Hop 7 opened below the band, with 9/9 at 132px.
-- Amber appears in two places only: the Download CV button and hop 9.
-- Heavy Hanken Grotesk type; Martian Mono only inside hop number rings.
-- Flat: no shadows except the halo ring on the current hop.
+**Key characteristics:**
+- Hero: name, headline at up to 72px, one supporting sentence, a short cyan line, Download CV and Email me. Large portrait on the right.
+- Certifications as a grouped list with "Verify" links, on a raised band. No badge images.
+- Case studies CS-01 to CS-05 as rows, not cards: ID and date, problem and what I did, result line, link.
+- Experience and education side by side; contact "Next hop: your team."
+- Flat. No shadows anywhere.
 
 ## Colors
 
-Ultramarine and white, with one warm signal colour kept for the visitor's next step.
+Graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 ### Primary
-- **Ultramarine band** (#2234c4 light, #1b2aa0 dark): the header band and the route strip. Also the favicon and `theme-color`.
-- **Deep band** (#18258f light, #121c73 dark): fill of the hop 9 ring on the band.
-- **On-band text** (#dfe3ff): role line and strip dates on the band (7.0:1 on #2234c4).
-- **Accent** (#2234c4 light, #a3adff dark): links, 9/9, filled hop rings below the band, the vertical route line, the default focus ring.
-
-### Secondary
-- **Amber** (#ffb000): the Download CV button fill (ink text on it, 9.6:1) and hop 9 on the band (4.9:1 on #2234c4).
-- **Amber on light ground** (ring border #b77d00, text #7a5300, fill #fff7e0 light; #ffb000 on #30250a dark): hop 9 in the phone list and in the detail list. Plain #ffb000 is only 1.8:1 on white, so it is never used as text or a graphic on a white ground.
-- **Warn** (#b77d00 light, #ffb000 dark): only the small warning icon in the Known limit box (3.5:1 on white).
+- **Cyan** (#00708a light, #3fcbe2 dark): links, case IDs, numbers inside result lines, the focus ring, the iBGP links and ISP nodes in the diagram. #00708a is 5.2:1 on the light ground.
+- **Cyan fill** (#007f9c light, #3fcbe2 dark): the Download CV button, the headline line and the "in progress" dot. Button text is white in light mode (4.65:1) and #0e1a1d in dark mode (9.2:1).
+- **Cyan wash** (#e2f4f8 light, #15292e dark): the background of result lines and of text selection.
 
 ### Neutral
-- **Ground** (#ffffff light, #0b1029 dark) and **Wash** (#f2f4fb light, #121a3d dark): wash is for the hop 7 section, contact and footer.
-- **Ink** (#10163a light, #e9ecff dark) and **Muted** (#4d5577 light, #b0b7da dark).
-- **Weak** (#6a7090 light, #9097bb dark): only the 1/9 figure, which is very large text.
-- **Rule** (#d9ddec light, #2a3363 dark): table rows, section borders, panels.
-- **Chip** (#e6e9f8 on #26306b light; #1d2654 on #c9cffa dark): tags.
-- **Finding line** (#9aa0b8 light, #5a6290 dark): outline of the Known limit box. It is decoration; the text carries the meaning.
-- **Selection** (#c9d0ff light, #3a47b8 dark) with ink text.
+- **Ground** (#f4f5f7 light, #15171b dark) and **Raised** (#ffffff light, #1c1f24 dark). Raised is for the certification band and the contact section.
+- **Ink** (#14161a light, #e7e9ec dark) and **Muted** (#4b525e light, #a4abb6 dark). Muted is at least 7.1:1 on both grounds.
+- **Rule** (#d6dae1 light, #2c3038 dark): row rules, section borders, the Known limit outline, the diagram border.
 
-### Named Rules
-**The Next Hop Rule.** Amber belongs to the visitor's next step: the Download CV button and hop 9 ("Your PFE"). Nothing else is amber except the small warning icon in the Known limit box. Focus rings, selection, borders and highlights are never amber.
+### Named rules
+**The One Accent Rule.** Cyan is the only colour besides graphite and ink. No second accent, no gradients, no glow.
 
-**The White On The Band Rule.** On the band, text, the route line, ring borders and the focus ring are white (#fff) or on-band (#dfe3ff). The only exception is hop 9 in amber. When the strip leaves the band (phone list), its focus ring switches back to the accent, because white is invisible on a white ground.
+**The Number Rule.** Inside a result line, only the measured numbers (9/9, 1/9, 4, 6, 9, 8, 3) are cyan. The words stay ink.
 
 ## Typography
 
-**Sans:** Hanken Grotesk (variable, 100 to 900), self-hosted in `fonts/` as WOFF2 (latin and latin-ext), with `font-display: swap`. A local "Hanken Fallback" (Arial / Liberation Sans / Helvetica with `size-adjust: 98%`, ascent 100%, descent 26%) matches its metrics so the swap does not shift the layout. Heavy weights (800 to 900) do the display work.
+**Sans:** Hanken Grotesk (variable, 100 to 900), self-hosted in `fonts/` as WOFF2 (latin and latin-ext), `font-display: swap`. A local "Hanken Fallback" (Arial / Liberation Sans / Helvetica with `size-adjust: 98%`) matches its metrics so the swap does not shift the layout.
 
-**Mono:** Martian Mono 500, self-hosted, used only for hop numbers (the `.num` class: rings in the strip, the detail list and the table), with tabular figures. The direction brief also allowed it for figures; the build kept figures like 9/9 in Hanken Grotesk, and that is the rule now.
+**Mono:** Martian Mono 500, self-hosted, used only for the case IDs (CS-01 to CS-05). They are real identifiers, so mono fits them; nothing else is mono.
 
 ### Hierarchy
-- **Name** (900, 56px, line-height 1, -0.025em; 30px on phones): the h1 in the band.
-- **Result big** (900, 132px, line-height 0.82, -0.04em, accent; 88px on phones): "9/9".
-- **Result small** (900, 64px, -0.03em, weak; 44px on phones): "1/9".
-- **Headline** (900, 34px, -0.015em, balanced wrap; 24px on phones): the hop 7 title.
-- **Section** (900, 30px, -0.01em; 24px on phones): section h2s.
-- **Title** (800, 24px; 21px on phones): each hop's h3.
-- **Body** (400, 17px, line-height 1.6; 16px on phones): paragraphs, 58 to 70ch wide.
-- **Label** (700, 14px): table headers, score labels, tags.
-- **Hop number** (Martian Mono 500, 14px in band rings, 12px in table rings, 11px in phone rings).
+- **Headline** (900, `clamp(36px, 5.4vw, 72px)`, line-height 1.02, -0.03em, balanced wrap): the point-of-view line. It is an h2; the h1 is the name above it.
+- **Contact title** (900, `clamp(34px, 4.4vw, 56px)`, -0.025em): "Next hop: your team."
+- **Section** (900, 32px, -0.015em; 26px on phones): section h2s.
+- **Case title** (800, 24px; 30px for CS-01; 22px for both on phones).
+- **Name** (800, 22px): the h1 beside or above the headline.
+- **Result line** (800, 20px; 24px for CS-01; 18px on phones).
+- **Experience / education titles** (800, 20px).
+- **Body** (400, 17px, line-height 1.6; 16px on phones), paragraphs at most 60 to 62ch wide.
+- **Meta** (15px): dates and "No public repository". 14px for certification issuer and date lines and the footer.
+- **Case ID** (Martian Mono 500, 13px to 14px, +0.02em).
 
 ## Layout
 
-One page, max width 1240px, 40px side gutters (16px on phones). Sections are separated by 56px of padding (36px on phones) and 1px rules.
+One page, max width 1200px, 40px side gutters (18px on phones). Sections have 72px vertical padding (48px on phones) and a 1px rule on top. The order: hero, certifications, case studies, experience and education, contact, footer.
 
-**Desktop (above 1100px).** The band holds the photo (88px circle, 3px white border), name, role line, and the two pill buttons on the right. Under it, a horizontal strip: nine hops in a 9-column grid on one white 4px line. Hop 7 is the "here" ring (larger, white, with a halo). Hop 9 is dashed amber. Under the band, hop 7 is opened on the wash: title, date line, the question and links on the left; 9/9 beside 1/9, the one-sentence result, four facts (16 nodes, 100 checks ~12 s, ~70 s, 3 bugs) and the Known limit box on the right.
+**Hero (desktop).** Two columns (1.35fr and 1fr, 56px gap): name and role, headline, one sentence, the cyan line, two buttons; the portrait on the right, square, up to 440px, 18px radius.
 
-**1100px and below.** Strip dates are hidden; hop names drop to 13px.
+**Hero (700px and below).** The left column's wrapper becomes `display: contents`, so the portrait (112px, 14px radius) sits beside the name in the first row, and the headline, sentence, line and buttons run full width below. Both buttons share one row. At 375px the first screen shows the portrait, name, headline, sentence and both buttons.
 
-**980px and below.** Hop 7 becomes one column. Its links move after the result (flex `order`), so 9/9 comes before them. Skills and contact become one column. Hops in the detail list put the date above the title.
+**Certifications.** A raised band. Three groups in columns (0.8fr, 1.2fr, 1.6fr): In progress, Cisco Networking Academy, Short courses. Each row: name in bold, issuer and date in muted below, "Verify" on the right. Two columns at 980px (short courses span both), one column on phones.
 
-**760px and below (phones).** The band shrinks: 60px photo, 30px name, both buttons full width side by side. The `.top` wrapper is a flex column, and `order` moves the route strip below the hop 7 section. So the first screen shows photo, name, both buttons, and 9/9 vs 1/9. The strip then becomes a vertical list on the white ground, with the heading "The route so far", a 4px accent line, 30px rings, and each hop's name and date. Rows are at least 48px tall.
+**Case studies.** An ordered list of rows with 1px rules. Desktop: three columns (150px for ID and date, the problem and what I did, then the result line, the Known limit for CS-01 and the repository link). CS-01 also holds the topology diagram across the last two columns. At 980px the result moves under the text; on phones the ID and date sit on one line above the title.
 
-**All projects at a glance.** A plain table after hop 7: Hop, Project, Date, Measured result. The hop number is the row ID: a 32px ring linking to that hop (hop 7 filled). The header row has a 2px ink bottom rule; body rows have 1px rules. On phones the Date column is hidden and the date folds under the project name.
+**Experience and education.** Two columns of rows with 1px rules; one column at 980px.
 
-**Each hop in detail.** An ordered list on a vertical 4px accent line: ring (50px column), date (170px column), body. Project hops have filled rings; other hops have outline rings. Hop 9 is dashed amber.
+**Contact.** A raised section: "Next hop: your team." and the contact text on the left; Email, LinkedIn, GitHub, CV and Location rows on the right, at least 58px tall. One column at 980px; label above value on phones.
 
 ## Elevation & Depth
 
-Flat. Depth comes from the band, the wash and 1px rules, not shadows.
-
-**Shadow Vocabulary**
-- Here halo (`0 0 0 6px rgba(255,255,255,.25)`): the hop 7 ring on the band.
-- Detail halo (`0 0 0 5px` #d5daf6 light, #2a3363 dark): the hop 7 ring in the detail list.
-
-No other shadows.
+Flat. Depth comes from the ground and raised colours and 1px rules. No shadows.
 
 ## Shapes
 
-- Circles for every hop ring, the photo and the table hop numbers.
-- Pills (25px radius) for the two band buttons. Chips (12px radius) for tags.
-- Panels (12px radius, 1px rule border) for the side box under hop 3 and the diagram. The Known limit box uses 10px radius and a 1.5px border.
-- The route line is 4px with 2px rounded ends, in white on the band and in the accent below it.
+- Portrait: square, 18px radius (14px on phones).
+- Buttons, result lines and the Known limit box: 10px radius.
+- Diagram panel: 12px radius.
+- The "in progress" dot is a circle; the headline line has 2px rounded ends.
 
 ## Components
 
-**Band buttons.** Two pills, 50px tall (48px on phones), weight 800, 2px border, with a small stroked SVG icon. Download CV is amber with ink text. Email me is outlined white. Both hover to white with deep-blue text. The "(PDF)" suffix hides on phones.
+**Buttons.** 50px tall, 10px radius, weight 800, 2px cyan border, an 18px stroked icon. Download CV is filled cyan; Email me is outlined with ink text. Both turn ink with ground-coloured text on hover. On phones they share one row equally.
 
-**Hop ring.** 46px circle, 4px border, Martian Mono number. On the band: band fill, white border. "Here" (hop 7): 58px, white fill, blue number, halo. "Next" (hop 9): dashed amber border, amber number, deep-band fill. Below the band: outline accent for non-project hops, filled accent for project hops.
+**Credential row.** Name (700, 16px), issuer and date (muted, 14px), and a "Verify" link with the credential name in a visually hidden span so screen readers hear "Verify CyberOps Associate". Links must be the public URL (Credly `credly.com/badges/<id>`, Coursera `/verify/`), checked logged-out. Items without a public link (CCNA in progress, Networking Basics) have no link.
 
-**Known limit box.** A neutral box on the ground colour with ink text and a 1.5px grey outline. Its only colour is a small amber warning icon. It starts with "Known limit:" in bold. Max width 62ch.
+**Case row.** ID (mono, cyan) and date; title; "Problem." and "What I did." as bold run-in labels; result line on the cyan wash; link named after the repository ("netops-intent-lab on GitHub"), or "No public repository" in muted.
 
-**Tags.** Small chips, 14px weight 700, chip colours. Used for tools under each hop and in Skills.
+**Known limit.** Under the CS-01 result: ink text, a 1.5px rule outline, 10px radius, starting with "Known limit:" in bold.
 
-**Topology diagram (signature).** Under hop 7 in the detail list. A white panel in both modes (it is a network diagram, standard style, white background). Two SVG versions are in the HTML, switched by a container query on the panel: the full diagram with hosts when the panel is 590px or wider, and a simplified one (no hosts, names inside nodes, max 420px wide) below that. Labels use Hanken Grotesk. Nodes and links are #0d1321; ISPs and the iBGP links and labels are #2234c4; sites are #f3f6fc areas; OSPF is a dashed area. Rendered labels stay at 11px or more at every width. Labels never cross links.
+**Topology diagram (signature).** In CS-01. A white panel in both modes (a network diagram, standard style, white background). Two SVG versions switched by a container query on the panel: the full diagram with hosts at 590px or wider, a simplified one (max 420px wide) below. Nodes and links #0d1321; ISPs and iBGP in #00708a; sites are #f2f6f8 areas; OSPF is a dashed area. Labels at 11px or more at every width and never cross links.
 
-**Contact list.** Rows with a 1px rule above and below, at least 56px tall: label on the left, address in muted on the right (stacked on phones). Hover turns the row accent.
+**My lines.** The case-study Problem lines, the Lieutenant sentence and the contact text are Oussema's own words. They live in `content/my-lines.md` and are copied into elements marked `data-line="…"` by `python3 scripts/my-lines.py --write`. Don't edit them in `index.html`.
 
-**Focus.** All links get a 3px outline with 3px offset: accent on white or navy ground, white on the band.
+**Focus.** All links and buttons get a 3px cyan outline with a 3px offset.
 
-**Motion.** One load sequence on the band: the white line draws left to right (1.1s, `cubic-bezier(.16,1,.3,1)`), and each hop pops in (0.45s, 90ms apart). No other motion. It is off under `prefers-reduced-motion` (all animation and smooth scroll disabled) and off on the phone list.
+**Motion.** One moment only: the cyan line under the headline draws from 0 to 220px on load (1.2s, `cubic-bezier(.16,1,.3,1)`, 0.2s delay). Under `prefers-reduced-motion` it is drawn at full length with no animation, and smooth scrolling is off.
+
+## Hidden: Notes
+
+A Notes section (short write-ups from the lab) is planned but hidden until Oussema writes the posts. No placeholders on the live site. When the first post exists, add it as a section between education and contact: a heading "Notes", then one row per post (date, title as the link, one-line summary), using the same 1px-rule rows as the case studies.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep 9/9 vs 1/9 and the sentence "My validator caught all 9 injected faults; a ping test caught 1." in the first screen at 375px and 1440px.
-- **Do** keep amber (#ffb000) for the Download CV button and hop 9 only, plus the small warning icon (#b77d00 light).
-- **Do** use #b77d00 / #7a5300 instead of #ffb000 for amber on a white ground.
-- **Do** put hop numbers in Martian Mono 500 and everything else in Hanken Grotesk.
-- **Do** keep the topology diagram on a white panel in both modes, with labels at 11px or more that never cross links.
+- **Do** keep the headline, both buttons and the portrait in the first screen at 375px and 1440px.
+- **Do** end every case study with a measured result line, and keep CS-01's Known limit.
+- **Do** keep cyan for links, numbers, IDs, the CV button, the focus ring and the headline line only.
+- **Do** keep the topology diagram on a white panel in both modes.
 - **Do** check at 360px: no horizontal scroll, visible focus, alt text on the photo, reduced motion respected.
-- **Do** put a date line under a heading when it needs context, not a label above it.
+- **Do** check every Verify link logged-out before adding it.
 
 ### Don't:
-- **Don't** put eyebrow or kicker labels above headings.
-- **Don't** use terminal clichés: prompts, blinking cursors, green-on-black, fake shell output.
-- **Don't** use side-stripe borders (a thick coloured left border on boxes).
-- **Don't** nest cards inside cards.
-- **Don't** add self-ratings (skill bars, percentages, stars).
-- **Don't** use amber for focus rings, selection, borders or highlights.
-- **Don't** put white text on the dark-mode accent #a3adff, or #ffb000 on white.
-- **Don't** add motion beyond the band's load sequence.
+- **Don't** add badge images or logo walls for certifications.
+- **Don't** add skill percentages, bars or self-ratings, or present tools as projects.
+- **Don't** put eyebrow labels above headings, or use all-caps labels.
+- **Don't** add shadows, gradients, glows or a second accent colour.
+- **Don't** add motion beyond the headline line.
+- **Don't** nest cards: case studies and credentials are rows, not cards.
+- **Don't** write the Notes posts, the Problem lines, the Lieutenant sentence or the contact text for Oussema.
 
 ## Open improvements
 
 Do these one at a time.
 
-1. Add one real screenshot under hop 7: the validator output (100 checks passing) or the fault ledger table.
-2. Write the About text (the hop 2 and hop 3 sentences and the "Each hop in detail" lede) in Oussema's own words; Claude only fixes grammar.
-3. Add `sitemap.xml` and `robots.txt`.
-4. Consider a one-sentence, honest note on how AI was used, in the footer.
-
-Done: self-hosted fonts (Hanken Grotesk and Martian Mono in `fonts/`); social meta (`og:title`, `og:description`, `og:image`, canonical, `theme-color`).
+1. Add the Notes section when the first post is written.
+2. Add one real screenshot to CS-01: the validator output (100 checks passing) or the fault ledger table.
+3. Consider bringing back a compact skills list; the rebuild dropped the skill tags and the software coursework table.
+4. Add `sitemap.xml` and `robots.txt`.
