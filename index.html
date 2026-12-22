@@ -243,14 +243,16 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .vc .lb{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--muted)}
 }
 
-/* Scroll rail, from below the top bar to the bottom of the screen, with a packet dot and a hop
-   marker per section (wide screens only) */
+/* Scroll rail (wide screens): a 1px line down the whole left edge of the window, above the top bar
+   so nothing covers it. It fills in the accent colour from the top down to the packet dot (scroll
+   progress) and stays dim below it; one hop marker per section. */
 .rail{display:none}
 @media (min-width:1320px){
-  .motion .rail{display:block;position:fixed;left:36px;top:85px;bottom:0;width:2px;background:var(--rule);z-index:10;pointer-events:none}
-  .rail .hop{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
+  .motion .rail{display:block;position:fixed;left:24px;top:0;bottom:0;width:1px;background:var(--rule);z-index:31;pointer-events:none}
+  .rail .fill{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--cyan);transform-origin:0 0;transform:scaleY(0);will-change:transform}
+  .rail .hop{position:absolute;left:0;width:7px;height:7px;margin:-3.5px 0 0 -3px;border-radius:50%;background:var(--bg);border:1px solid var(--rule)}
   .rail .hop.on{border-color:var(--cyan)}
-  .rail .dot{position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 25%,transparent);will-change:transform}
+  .rail .dot{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 22%,transparent);will-change:transform}
 }
 
 /* Case studies stack as you scroll (wide screens) */
@@ -861,7 +863,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 </main>
-<div class="rail" aria-hidden="true"><span class="dot"></span></div>
+<div class="rail" aria-hidden="true"><span class="fill"></span><span class="dot"></span></div>
 
 <footer><div class="wrap">Built and maintained by Oussema Neffati. Last updated December 2026.</div></footer>
 <script>
@@ -965,8 +967,8 @@ document.addEventListener('visibilitychange', () => Stage.decide());
 
   function init() {
     /* ---------- Scroll: delivery counter and rail ---------- */
-    const vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot');
-    const END = 8;   // the dot and the hop markers stay 8px inside each end of the rail
+    const vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot'), fill = $('.rail .fill');
+    const START = 80, END = 8;   // the dot runs from level with the top bar to 8px above the bottom
     const sections = $$('main > section[data-hop]');
     let geo = null, last = -1, passed = -1, ticking = false, hopEls = [];
     const measure = () => {
@@ -976,7 +978,7 @@ document.addEventListener('visibilitychange', () => Stage.decide());
               marks: sections.map((s, i) => i ? Math.min(1, Math.max(0, s.offsetTop - innerHeight * .4) / max) : 0) };
       if (rail) {
         hopEls.forEach(h => h.replaceWith());
-        hopEls = geo.marks.map(m => { const h = document.createElement('span'); h.className = 'hop'; h.style.top = `calc(${END}px + ${(m * 100).toFixed(3)}% - ${(m * 2 * END).toFixed(2)}px)`; rail.appendChild(h); return h; });
+        hopEls = geo.marks.map(m => { const h = document.createElement('span'); h.className = 'hop'; h.style.top = `calc(${START}px + ${(m * 100).toFixed(3)}% - ${(m * (START + END)).toFixed(2)}px)`; rail.appendChild(h); return h; });
         passed = -1;
       }
     };
@@ -989,7 +991,9 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       // hop markers the packet has passed light up
       const k = Math.max(1, geo.marks.filter(m => m <= p + .001).length);
       if (dot && geo.railH) {
-        dot.style.transform = `translateY(${(END + p * (geo.railH - 2 * END)).toFixed(1)}px)`;
+        const ry = START + p * (geo.railH - START - END);
+        dot.style.transform = `translateY(${ry.toFixed(1)}px)`;
+        fill.style.transform = `scaleY(${(ry / geo.railH).toFixed(4)})`;
         if (k !== passed) { passed = k; hopEls.forEach((h, i) => h.classList.toggle('on', i < k)); }
       }
     };
