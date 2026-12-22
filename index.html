@@ -146,6 +146,8 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .clist .loc{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;padding:10px 0;font-weight:800}
 .clist .loc span{color:var(--muted);font-weight:500;text-align:right}
 footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
 
 @media (max-width:980px){
   .case{grid-template-columns:120px minmax(0,1fr)}
@@ -878,7 +880,7 @@ html{scroll-padding-top:88px}
 </main>
 <div class="rail" aria-hidden="true"><span class="fill"></span><span class="dot"></span></div>
 
-<footer><div class="wrap">Built and maintained by Oussema Neffati. Last updated December 2026.</div></footer>
+<footer><div class="wrap"><p>Built and maintained by Oussema Neffati. Last updated December 2026.</p><p class="fin">0 faults missed</p></div></footer>
 <script>
 (()=>{const b=document.querySelector('.theme'),r=document.documentElement,t=b.querySelector('.tx');
 const set=l=>{if(l)r.dataset.theme='light';else delete r.dataset.theme;t.textContent=l?'Dark theme':'Light theme';b.setAttribute('aria-label',t.textContent);};
