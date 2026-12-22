@@ -334,6 +334,9 @@ html{scroll-padding-top:88px}
 /* desktop: at least 860px tall, so short laptop screens keep the 1440x880 spacing between the text,
    the photo and the network rows (the hero then runs a little below the fold) */
 @media (min-width:900px){.hero{height:auto;min-height:max(100vh,860px)}}
+/* The text block and the photo sit on a centred stage at most 1440px wide, so wider screens keep the
+   1440 composition; the network behind stays full width. */
+.hero-stage{position:absolute;inset:0;z-index:1;max-width:1440px;margin:0 auto}
 .hero-copy{position:absolute;z-index:2;left:8%;width:46%;top:50%;transform:translateY(-50%)}
 .hero h1{font-size:clamp(44px,5vw,72px);font-weight:800;line-height:1.02;letter-spacing:-.025em}
 .role{margin-top:13px;font-size:18px;line-height:1.5;color:var(--muted)}
@@ -351,7 +354,7 @@ html{scroll-padding-top:88px}
 
 /* Cut-out photo: 74% of the hero's height (at most 55% of the width), left edge at 61%. No card or
    frame; the bottom and the cropped sides fade into the page, and the last rows are clipped off. */
-.portrait{position:absolute;z-index:2;margin:0;left:61%;top:50%;transform:translateY(-50%);height:min(74%,55vw);aspect-ratio:2/3}
+.portrait{position:absolute;z-index:2;margin:0;left:61%;top:50%;transform:translateY(-50%);height:min(74%,55vw,760px);aspect-ratio:2/3}
 .portrait picture{display:block;height:100%}
 .portrait img{display:block;width:100%;height:100%;clip-path:inset(0 0 5% 0);
   -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 96%),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
@@ -390,13 +393,15 @@ html{scroll-padding-top:88px}
 .hmesh canvas{opacity:0;transition:opacity .9s ease}
 .hmesh.live canvas{opacity:1}
 .hmesh.live .snap{opacity:0;transition:opacity .9s ease}
-/* a soft fade of the page colour behind the text block: the network almost disappears under it */
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(30% 30% at 28% 55%,var(--bg) 30%,transparent 100%)}
+/* a soft fade of the page colour behind the text block (on the stage, so it follows the text): the
+   network almost disappears under it */
+.hero-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(30% 30% at 28% 55%,var(--bg) 30%,transparent 100%)}
 @media (max-width:767px){
   /* phones: an upright version behind the photo, in a fixed 844px box, gone before the text block */
   .hmesh{bottom:auto;height:844px;-webkit-mask-image:linear-gradient(180deg,#000 440px,transparent 480px);mask-image:linear-gradient(180deg,#000 440px,transparent 480px)}
   .hmesh .wide{display:none}.hmesh .narrow{display:inline}
-  .hero::after{display:none}
+  .hero-stage{display:contents}
+  .hero-stage::before{display:none}
 }
 .probe{position:absolute;width:0;height:0;overflow:hidden}
 .probe .c{color:var(--cyan)}.probe .b{color:var(--bg)}
@@ -518,6 +523,7 @@ html{scroll-padding-top:88px}
 <canvas class="hmesh-static"></canvas><canvas class="hmesh-live"></canvas>
 <span class="probe"><i class="c"></i><i class="b"></i></span>
     </div>
+    <div class="hero-stage">
       <div class="hero-copy">
         <h1 id="hero-name">Oussema Neffati</h1>
         <p class="role">Network &amp; security engineering student at ESPRIT, Tunis</p>
@@ -537,6 +543,7 @@ html{scroll-padding-top:88px}
         </picture>
         <figcaption class="node-tag">Node-00 · Bizerte</figcaption>
       </figure>
+    </div>
   </section>
 
   <!-- impeccable-disable marquee: intentional. The ticker is pausable (button, hover and focus), stops with the motion button and under reduced motion, and its edges are faded. -->
