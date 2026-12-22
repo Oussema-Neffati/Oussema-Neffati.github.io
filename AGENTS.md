@@ -64,7 +64,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - Hover effects (about 0.2s ease) also apply on `:focus-visible`; the small movements run only with motion on.
 
 ## Motion rules
-- One switch: the `motion` class on `<html>`. It is on when the visitor has not asked for reduced motion, and the Motion button in the top bar overrides it (remembered in localStorage). Without it nothing animates: no packets, no ticker, no count-ups, no fade-ins, no delivery counter or rail.
+- One switch: the `motion` class on `<html>`. It is on when the visitor has not asked for reduced motion, and the Motion button in the top bar overrides it (remembered in localStorage). Without it nothing animates: no packets, no ticker, no count-ups, no fade-ins, no transitions. The delivery counter and the rail stay visible and follow the scroll (the number updates, the rail fill and dot jump to the position).
 - At most one network animation runs at a time (hero or the CS-01 drawing, whichever is more on screen), and none while the tab is hidden.
 - Moving parts are decorative and `aria-hidden`; the same information is always in the text.
 - Nothing that moves or sticks may cover content. The delivery counter (0% to 100% of the page scrolled, labelled "delivered") sits small in the bottom-right corner from 1440px wide, and as a compact "74%" in the top bar below that. The rail (1320px and up) runs the full height of the window, above the top bar, filled in cyan down to its dot, with a hop marker per section. Check the photo tag, the Verify links and the contact rows at 1366, 1440 and 1920 after any change to them.
