@@ -1,5 +1,5 @@
 {
- "_about": "Hero background: a generic three-tier enterprise network (cloud, firewall with a DMZ server, core, distribution and access switches, devices). It is not the lab: the netops-intent-lab drawing lives in topology.json. x and y are percentages of the hero box, so the network stretches with the screen while icons (w x h px, path data in a w x h box) and 1px lines keep their size. Links marked cross are the fainter distribution-to-far-access links. wide: 768px and up; narrow: phones, drawn at scale 0.8 inside an 844px-tall box. Read by scripts/hero-network.py (the still frame) and the hero script (the live canvas).",
+ "_about": "Hero background: a generic three-tier enterprise network (cloud, firewall with a DMZ server, core, distribution and access switches, devices). It is not the lab: the netops-intent-lab drawing lives in topology.json. x and y are percentages of the hero box, so the network stretches with the screen while icons (w x h px, path data in a w x h box) and 1px lines keep their size. Links marked cross are the fainter links to the far access switch (wide: distribution to far access; narrow: core to far access). wide: 768px and up; narrow: phones, drawn at scale 0.8 inside an 844px-tall box. Read by scripts/hero-network.py (the still frame) and the hero script (the live canvas).",
  "icons": {
   "cloud": {
    "w": 58,
@@ -267,25 +267,31 @@
      "id": "cloud",
      "kind": "cloud",
      "x": 50,
-     "y": 15
+     "y": 11.5
     },
     {
      "id": "fw",
      "kind": "firewall",
      "x": 50,
-     "y": 23
+     "y": 17.5
     },
     {
      "id": "dmz",
      "kind": "server",
      "x": 74,
-     "y": 23
+     "y": 17.5
     },
     {
-     "id": "core",
+     "id": "core1",
      "kind": "switch",
-     "x": 50,
-     "y": 31
+     "x": 20,
+     "y": 30.5
+    },
+    {
+     "id": "core2",
+     "kind": "switch",
+     "x": 80,
+     "y": 30.5
     },
     {
      "id": "acc1",
@@ -335,15 +341,29 @@
     },
     {
      "a": "fw",
-     "b": "core"
+     "b": "core1"
     },
     {
-     "a": "core",
+     "a": "fw",
+     "b": "core2"
+    },
+    {
+     "a": "core1",
      "b": "acc1"
     },
     {
-     "a": "core",
+     "a": "core1",
+     "b": "acc2",
+     "cross": true
+    },
+    {
+     "a": "core2",
      "b": "acc2"
+    },
+    {
+     "a": "core2",
+     "b": "acc1",
+     "cross": true
     },
     {
      "a": "acc1",
