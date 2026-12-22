@@ -19,6 +19,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "hero-network.json").read_text(encoding="utf-8"))
 PAD = 3  # page-coloured box around each icon, so links stop at the icon's edge
+# Icon styles are inline: page CSS does not reach the copies <use> makes of <defs> content.
+# The same values as the canvas (and the page's --cyan and --bg).
+BOX = "fill:var(--bg)"
+ICON = ("fill:none;stroke:var(--cyan);stroke-opacity:.4;stroke-width:1.3;stroke-linecap:round;"
+        "stroke-linejoin:round;vector-effect:non-scaling-stroke")
 
 
 def still():
@@ -27,9 +32,9 @@ def still():
         s = lay["scale"]
         for kind, ic in DATA["icons"].items():
             w, h = ic["w"] * s, ic["h"] * s
-            o.append(f'<g id="hn-{name}-{kind}"><rect class="bx" x="{-w / 2 - PAD:g}" y="{-h / 2 - PAD:g}" '
-                     f'width="{w + 2 * PAD:g}" height="{h + 2 * PAD:g}"/>'
-                     f'<path transform="translate({-w / 2:g} {-h / 2:g}) scale({s:g})" d="{ic["d"]}"/></g>')
+            o.append(f'<g id="hn-{name}-{kind}"><rect x="{-w / 2 - PAD:g}" y="{-h / 2 - PAD:g}" '
+                     f'width="{w + 2 * PAD:g}" height="{h + 2 * PAD:g}" style="{BOX}"/>'
+                     f'<path transform="translate({-w / 2:g} {-h / 2:g}) scale({s:g})" d="{ic["d"]}" style="{ICON}"/></g>')
     o.append("</defs>")
     for name, lay in DATA["layouts"].items():
         P = {n["id"]: n for n in lay["nodes"]}
