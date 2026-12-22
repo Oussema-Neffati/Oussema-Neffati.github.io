@@ -286,9 +286,13 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
   .motion .case .limit{border:0;padding:0}
 }
 
-@media (max-width:700px){
+@media (max-width:767px){
+  /* phones: the ticker on its own row, the Pause button and "Verify each" centred under it */
   .tk{flex-wrap:wrap;gap:0 12px;padding-bottom:10px}
   .tk-view{flex-basis:100%}
+  .tk-side{flex-basis:100%;justify-content:center}
+}
+@media (max-width:700px){
   .fault-log{min-height:5.2em;font-size:14px}
   .facts{gap:6px 24px}
   .facts dd{font-size:22px}
