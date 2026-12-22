@@ -102,19 +102,21 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .limit{margin-top:14px;max-width:62ch;padding:12px 16px;border:1.5px solid var(--rule);border-radius:10px;font-size:16px}
 .repo{display:inline-block;margin-top:14px;font-weight:700}
 
-/* Skills: three plain text lines */
+/* Skills: three groups of chips */
 .skills{margin:22px 0 0;max-width:980px}
 .skills div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:4px 32px;padding:16px 0;border-top:1px solid var(--rule)}
 .skills div:last-child{border-bottom:1px solid var(--rule)}
 .skills dt{font-weight:800}
 .skills dt span{display:block;font-weight:500;font-size:15px;color:var(--muted)}
-.skills dd{margin:0;color:var(--muted);max-width:70ch}
+.skills dd{margin:0;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:3px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--muted);font-size:15px;line-height:1.5}
 
 /* Experience, education and certifications */
 .col{font-size:15px;font-weight:800;color:var(--muted);margin-top:22px}
 .certs h4{font-size:15px;font-weight:700;margin:22px 0 4px}
 .cl{list-style:none;margin:0;padding:0}
-.cl li{padding:10px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline}
+.cl li{padding:10px 8px;margin:0 -8px;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline}
 .cl li:last-child{border-bottom:1px solid var(--rule)}
 .cl li b{font-weight:700;font-size:16px;line-height:1.35}
 .cl li .m{grid-column:1;color:var(--muted);font-size:14px}
@@ -141,7 +143,6 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .clist li:last-child{border-bottom:1px solid var(--rule)}
 .clist a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;text-decoration:none;font-weight:800;color:var(--ink)}
 .clist a span{color:var(--muted);font-weight:500;overflow-wrap:anywhere;text-align:right}
-.clist a:hover{color:var(--cyan)}
 .clist .loc{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;padding:10px 0;font-weight:800}
 .clist .loc span{color:var(--muted);font-weight:500;text-align:right}
 footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
@@ -169,6 +170,19 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .clist a span,.clist .loc span{text-align:left}
   .clist .loc{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 0}
 }
+/* Hover and keyboard focus share one state. Colour changes always; the small movements (rows
+   slide, chips and buttons lift) only with motion on. About 0.2s ease. */
+.tl>li,.chips li,.case,.cl li,.btn,.tbtn,.home,.links a,.clist a,.tk-btn{transition:transform .2s ease,color .2s ease,border-color .2s ease,background-color .2s ease}
+.motion .tl>li:hover,.motion .tl>li:has(:focus-visible){transform:translateX(6px)}
+.chips li:hover{color:var(--cyan);border-color:var(--cyan)}
+.motion .chips li:hover{transform:translateY(-2px)}
+.cases .case:hover,.cases .case:has(:focus-visible){border-color:color-mix(in srgb,var(--cyan) 55%,var(--rule))}
+.cl li:hover,.cl li:has(:focus-visible){background:color-mix(in srgb,var(--cyan) 8%,transparent)}
+main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:focus-visible{color:var(--cyan);text-decoration-thickness:2px}
+.links a:hover,.links a:focus-visible,.clist a:hover,.clist a:focus-visible{color:var(--cyan)}
+.home:hover,.home:focus-visible,.tbtn:hover,.tbtn:focus-visible,.tk-btn:hover,.tk-btn:focus-visible,.btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--cyan)}
+.motion .btn:hover,.motion .btn:focus-visible{transform:translateY(-2px)}
+
 :root:not(.motion) *,:root:not(.motion) *::before,:root:not(.motion) *::after{animation:none!important;transition:none!important}
 :root:not(.motion) .topo .links line{stroke-dashoffset:0}
 :root:not(.motion) .pk-layer{display:none}
@@ -190,7 +204,6 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 .tk-side{display:flex;align-items:center;gap:14px;flex:none;font-size:14px}
 .tk-side a{font-weight:700}
 .tk-btn{display:none;min-height:36px;padding:0 12px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:700 14px var(--sans);cursor:pointer}
-.tk-btn:hover{border-color:var(--cyan)}
 .motion .tk-btn{display:inline-flex;align-items:center}
 .motion .tk-view{position:relative}
 .motion .tk-view::before,.motion .tk-view::after{content:"";position:absolute;top:0;bottom:0;width:28px;z-index:1;pointer-events:none}
@@ -792,9 +805,9 @@ html{scroll-padding-top:88px}
       <p class="lbl"><span>03</span> / Skills</p>
       <h2 class="sh" id="skills-title" data-line="skills-heading">What I work with.</h2>
       <dl class="skills">
-        <div><dt>Networking</dt><dd>VLANs / 802.1Q, Rapid PVST+, LACP, HSRP / VRRP, OSPF, static routing, NAT, ACLs, port security, DAI, subnetting, BFD, BGP (working knowledge)</dd></div>
-        <div><dt>Automation and platforms <span>(working knowledge)</span></dt><dd>Linux, Docker, Git, Ansible, Jinja2, Python, YAML, Containerlab, FRRouting, Kubernetes (lab), Jenkins</dd></div>
-        <div><dt>Security and monitoring</dt><dd>Segmentation / DMZ, pfSense, OPNsense, Suricata, Wazuh, TheHive, Prometheus, Grafana</dd></div>
+        <div><dt>Networking</dt><dd><ul class="chips"><li>VLANs / 802.1Q</li><li>Rapid PVST+</li><li>LACP</li><li>HSRP / VRRP</li><li>OSPF</li><li>static routing</li><li>NAT</li><li>ACLs</li><li>port security</li><li>DAI</li><li>subnetting</li><li>BFD</li><li>BGP (working knowledge)</li></ul></dd></div>
+        <div><dt>Automation and platforms <span>(working knowledge)</span></dt><dd><ul class="chips"><li>Linux</li><li>Docker</li><li>Git</li><li>Ansible</li><li>Jinja2</li><li>Python</li><li>YAML</li><li>Containerlab</li><li>FRRouting</li><li>Kubernetes (lab)</li><li>Jenkins</li></ul></dd></div>
+        <div><dt>Security and monitoring</dt><dd><ul class="chips"><li>Segmentation / DMZ</li><li>pfSense</li><li>OPNsense</li><li>Suricata</li><li>Wazuh</li><li>TheHive</li><li>Prometheus</li><li>Grafana</li></ul></dd></div>
       </dl>
     </div>
   </section>
