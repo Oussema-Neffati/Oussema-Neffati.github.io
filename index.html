@@ -305,6 +305,16 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
   .motion .case:last-child{border-bottom:1px solid var(--rule)}
   .motion .case .limit{border:0;padding:0}
 }
+/* Phones: the same stack, in 36px steps so each earlier card's ID and date line stays visible above
+   the next. A card too tall to show whole under its sticky offset scrolls normally instead
+   (class "free", set by the script), so its result line and link are read before anything covers it. */
+@media (max-width:767px){
+  .motion .cases{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
+  .motion .case{position:sticky;top:calc(88px + var(--i) * 36px);background:var(--raised);border:1px solid var(--rule);border-radius:14px;padding:9px 18px 22px}
+  .motion .case:last-child{border-bottom:1px solid var(--rule)}
+  .motion .case .limit{border:0;padding:0}
+  .motion .case.free{position:relative;top:auto}
+}
 
 @media (max-width:767px){
   /* phones: the ticker on its own row, the Pause button and "Verify each" centred under it */
@@ -1105,6 +1115,28 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       if (!e.detail) { cus.forEach(el => el.textContent = el.dataset.final); $$('.rv').forEach(s => s.classList.add('in')); }
       measure(); onScroll();
     });
+
+    /* ---------- Phone case stack: a card sticks only if it fits whole under its offset ---------- */
+    {
+      const cards = $$('.cases .case'), phone = matchMedia('(max-width:767px)');
+      const fit = () => {
+        cards.forEach(c => c.classList.remove('free'));
+        if (!phone.matches || !root.classList.contains('motion')) return;
+        const headH = $('.top').getBoundingClientRect().height;
+        cards.forEach(c => {
+          const top = parseFloat(getComputedStyle(c).top) || 0;   // 88px + i x 36px
+          // viewport - header - its sticky offset below the header - 16px
+          if (c.offsetHeight > innerHeight - headH - (top - headH) - 16) c.classList.add('free');
+        });
+      };
+      let ft;
+      const later = () => { clearTimeout(ft); ft = setTimeout(fit, 100); };
+      addEventListener('resize', later);
+      document.addEventListener('motionchange', fit);
+      if (window.ResizeObserver) { const ro = new ResizeObserver(later); cards.forEach(c => ro.observe(c)); }
+      document.fonts && document.fonts.ready.then(fit);
+      fit();
+    }
 
     /* ---------- CS-01 topology: packets and injected faults ---------- */
     const data = JSON.parse($('#topology-data').textContent);
