@@ -306,7 +306,7 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 **Sans:** Hanken Grotesk (variable, 100 to 900), self-hosted in `fonts/` as WOFF2 (latin and latin-ext), `font-display: swap`, with a metric-matched "Hanken Fallback" so the swap does not shift the layout.
 
-**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the "ON" initials, the case IDs (CS-01 to CS-05), the five section labels, the photo tag (NODE-00 · BIZERTE), the delivery counter and the footer line ("0 faults missed"). Nothing else is mono.
+**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the "ON" initials, the case IDs (CS-01 to CS-05), the five section labels, the photo tag (NODE-00 · BIZERTE), the delivery counter and the footer line ("0% packet loss"). Nothing else is mono.
 
 ### Hierarchy
 - **Hero name** (800, `clamp(44px, 5vw, 72px)`, line-height 1.02, -0.025em; 40px on phones): "Oussema Neffati", the page's h1 and the largest text on the page.
@@ -347,11 +347,11 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Contact.** Raised. Label, "Next hop: your team." and the contact text on the left; Email, LinkedIn, GitHub, CV and Location rows (at least 58px tall) on the right.
 
-**Footer.** The credit line on the left and "0 faults missed" (Martian Mono, 12px, cyan) at the bottom right. The footer row is exactly as tall as the corner counter block (`--vc-h`) and sits as far from the bottom (`--vc-bottom`, 22px), with both texts centred, so at the end of the page the footer line shares the "100% delivered" counter's centre line.
+**Footer.** The credit line on the left and "0% packet loss" (Martian Mono, 12px, cyan) at the bottom right. The footer row is exactly as tall as the corner counter block (`--vc-h`) and sits as far from the bottom (`--vc-bottom`, 22px), with both texts centred, so at the end of the page the footer line shares the "100% delivered" counter's centre line.
 
 ## Elevation & Depth
 
-Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with two exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's glow (fill and dot share two accent shadows, 10px at 55% and 30px at 25% in dark; 30% and 12% in light so it never looks muddy).
+Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with two exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's soft bloom: one wide accent shadow on the dot (22px at 30% in dark) and a faint one along the fill (10px at 25%); in light both are kept very subtle (14% and 10%). No hard ring.
 
 ## Shapes
 
@@ -385,7 +385,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links; below 900px, next to the menu button, it reads "74% delivered" with the word at 11px, muted, on one line even at 360px. It is `aria-hidden`. It stays without motion: the number still updates.
 
-**Rail.** On screens at least 1320px wide: a 4px track 22px from the left (#1f2a2e dark, #d0d9dc light), from the very top edge of the window to the very bottom, above the top bar so nothing covers it. An 18px solid cyan dot travels its whole height: its top is scroll progress × (window height − 18px), so it touches the top edge at 0% and the bottom edge at 100%. A 4px cyan fill runs from the top edge down to the dot's centre (it slides rather than scales, so its glow never stretches). Fill and dot glow softly (see Elevation). Six 10px hop markers, one per section (Intro with the drawing, Case studies, Experience, Skills, Education and certifications, Contact), on the track, on the dot's scale, turn cyan as the dot passes them (the dot stays above them); a section counts as reached when its top passes 40% of the window height. `aria-hidden`. It stays without motion: the fill and the dot jump to the scroll position (they never ease).
+**Rail.** On screens at least 1320px wide, three parts on one centre line 24px from the left, above the top bar so nothing covers them: a 2px track in a dim colour (#1f2a2e dark, #d0d9dc light) from the very top edge of the window to the very bottom; a 3px cyan fill from the top edge down to the dot's centre (it slides rather than scales, so its bloom never stretches); and a 14px solid cyan dot whose centre is scroll progress × window height. At the top of the page only the dot's lower half shows and at the end only its upper half (the window edge clips it). Dot and fill have a soft bloom (see Elevation). No section markers. `aria-hidden`. It stays without motion: the fill and the dot jump to the scroll position (they never ease).
 
 **Ticker.** 70 s per loop, linear; pauses on hover, on keyboard focus and with its Pause button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
@@ -418,7 +418,7 @@ All moving parts are decorative and `aria-hidden`; the same facts are in the tex
 
 ## Hidden: Notes
 
-A Notes section is planned but hidden until Oussema writes the posts. No placeholders on the live site. When the first post exists, add it between Education and Contact with the label "05 / Notes" (Contact becomes 06, and the rail gets a seventh hop marker): one row per post (date, title as the link, one-line summary), in the same 1px-rule rows as the case studies.
+A Notes section is planned but hidden until Oussema writes the posts. No placeholders on the live site. When the first post exists, add it between Education and Contact with the label "05 / Notes" (Contact becomes 06): one row per post (date, title as the link, one-line summary), in the same 1px-rule rows as the case studies.
 
 ## Do's and Don'ts
 
@@ -434,7 +434,7 @@ A Notes section is planned but hidden until Oussema writes the posts. No placeho
 - **Don't** add badge images or logo walls for certifications.
 - **Don't** add skill percentages, bars, levels or self-ratings, or present tools as projects.
 - **Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.
-- **Don't** add shadows, glows or a second accent colour (the rail's glow is the one exception); fault red stays in the CS-01 fault story.
+- **Don't** add shadows, glows or a second accent colour (the rail's soft bloom is the one exception); fault red stays in the CS-01 fault story.
 - **Don't** put the fault story, or any red, in the hero.
 - **Don't** add motion beyond the list above, or a second marquee.
 - **Don't** put the portrait back in a card or frame.
