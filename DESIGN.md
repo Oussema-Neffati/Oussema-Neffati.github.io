@@ -170,6 +170,16 @@ typography:
     fontFamily: "Martian Mono, ui-monospace, monospace"
     fontSize: "12px"
     fontWeight: 500
+  delivery-counter-phone:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.3
+  delivery-counter-phone-label:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "10px"
+    fontWeight: 500
+    lineHeight: 1.3
   caption-figure:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "44px"
@@ -341,7 +351,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 
-**Case studies.** Rows with 1px rules. Desktop: 150px for ID and date; the problem and what I did; then the outcome line, the Known limit (CS-01) and the repository link. At 980px the outcome moves under the text; on phones the ID and date share a line above the title. From 1100px with motion on, each row becomes a raised card (16px radius, 1px rule border, 30px by 34px padding) that sticks below the top bar, 16px lower than the one before, so the five stack as you scroll. Each card is as tall as its own content. Phones (below 768px, motion on): the same cards (14px radius, 9px by 18px padding, 22px at the bottom) stick at 88px plus 36px per card, so each earlier card's ID and date line stays visible above the next. Safety rule: a card taller than the window minus the top bar, its sticky offset below the top bar and 16px scrolls normally instead (class `free`, measured on load, resize, font load and card resize), so its result line and repository link are always read before another card covers it; on short phones only some cards stack (at 375×667, CS-02 and CS-04). 768 to 1099px keeps rows.
+**Case studies.** Rows with 1px rules. Desktop: 150px for ID and date; the problem and what I did; then the outcome line, the Known limit (CS-01) and the repository link. At 980px the outcome moves under the text; on phones the ID and date share a line above the title. From 1100px with motion on, each row becomes a raised card (16px radius, 1px rule border, 30px by 34px padding) that sticks below the top bar, 16px lower than the one before, so the five stack as you scroll. Each card is as tall as its own content. Phones (below 768px, motion on): the same cards (16px radius, 9px by 18px padding, 22px at the bottom) stick at 88px plus 36px per card, so each earlier card's ID and date line stays visible above the next. Safety rule: a card taller than the window minus the top bar, its sticky offset below the top bar and 16px scrolls normally instead (class `free`, measured on load, resize, font load and card resize), so its result line and repository link are always read before another card covers it; on short phones only some cards stack (at 375×667, CS-02 and CS-04). 768 to 1099px keeps rows.
 
 **Experience.** Rows up to 760px wide. **Skills:** three rows, each a 260px label column and a group of chips (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
 
