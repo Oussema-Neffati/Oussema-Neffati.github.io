@@ -337,7 +337,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Hero (below 768px).** Top bar, then the portrait centred 110px from the top at 370px tall, then the text block with 24px side padding: name, role, label, headline, sub-line, the two buttons side by side at their natural width, no icons.
 
-**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left, a Pause button and "Verify each" linking to the full list. Without motion it is a still, scrollable line with the same link. Below 768px the band takes its own row and the Pause button and "Verify each" are centred on the row under it.
+**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, AWS Cloud Security Foundations, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left, a Pause button and "Verify each" linking to the full list. Without motion it is a still, scrollable line with the same link. Below 768px the band takes its own row and the Pause button and "Verify each" are centred on the row under it.
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 

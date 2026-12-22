@@ -33,17 +33,18 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
   - Mobility: open to Tunis, Sousse, Sfax or remote.
   - Skills: port security, Git.
   - netops-intent-lab dates: Oct–Nov 2026.
-  - Certifications and courses (show as a compact grouped list: name, issuer, date, Verify link; no badge images or logo walls). Links checked logged-out on 2026-12-21; Credly links must be the public `credly.com/badges/<id>` form, never `credly.com/earner/earned/...` (that one needs a login).
+  - Certifications and courses (show as a compact grouped list: name, issuer, date, Verify link; no badge images or logo walls). Links checked logged-out on 2026-12-21 (Networking Basics and AWS Academy on 2026-12-22); Credly links must be the public `credly.com/badges/<id>` form, never `credly.com/earner/earned/...` (that one needs a login).
     - In progress: CCNA 200-301 (Cisco). No link.
     - Cisco Networking Academy:
       - CyberOps Associate, Jan 2026. Label it as the NetAcad course, not the 200-201 exam, until I say I passed 200-201. https://www.credly.com/badges/c01775e6-d186-479f-a620-4dbbc16191cd
       - Introduction to Cybersecurity, Dec 2025. https://www.credly.com/badges/a0af3b1b-56a2-4799-ae3a-f2581c5e904f
-      - Networking Basics, Sep 2026. No link.
+      - Networking Basics, Sep 2026. https://www.credly.com/badges/006cc868-7911-475e-bc86-178d14eb69f1
     - Short courses:
       - The Linux Foundation, Cybersecurity Essentials (LFC108), Jan 2026, ID LF48dfcpxs4h. https://www.credly.com/badges/cc595f5a-6bd5-44f5-8d9e-0a1200392b79
       - The Linux Foundation, Authentication & Authorization for Web/API (LFEL1004, code from the badge page), Jan 2026, ID LF-nkhsdcro20. https://www.credly.com/badges/97bbe0f3-0fc2-4f4b-a3e5-7531e9ee50b6
       - The Linux Foundation, XSS Exploits and Defenses (LFEL1010), Feb 2026. https://www.credly.com/badges/892be005-47fe-418a-869d-a38580b7760e
       - Coursera, Vulnerability Scanning with Nmap: Network Scanning, Nov 2025. https://www.coursera.org/account/accomplishments/verify/I3PMCAE02L4C
+      - AWS Academy, Cloud Security Foundations, Nov 2026 (month confirmed by me on 2026-12-22). Show it as "Cloud Security Foundations (AWS Academy)"; in the ticker "AWS Cloud Security Foundations". https://www.credly.com/badges/369192c6-1c27-4c24-8ed2-d308e6227536
 - netops-intent-lab numbers are the v2 ones only: 16 nodes, 100 checks in ~12 s, ~70 s deploy, 9/9 faults caught by the validator vs 1/9 for ping-only, 3 real bugs found. Never use v1 numbers (10 nodes, 40 checks, 8/8 vs 4/8, ~25 s).
 - Student tone. No expert claims ("I architect enterprise networks"). Python and Ansible are "working knowledge", not expert.
 - Do not list Zabbix or IPsec as skills. CCNA is "in preparation" until I say I passed.
