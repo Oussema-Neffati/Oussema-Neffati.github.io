@@ -1,6 +1,6 @@
 ---
 name: Oussema Neffati portfolio
-description: One-page portfolio in black, graphite and cyan, dark by default. A cut-out portrait standing in a faint enterprise network, a point-of-view headline, the netops-intent-lab topology drawn as the signature, verifiable certifications, and five case studies with an outcome line each.
+description: One-page portfolio in light grey, black, graphite and cyan, light by default with a dark theme. A cut-out portrait standing in a faint enterprise network, a point-of-view headline, the netops-intent-lab topology drawn as the signature, verifiable certifications, and five case studies with an outcome line each.
 colors:
   bg: "#f4f5f7"
   bg-dark: "#000000"
@@ -22,6 +22,8 @@ colors:
   cyan-wash-dark: "#0e2328"
   fault: "#c62828"
   fault-dark: "#ff6b6b"
+  rail-track: "#d0d9dc"
+  rail-track-dark: "#1f2a2e"
 typography:
   hero-name:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
@@ -261,7 +263,7 @@ components:
 
 Read this before any visual change. Update it when a design decision changes. All values come from the shipped `index.html` (December 2026). Light values are in the frontmatter; `-dark` slugs are the dark-theme values. Each colour is one `light-dark()` custom property.
 
-**Theme.** Dark is the default, whatever the visitor's system setting, on true black (#000000, also the browser `theme-color`). The theme button in the top bar switches to light and stores the choice in `localStorage` (`theme`); a tiny inline script in `<head>` applies it before the first paint, so there is no flash.
+**Theme.** Light is the default, whatever the visitor's system setting (ground #f4f5f7, also the browser `theme-color`): the base styles are the light theme and `data-theme="dark"` on `<html>` switches to dark, on true black (#000000). The theme button in the top bar toggles it and stores the choice in `localStorage` (`theme`), which wins over the default; a tiny inline script in `<head>` applies a stored "dark" (and the dark `theme-color`) before the first paint, so there is no flash.
 
 ## Overview
 
@@ -270,7 +272,7 @@ Read this before any visual change. Update it when a design decision changes. Al
 A recruiter should leave with one sentence: ping says a network is up, Oussema's validator says whether it is right (9 of 9 injected faults caught, ping caught 1). The hero says it as a point-of-view headline, with Oussema standing in front of a faint, generic enterprise network. Right under it, the lab network is drawn in full, in cyan, with 9/9 and 1/9 as its caption. Then the evidence: five case studies that each end in a measured outcome, experience, skills, and certifications that can be checked.
 
 **Key characteristics:**
-- Black ground (graphite for raised surfaces), one cyan accent, dark by default.
+- Light by default (light grey ground, white raised surfaces), with a dark theme on black and graphite; one cyan accent.
 - A transparent top bar: initials, section links, Motion and theme icon buttons (a menu below 900px).
 - A full-screen hero: name, role, availability label, headline, sub-line, Download CV and Email me, centred on the same line as the cut-out portrait on the right; a faint three-tier enterprise network behind both.
 - A slow, pausable ticker of certifications and key skills under the hero.
@@ -296,7 +298,7 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 - **Fault red** (#ff6b6b dark, #c62828 light): only for an injected fault in the CS-01 drawing (the broken link, its marker and the word "injected" in the fault log). Nowhere else.
 
 ### Named rules
-**The One Accent Rule.** Cyan is the only accent. Fault red is a status colour, limited to the CS-01 fault story. No gradients as decoration, no glow.
+**The One Accent Rule.** Cyan is the only accent. Fault red is a status colour, limited to the CS-01 fault story. No gradients as decoration, and no glow except the rail's fill and dot.
 
 **The Number Rule.** In an outcome line, only the measured numbers (9/9, 1/9, 4, 6, 9, 8, 3) are cyan; the words stay ink. In the topology caption, 9/9 is cyan and 1/9 is muted.
 
@@ -335,7 +337,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Hero (below 768px).** Top bar, then the portrait centred 110px from the top at 370px tall, then the text block with 24px side padding: name, role, label, headline, sub-line, the two buttons side by side at their natural width, no icons.
 
-**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left, a Pause button and "Verify each" linking to the full list. Without motion it is a still, scrollable line with the same link.
+**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left, a Pause button and "Verify each" linking to the full list. Without motion it is a still, scrollable line with the same link. Below 768px the band takes its own row and the Pause button and "Verify each" are centred on the row under it.
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 
@@ -345,11 +347,11 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Contact.** Raised. Label, "Next hop: your team." and the contact text on the left; Email, LinkedIn, GitHub, CV and Location rows (at least 58px tall) on the right.
 
-**Footer.** The credit line on the left and "0 faults missed" (Martian Mono, 12px, cyan) at the bottom right.
+**Footer.** The credit line on the left and "0 faults missed" (Martian Mono, 12px, cyan) at the bottom right. The footer row is exactly as tall as the corner counter block (`--vc-h`) and sits as far from the bottom (`--vc-bottom`, 22px), with both texts centred, so at the end of the page the footer line shares the "100% delivered" counter's centre line.
 
 ## Elevation & Depth
 
-Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows. The only `box-shadow`s are two hard rings with no blur: 2px of ground colour around the CS-01 packets, so they read against the links, and 3px of 22% cyan around the rail's packet.
+Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with two exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's glow (fill and dot share two accent shadows, 10px at 55% and 30px at 25% in dark; 30% and 12% in light so it never looks muddy).
 
 ## Shapes
 
@@ -381,9 +383,9 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Section label.** Mono, muted, the number in cyan: one per main section, five in all ("01 / Case studies", "02 / Experience", "03 / Skills", "04 / Education and certifications", "05 / Contact"). The label names the section; the heading below it is a short statement from `content/my-lines.md`. No other labels above headings.
 
-**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links or the menu button. It is `aria-hidden`. It stays without motion: the number still updates.
+**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links; below 900px, next to the menu button, it reads "74% delivered" with the word at 11px, muted, on one line even at 360px. It is `aria-hidden`. It stays without motion: the number still updates.
 
-**Rail.** On screens at least 1320px wide: a 1px rule line 24px from the left, from the very top of the window to the bottom, above the top bar so nothing covers it. It fills in cyan from the top down to a 9px cyan packet dot that moves with the scroll (from 80px, level with the top bar, to 8px above the bottom), and stays dim below it. Six small hop markers, one per section (Intro with the drawing, Case studies, Experience, Skills, Education and certifications, Contact), on the same scale, turn cyan as the packet passes them; a section counts as reached when its top passes 40% of the window height. `aria-hidden`. It stays without motion: the fill and the dot jump to the scroll position (they never ease).
+**Rail.** On screens at least 1320px wide: a 4px track 22px from the left (#1f2a2e dark, #d0d9dc light), from the very top edge of the window to the very bottom, above the top bar so nothing covers it. An 18px solid cyan dot travels its whole height: its top is scroll progress × (window height − 18px), so it touches the top edge at 0% and the bottom edge at 100%. A 4px cyan fill runs from the top edge down to the dot's centre (it slides rather than scales, so its glow never stretches). Fill and dot glow softly (see Elevation). Six 10px hop markers, one per section (Intro with the drawing, Case studies, Experience, Skills, Education and certifications, Contact), on the track, on the dot's scale, turn cyan as the dot passes them (the dot stays above them); a section counts as reached when its top passes 40% of the window height. `aria-hidden`. It stays without motion: the fill and the dot jump to the scroll position (they never ease).
 
 **Ticker.** 70 s per loop, linear; pauses on hover, on keyboard focus and with its Pause button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
@@ -391,7 +393,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Credential row.** Name (700, 16px), issuer and date (muted, 14px), "Verify" on the right with the credential name in a visually hidden span. Public URLs only (Credly `credly.com/badges/<id>`, Coursera `/verify/`), checked logged-out. No link for CCNA (in progress) and Networking Basics.
 
-**Case row.** ID (mono, cyan) and date; title; "Problem." and "What I did." as bold run-in labels; outcome line; link named after the repository, or "No public repository".
+**Case row.** ID (mono, cyan) and date; title; "Problem." and "What I did." as bold run-in labels; outcome line; a link named after the repository when there is a public one (CS-02 has none, and shows nothing in its place).
 
 **Known limit.** Under the CS-01 outcome: a 1.5px rule outline, 10px radius, starting with "Known limit:" in bold.
 
@@ -432,7 +434,7 @@ A Notes section is planned but hidden until Oussema writes the posts. No placeho
 - **Don't** add badge images or logo walls for certifications.
 - **Don't** add skill percentages, bars, levels or self-ratings, or present tools as projects.
 - **Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.
-- **Don't** add shadows, glows or a second accent colour; fault red stays in the CS-01 fault story.
+- **Don't** add shadows, glows or a second accent colour (the rail's glow is the one exception); fault red stays in the CS-01 fault story.
 - **Don't** put the fault story, or any red, in the hero.
 - **Don't** add motion beyond the list above, or a second marquee.
 - **Don't** put the portrait back in a card or frame.
