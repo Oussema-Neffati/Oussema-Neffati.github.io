@@ -260,21 +260,22 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
   .vc .lb{display:block;font-size:11px;line-height:1.3;color:var(--muted)}
 }
 
-/* Scroll rail (wide screens): a 4px track down the whole left edge of the window, from the very top
-   to the very bottom, above the top bar so nothing covers it. An 18px accent dot travels its full
-   height with the scroll (touching the top edge at 0%, the bottom edge at 100%); the track fills in
-   the accent colour from the top down to the dot. Fill and dot glow softly (subtler in light). One
-   marker per section sits on the track. Works with motion off too: positions only, never eased. */
+/* Scroll rail (wide screens): a thin dim track down the whole left edge of the window, above the top
+   bar so nothing covers it, with a 3px accent fill and a 14px accent dot on the same centre line. The
+   dot's centre is scroll progress x window height: at the top of the page only its lower half shows,
+   at the end only its upper half (the window edge clips it). The fill runs from the top edge to the
+   dot's centre. A soft bloom on the dot and a faint one along the fill, very subtle in light. Works
+   with motion off too: positions only, never eased. */
 :root{--rail-track:light-dark(#d0d9dc,#1f2a2e);
-  --rail-glow:0 0 10px color-mix(in srgb,var(--cyan) 30%,transparent),0 0 30px color-mix(in srgb,var(--cyan) 12%,transparent)}
-:root[data-theme="dark"]{--rail-glow:0 0 10px color-mix(in srgb,var(--cyan) 55%,transparent),0 0 30px color-mix(in srgb,var(--cyan) 25%,transparent)}
+  --rail-bloom:0 0 22px color-mix(in srgb,var(--cyan) 14%,transparent);
+  --rail-fill-bloom:0 0 10px color-mix(in srgb,var(--cyan) 10%,transparent)}
+:root[data-theme="dark"]{--rail-bloom:0 0 22px color-mix(in srgb,var(--cyan) 30%,transparent);
+  --rail-fill-bloom:0 0 10px color-mix(in srgb,var(--cyan) 25%,transparent)}
 .rail{display:none}
 @media (min-width:1320px){
-  .rail{display:block;position:fixed;left:22px;top:0;bottom:0;width:4px;background:var(--rail-track);z-index:31;pointer-events:none}
-  .rail .fill{position:absolute;left:0;top:0;width:4px;height:100%;background:var(--cyan);box-shadow:var(--rail-glow);transform:translateY(-100%);will-change:transform}
-  .rail .hop{position:absolute;left:-3px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);border:2px solid var(--rail-track)}
-  .rail .hop.on{border-color:var(--cyan)}
-  .rail .dot{position:absolute;left:-7px;top:0;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--cyan);box-shadow:var(--rail-glow);will-change:transform;z-index:1}
+  .rail{display:block;position:fixed;left:23px;top:0;bottom:0;width:2px;background:var(--rail-track);z-index:31;pointer-events:none;overflow-y:clip}
+  .rail .fill{position:absolute;left:-.5px;top:0;width:3px;height:100%;background:var(--cyan);box-shadow:var(--rail-fill-bloom);transform:translateY(-100%);will-change:transform}
+  .rail .dot{position:absolute;left:-6px;top:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--cyan);box-shadow:var(--rail-bloom);will-change:transform}
 }
 
 /* Case studies stack as you scroll (wide screens) */
@@ -449,7 +450,7 @@ html{scroll-padding-top:88px}
   </div>
 </header>
 <main>
-  <section class="hero" id="top" aria-labelledby="hero-name" data-hop="Intro">
+  <section class="hero" id="top" aria-labelledby="hero-name">
     <div class="hmesh" aria-hidden="true">
 <!-- hero-network:start -->
 <svg class="snap" focusable="false"><defs>
@@ -733,7 +734,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 
-  <section id="projects" aria-labelledby="cs-title" data-hop="Case studies">
+  <section id="projects" aria-labelledby="cs-title">
     <div class="wrap">
       <p class="lbl"><span>01</span> / Case studies</p>
       <h2 class="sh" id="cs-title" data-line="cs-heading">Five projects, each with a measured result.</h2>
@@ -803,7 +804,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 
-  <section id="experience" aria-labelledby="xp-title" data-hop="Experience">
+  <section id="experience" aria-labelledby="xp-title">
     <div class="wrap">
       <p class="lbl"><span>02</span> / Experience</p>
       <h2 class="sh" id="xp-title" data-line="xp-heading">An MSSP internship and 1.5 years as an officer.</h2>
@@ -826,7 +827,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-title" data-hop="Skills">
+  <section id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <p class="lbl"><span>03</span> / Skills</p>
       <h2 class="sh" id="skills-title" data-line="skills-heading">What I work with.</h2>
@@ -838,7 +839,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 
-  <section id="certs" aria-labelledby="edu-title" data-hop="Education and certifications">
+  <section id="certs" aria-labelledby="edu-title">
     <div class="wrap">
       <p class="lbl"><span>04</span> / Education and certifications</p>
       <h2 class="sh" id="edu-title" data-line="edu-heading">Where I learned it, and courses you can verify.</h2>
@@ -885,7 +886,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 
-  <section class="contact" id="contact" aria-labelledby="contact-title" data-hop="Next hop: your team">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap grid">
       <div>
         <p class="lbl"><span>05</span> / Contact</p>
@@ -1020,32 +1021,20 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   function init() {
     /* ---------- Scroll: delivery counter and rail ---------- */
     const vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot'), fill = $('.rail .fill');
-    const DOT = 18;   // the dot's centre runs from DOT/2 to railH - DOT/2: it touches the top edge at 0%, the bottom at 100%
-    const sections = $$('main > section[data-hop]');
-    let geo = null, last = -1, passed = -1, ticking = false, hopEls = [];
+    let geo = null, last = -1, ticking = false;
     const measure = () => {
-      const max = Math.max(1, root.scrollHeight - innerHeight);
-      geo = { max, railH: rail ? rail.getBoundingClientRect().height : 0,
-              // a section counts as reached when its top passes 40% of the window height
-              marks: sections.map((s, i) => i ? Math.min(1, Math.max(0, s.offsetTop - innerHeight * .4) / max) : 0) };
-      if (rail) {
-        hopEls.forEach(h => h.replaceWith());
-        hopEls = geo.marks.map(m => { const h = document.createElement('span'); h.className = 'hop'; h.style.top = `calc(${DOT / 2}px + ${(m * 100).toFixed(3)}% - ${(m * DOT).toFixed(2)}px)`; rail.appendChild(h); return h; });
-        passed = -1;
-      }
+      geo = { max: Math.max(1, root.scrollHeight - innerHeight), railH: rail ? rail.getBoundingClientRect().height : 0 };
     };
     const onScroll = () => {
       ticking = false;   // runs with motion off too: the rail and the counter just jump, nothing eases
       const y = scrollY, p = Math.min(1, y / geo.max);
       const pct = Math.round(p * 100);
       if (pct !== last) { last = pct; vcN.textContent = pct + '%'; }
-      // hop markers the packet has passed light up
-      const k = Math.max(1, geo.marks.filter(m => m <= p + .001).length);
       if (dot && geo.railH) {
-        const ry = DOT / 2 + p * (geo.railH - DOT);
+        // the dot's centre is progress x window height: half hidden at either end
+        const ry = p * geo.railH;
         dot.style.transform = `translateY(${ry.toFixed(1)}px)`;
         fill.style.transform = `translateY(${(ry - geo.railH).toFixed(1)}px)`;   // slides, so its glow never stretches
-        if (k !== passed) { passed = k; hopEls.forEach((h, i) => h.classList.toggle('on', i < k)); }
       }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
