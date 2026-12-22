@@ -1,6 +1,6 @@
 ---
 name: Oussema Neffati portfolio
-description: One-page portfolio in black, graphite and cyan, dark by default. A cut-out portrait standing in the faint lab network, a point-of-view headline, the netops-intent-lab topology drawn as the signature, verifiable certifications, and five case studies with an outcome line each.
+description: One-page portfolio in black, graphite and cyan, dark by default. A cut-out portrait standing in a faint enterprise network, a point-of-view headline, the netops-intent-lab topology drawn as the signature, verifiable certifications, and five case studies with an outcome line each.
 colors:
   bg: "#f4f5f7"
   bg-dark: "#000000"
@@ -23,34 +23,44 @@ colors:
   fault: "#c62828"
   fault-dark: "#ff6b6b"
 typography:
-  headline:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "clamp(36px, 3.5vw, 50px)"
-    fontWeight: 900
-    lineHeight: 1.04
-    letterSpacing: "-0.03em"
-  headline-phone:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "clamp(34px, 10vw, 44px)"
-    fontWeight: 900
-    lineHeight: 1.04
   hero-name:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "30px"
+    fontSize: "clamp(44px, 5vw, 72px)"
     fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    lineHeight: 1.02
+    letterSpacing: "-0.025em"
   hero-name-phone:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "28px"
+    fontSize: "40px"
     fontWeight: 800
-  hero-sub:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "19px"
-    fontWeight: 400
-  hero-sub-phone:
+    lineHeight: 1.05
+  role:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "18px"
+    fontWeight: 400
+  role-phone:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+  headline:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "clamp(28px, 2.78vw, 40px)"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.015em"
+  headline-phone:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "25px"
+    fontWeight: 700
+    lineHeight: 1.15
+  hero-sub:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.55
+  hero-sub-phone:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
   facts-figure:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
@@ -133,19 +143,31 @@ typography:
     letterSpacing: "0.02em"
   node-tag:
     fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "13px"
+    fontSize: "11px"
     fontWeight: 500
     letterSpacing: "0.02em"
+  nav-link:
+    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+  logo:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "13px"
+    fontWeight: 500
   delivery-counter:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
-    fontSize: "clamp(32px, calc((100vw - 1295px) / 4.8), 56px)"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.02em"
-  delivery-counter-compact:
-    fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
+    fontFamily: "Martian Mono, ui-monospace, monospace"
     fontSize: "15px"
-    fontWeight: 800
+    fontWeight: 500
+    lineHeight: 1.3
+  delivery-counter-label:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: 1.3
+  delivery-counter-compact:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "12px"
+    fontWeight: 500
   caption-figure:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
     fontSize: "44px"
@@ -160,7 +182,10 @@ rounded:
   site: "16px"
   ospf-area: "10px"
   control: "10px"
+  button: "8px"
+  chip: "6px"
   focus: "4px"
+  pill: "999px"
   dot: "50%"
 spacing:
   gutter: "40px"
@@ -172,50 +197,52 @@ components:
   button-cv:
     backgroundColor: "{colors.cyan-fill}"
     textColor: "{colors.on-cyan}"
-    rounded: "{rounded.control}"
-    padding: "0 22px"
-    height: "50px"
+    rounded: "{rounded.button}"
+    padding: "0 20px"
+    height: "46px"
   button-mail:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 22px"
-    height: "50px"
-  button-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.bg}"
+    rounded: "{rounded.button}"
+    padding: "0 20px"
+    height: "46px"
   outcome-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.result}"
-  theme-toggle:
+  icon-toggle:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 14px"
-    height: "44px"
-  motion-toggle:
+    rounded: "{rounded.button}"
+    height: "36px"
+    width: "36px"
+  menu-button:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 14px"
+    rounded: "{rounded.button}"
     height: "44px"
+    width: "44px"
   logo:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    height: "44px"
-    width: "44px"
+    rounded: "6px"
+    height: "32px"
+    width: "38px"
   availability-label:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "6px 12px"
   node-tag:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
     rounded: "{rounded.focus}"
-    padding: "6px 9px"
+    padding: "5px 8px"
+  skill-chip:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.chip}"
+    padding: "3px 10px"
   case-card:
     backgroundColor: "{colors.raised}"
     rounded: "{rounded.case-card}"
@@ -240,12 +267,12 @@ Read this before any visual change. Update it when a design decision changes. Al
 
 **Creative North Star: "Proof first"**
 
-A recruiter should leave with one sentence: ping says a network is up, Oussema's validator says whether it is right (9 of 9 injected faults caught, ping caught 1). The hero says it as a point-of-view headline, with Oussema standing in front of a faint copy of the lab network. Right under it, the same network is drawn in full, in cyan, with 9/9 and 1/9 as its caption. Then the evidence: five case studies that each end in a measured outcome, experience, skills, and certifications that can be checked.
+A recruiter should leave with one sentence: ping says a network is up, Oussema's validator says whether it is right (9 of 9 injected faults caught, ping caught 1). The hero says it as a point-of-view headline, with Oussema standing in front of a faint, generic enterprise network. Right under it, the lab network is drawn in full, in cyan, with 9/9 and 1/9 as its caption. Then the evidence: five case studies that each end in a measured outcome, experience, skills, and certifications that can be checked.
 
 **Key characteristics:**
 - Black ground (graphite for raised surfaces), one cyan accent, dark by default.
-- A sticky top bar: initials, the delivery counter (below 1440px), Motion and theme buttons.
-- Hero: name, role, availability label, headline, sub-line, Download CV and Email me; the cut-out portrait on the right, the lab network faint behind it.
+- A transparent top bar: initials, section links, Motion and theme icon buttons (a menu below 900px).
+- A full-screen hero: name, role, availability label, headline, sub-line, Download CV and Email me, centred on the same line as the cut-out portrait on the right; a faint three-tier enterprise network behind both.
 - A slow, pausable ticker of certifications and key skills under the hero.
 - The signature: the netops-intent-lab topology as a full-width cyan line drawing.
 - Small mono section labels ("01 / Case studies") over plain statement headings.
@@ -256,7 +283,7 @@ A recruiter should leave with one sentence: ping says a network is up, Oussema's
 Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 ### Primary
-- **Cyan** (#3fcbe2 dark, #00708a light): links, case IDs, the number in each section label, numbers in outcome lines, the 9/9 figure, "9 of 9" in the hero sub-line, the topology drawing and the hero network, packets, the availability label's outline and dot, the focus ring. #00708a is 5.2:1 on the light ground; #3fcbe2 is 10.9:1 on black.
+- **Cyan** (#3fcbe2 dark, #00708a light): links, case IDs, the number in each section label, numbers in outcome lines, the 9/9 figure, "9 of 9" in the hero sub-line, the topology drawing and the hero network, packets, the current section link, the rail's filled part, hovered links, chips and rows, the availability label's outline and dot, the focus ring. #00708a is 5.2:1 on the light ground; #3fcbe2 is 10.9:1 on black.
 - **Cyan fill** (#3fcbe2 dark, #007f9c light): the Download CV button and the "in progress" dot. Button text is #0e1a1d in dark (9.2:1) and white in light (4.65:1).
 - **Cyan wash** (#0e2328 dark, #e2f4f8 light): text selection only.
 
@@ -277,14 +304,14 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 **Sans:** Hanken Grotesk (variable, 100 to 900), self-hosted in `fonts/` as WOFF2 (latin and latin-ext), `font-display: swap`, with a metric-matched "Hanken Fallback" so the swap does not shift the layout.
 
-**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the case IDs (CS-01 to CS-05), the five section labels and the photo tag (NODE-00 · BIZERTE). Nothing else is mono.
+**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the "ON" initials, the case IDs (CS-01 to CS-05), the five section labels, the photo tag (NODE-00 · BIZERTE), the delivery counter and the footer line ("0 faults missed"). Nothing else is mono.
 
 ### Hierarchy
-- **Headline** (900, `clamp(36px, 3.5vw, 50px)`, line-height 1.04, -0.03em; each sentence on its own line, never wrapping on desktop; `clamp(34px, 10vw, 44px)` and free wrap on phones). It is the largest text on the page: "Ping says it's up. / That doesn't mean it's right." An h2.
-- **Hero name** (800, 30px; 28px on phones): "Oussema Neffati", the page's h1, above the headline.
-- **Role line** (500, 17px, muted): normal text, not mono.
-- **Availability label** (700, 15px, ink, 1.5px cyan outline with a cyan dot): "Open to a 6-month PFE · January 2027".
-- **Hero sub-line** (400, 19px; 18px on phones, muted, "9 of 9" in cyan 800).
+- **Hero name** (800, `clamp(44px, 5vw, 72px)`, line-height 1.02, -0.025em; 40px on phones): "Oussema Neffati", the page's h1 and the largest text on the page.
+- **Role line** (400, 18px, muted; 14px on phones).
+- **Availability label** (500, 13px, ink, 1px rule outline, pill, a 7px cyan dot; 12px on phones): "Open to a 6-month PFE · January 2027".
+- **Headline** (700, `clamp(28px, 2.78vw, 40px)`, line-height 1.12, -0.015em; each sentence on its own line, never wrapping on desktop; 25px and free wrap on phones): "Ping says it's up. / That doesn't mean it's right." An h2.
+- **Hero sub-line** (400, 17px, line-height 1.55, muted, "9 of 9" in cyan 700; 15px on phones).
 - **Contact title** (900, `clamp(34px, 4.4vw, 56px)`, -0.025em): "Next hop: your team."
 - **Caption figures** (900, 44px; 36px on phones): 9/9 and 1/9 under the drawing, followed by 22px (18px) weight 800 words. **Facts** under them (900, 26px; 22px on phones, with 15px muted words): 16 nodes, 100 checks in about 12 s, about 70 s from empty to a validated network.
 - **Section heading** (900, 32px, -0.015em; 26px on phones).
@@ -293,19 +320,20 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 - **Outcome line** (800, 20px; 24px for CS-01; 18px on phones).
 - **Body** (400, 17px, line-height 1.6; 16px on phones), at most 60 to 70ch wide.
 - **Meta** (15px) and **small meta** (14px): dates, issuers, the ticker, the footer.
-- **Mono tags**: case IDs (14px in the case rows) and the photo tag (13px, uppercase, +0.02em).
-- **Delivery counter** (900, cyan, tabular figures): `clamp(32px, calc((100vw - 1295px) / 4.8), 56px)` in the margin, with "[delivered]" under it (500, 13px, muted); 800, 15px in the top bar.
+- **Mono tags**: case IDs (14px in the case rows), the photo tag (11px, uppercase, +0.02em), the "ON" initials (13px).
+- **Nav links** (500, 14px, muted; the current section in cyan; 16px in the phone menu).
+- **Delivery counter** (Martian Mono 500, tabular figures): the number 15px in cyan with "delivered" under it at 11px, muted, in the bottom-right corner; 12px cyan in the top bar.
 - **Drawing labels** (in SVG units): node names 17 (wide) and 14 (tall); protocol labels 16 and 13; they render at 11px or more at every width.
 
 ## Layout
 
-One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px vertical padding (48px on phones) and a 1px rule on top. Order: top bar, hero, ticker, topology, 01 Case studies, 02 Experience, 03 Skills, 04 Education and certifications, 05 Contact, footer.
+One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px vertical padding (48px on phones) and a 1px rule on top. Order: top bar (over the hero), hero, ticker, topology, 01 Case studies, 02 Experience, 03 Skills, 04 Education and certifications, 05 Contact, footer.
 
-**Top bar.** Sticky, ground-coloured, 68px tall (62px on phones) with a 1px rule below. Left: the "ON" initials (links to the top). Right: the delivery counter as a compact "74%" (below 1440px wide), the Motion button and the theme button. On phones the two buttons show icons only, their names visually hidden. Anchors land below it (`scroll-padding-top`).
+**Top bar.** Fixed and transparent: no background and no rule, 80px tall (76px below 900px), over the hero. Left: the "ON" initials (links to the top), 64px from the left when the rail shows, 40px otherwise, 20px on phones. Right: the section links (Projects, Experience, Skills, Certifications, Contact; 28px apart; smooth scroll with motion on; the section being read in cyan, the CS-01 drawing counting as Projects), then the Motion and theme toggles as 36px icon buttons 8px apart, 40px from the right edge. Once the page scrolls, a feathered band of the ground colour (solid to 62%, then fading out 28px below the bar) fades in behind it so the links stay readable over the content; it has no edge. Below 900px the links and toggles fold into a menu: a 44px button (`aria-expanded`, `aria-controls`) opens a raised panel with the five links and the two toggles with their names; Escape, a link or a click outside closes it. Anchors land below the bar (`scroll-padding-top: 88px`).
 
-**Hero (desktop, 900px and up).** Two columns: the text (`minmax(0, 1fr)`) and the portrait (`clamp(290px, 29vw, 400px)`), gap `clamp(40px, 6vw, 96px)`, vertically centred; 64px padding on top, 72px below. Text column: name, role line, availability label, headline, sub-line, the two buttons.
+**Hero (768px and up).** The full screen (`100svh`, at least 640px), with the top bar over it. The text block sits at 8% from the left, 46% wide; the portrait's left edge is at 61%, its height 74% of the hero (at most 55% of the width), width from its 2:3 ratio. Both are centred vertically (`top: 50%`, `translateY(-50%)`), so they stay centred to each other at any height. In the text block: name, role line 13px under it, availability label 18px under that, headline 30px lower, sub-line 13px under it, the two buttons 29px lower.
 
-**Hero (below 900px).** One column: the text first, then the portrait centred at `min(82%, 340px)`; both buttons share one row. 36px padding on top, 56px below.
+**Hero (below 768px).** Top bar, then the portrait centred 110px from the top at 370px tall, then the text block with 24px side padding: name, role, label, headline, sub-line, the two buttons side by side at their natural width, no icons.
 
 **Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left, a Pause button and "Verify each" linking to the full list. Without motion it is a still, scrollable line with the same link.
 
@@ -313,35 +341,39 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Case studies.** Rows with 1px rules. Desktop: 150px for ID and date; the problem and what I did; then the outcome line, the Known limit (CS-01) and the repository link. At 980px the outcome moves under the text; on phones the ID and date share a line above the title. From 1100px with motion on, each row becomes a raised card (16px radius, 1px rule border, 30px by 34px padding) that sticks below the top bar, 16px lower than the one before, so the five stack as you scroll. Each card is as tall as its own content.
 
-**Experience.** Rows up to 760px wide. **Skills:** three rows, each a 260px label column and a plain comma-separated line (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
+**Experience.** Rows up to 760px wide. **Skills:** three rows, each a 260px label column and a group of chips (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
 
 **Contact.** Raised. Label, "Next hop: your team." and the contact text on the left; Email, LinkedIn, GitHub, CV and Location rows (at least 58px tall) on the right.
 
+**Footer.** The credit line on the left and "0 faults missed" (Martian Mono, 12px, cyan) at the bottom right.
+
 ## Elevation & Depth
 
-Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows. The only `box-shadow`s are two hard rings with no blur: 2px of ground colour around the CS-01 packets, so they read against the links, and 4px of 25% cyan around the rail's packet.
+Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows. The only `box-shadow`s are two hard rings with no blur: 2px of ground colour around the CS-01 packets, so they read against the links, and 3px of 22% cyan around the rail's packet.
 
 ## Shapes
 
 - Portrait: a cut-out, no frame, no radius.
-- Buttons, the logo, the availability label and the Known limit box: 10px radius. Photo tag: 4px.
+- Buttons and the top-bar toggles: 8px radius. The logo and skill chips: 6px. The availability label: a pill. The Known limit box: 10px. Photo tag: 4px.
 - Case cards (wide screens with motion): 16px radius.
 - In the drawings: sites are 16px-radius outlines, the OSPF areas 10px dashed outlines; routers are circles with two arrows, ISPs circles with an outer ring, switches and hosts small rounded rectangles.
 - Dots: packets, the rail's markers and packet, the availability dot and the "in progress" dot are circles.
 
 ## Components
 
-**Buttons.** 50px tall, 10px radius, weight 800, 2px cyan border, an 18px stroked icon. Download CV is filled cyan; Email me is outlined with ink text. Both turn ink with ground-coloured text on hover.
+**Buttons.** 46px tall (44px on phones), 8px radius, 15px, a 16px stroked icon (none on phones). Download CV is filled cyan, weight 700; Email me has a 1px rule outline and ink text, weight 600.
 
-**Logo.** "ON" in Hanken Grotesk 800 at 17px, ink, in a 44px square with a 1.5px rule border (cyan on hover). Its accessible name starts with the visible "ON": "ON (Oussema Neffati), back to top".
+**Logo.** "ON" in Martian Mono 500 at 13px, ink, in a 38×32 box with a 1px rule border and 6px radius. Its accessible name starts with the visible "ON": "ON (Oussema Neffati), back to top".
 
-**Theme toggle.** 44px tall, 1.5px rule border, sun icon and "Light theme" / "Dark theme". The text always says which theme a click gives. On phones the text is visually hidden, not removed, so the button keeps its name.
+**Theme toggle.** A 36px icon button with a 1px rule border: a sun in dark, a moon in light. Its `aria-label` says which theme a click gives ("Light theme" / "Dark theme"); in the phone menu that name is also visible.
 
-**Motion toggle.** Same shape as the theme toggle: a pulse icon, "Motion" and a mono "on" (cyan) or "off" (muted), with `aria-pressed`. It turns every animation on the page on or off and remembers the choice.
+**Motion toggle.** The same 36px icon button with a pulse icon (cyan while motion is on), `aria-label="Motion"` and `aria-pressed`. In the phone menu it shows "Motion" and a mono "on" (cyan) or "off" (muted). It turns every animation on the page on or off and remembers the choice.
 
-**Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. The bottom fades into the ground from 72% of the height, and the cropped left and right edges fade over 4%. A backing in the ground colour, shaped by the cut-out's own transparency (the same image as a mask, fading only over the last 10%), sits behind the picture so the background network stays behind the whole figure, also where the photo fades out. The photo tag sits at the lower left (9% from the bottom on desktop, clear of the network's bottom row): "NODE-00 · BIZERTE" (mono, uppercase, ground background, 1px rule border, 4px radius); availability lives in the label, not the tag.
+**Hover and focus.** About 0.2s ease, and `:focus-visible` gets the same state as `:hover`. Experience and education rows slide 6px right; skill chips lift 2px and turn cyan; case cards get a brighter border (cyan mixed into the rule); certification rows get an 8% cyan tint; text links, nav links and contact rows turn cyan; buttons lift 2px and the outline button's border turns cyan. The colour changes always happen; the movements only with motion on.
 
-**Hero background.** The lab network again, faint (links at 24% cyan, icons at 52%; 30% and 58% in light), framing the whole hero: on desktop the lab's wide layout spread evenly over 7.5% to 95.5% of the width and 17% to 86% of the height, so the routers run in a row along the top and the bottom and the hosts sit in the four corners; on phones the lab's tall layout over 10% to 90% of the width and 5% to 95% of the height. A mask fades it only at the very top and bottom. It passes behind the cut-out (never in front of the face or body), and a feathered ground-coloured panel behind the text block (the clear zone) keeps it from under any text. Every node stays on the page. Router, switch and host icons are the same as the drawing's. Only packets move: 9 on desktop and 6 on touch screens, at 80 to 120 px/s on real links (host, switch, core, edge, ISP, edge, core, switch, host), pausing 160 to 300 ms at each router; nearby nodes brighten slightly under the pointer. No fault story in the hero. It is a still SVG first (written by `scripts/topology.py`, which also writes the placement as `data-box-*`: x0 x1 y0 y1 and a curve, 1 for even), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with motion off or under reduced motion, the still frame stays.
+**Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. One mask fades the bottom (solid to 72%, transparent at 96%), intersected with a fade over the outer 7% of each side; `clip-path: inset(0 0 5% 0)` removes a hard line in the image's last rows. The background network shows through the faded parts, as intended. The photo tag sits over the lower left (4% from the photo's left, 15% from its bottom): "NODE-00 · BIZERTE" (mono, 11px, uppercase, ground background, 1px rule border, 4px radius); it is hidden on phones. Availability lives in the label, not the tag.
+
+**Hero background.** A generic three-tier enterprise network, not the lab (the lab is the drawing below): an internet cloud, a firewall with a DMZ server, two core switches, two distribution switches, four access switches and eight devices (servers, laptops, a Wi-Fi access point). Data in `hero-network.json`: positions are percentages of the hero box, so the network stretches with the screen while icons keep fixed pixel sizes (cloud 58×34, firewall 44×30 with a brick pattern, switch 48×22 with two opposite arrows, server 18×26, laptop 30×20, Wi-Fi AP 26×22) and lines stay 1px. Desktop: the cloud (50, 12) and the firewall (50, 21) on the centre line, the DMZ server at (58, 21), cores at (38, 31) and (62, 31), distribution at (22, 48) and (78, 48), access switches evenly across the width at y 79, the devices on one row at y 87 (two per access switch, 3% either side), which leaves about 120px clear below. Links: cloud to firewall, firewall to DMZ and both cores, core to core, each core to both distribution switches, each distribution switch to all four access switches (the two crossing to the far side fainter), each access switch to its two devices. Phones (below 768px): an upright, simpler version in an 844px box behind the portrait, icons at 0.8 scale (cloud, firewall, DMZ, one core, two access switches, four devices at y 50), masked out before the text block. Faint: the whole layer at 55% opacity (42% in light), lines inside it at 30% (crossing links 16%), icons at 40%, each icon on a small ground-coloured box so lines stop at it. A soft radial fade of the ground colour (30% by 30% at 28%, 55%) sits behind the text block, so the network almost disappears under the name and headline. Parts hidden behind the portrait and the text are intended. No fault story in the hero. Only packets move: 6px dots (5px on phones), 14 on desktop and 8 on touch screens and phones, linear at 70 to 110 px/s along the tree (a device up through access, distribution and core to the firewall and the cloud or the DMZ server, or the same way down), staggered. It is a still SVG first (written by `scripts/hero-network.py`, which also copies the data into the page; icon styles are inline because page CSS does not reach `<use>` copies), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with motion off or under reduced motion, the still frame stays.
 
 **Topology drawing (signature).** Generated by `scripts/topology.py --write` between the `topology:start` and `topology:end` markers; don't hand-edit the SVG. It holds the lab's real nodes and links only: ISP 1 and ISP 2, each linked to the first or second edge router of both sites; per site, two edge routers with iBGP (the thicker link), a full mesh to two core routers that share VRRP, OSPF around edges and cores, an access switch carrying VLANs, two hosts. Two layouts, switched by a container query at 860px: wide (ISPs in the middle, sites left and right) and tall (ISPs between the sites, stacked). Lines and nodes use `currentColor` (cyan); node fills use the ground colour so lines stop at nodes; labels are ink, protocol labels muted (iBGP in cyan). Labels never cross a line or a boundary. With motion on: links draw in on load (1.4 s), packets travel real paths, and every few seconds a real fault from the ledger (`topology.json`, faults that map to one link) turns its link red with a marker, while the fault log under the drawing says which fault was injected, which validator check caught it, and that ping missed it.
 
@@ -349,9 +381,9 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Section label.** Mono, muted, the number in cyan: one per main section, five in all ("01 / Case studies", "02 / Experience", "03 / Skills", "04 / Education and certifications", "05 / Contact"). The label names the section; the heading below it is a short statement from `content/my-lines.md`. No other labels above headings.
 
-**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom, in cyan. From 1440px wide it is fixed at the bottom right (20px from the edge, 24px from the bottom), in the empty margin outside the content column: a large number with "[delivered]" under it, its size set by the width of the margin (32px at 1440, 56px from about 1570), so it keeps at least 30px from the content. Below 1440px the margin is too narrow, and a compact "74%" sits in the top bar instead. It is `aria-hidden` and hidden without motion.
+**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links or the menu button. It is `aria-hidden` and hidden without motion.
 
-**Rail.** On screens at least 1320px wide: a 2px rule line 36px from the left, from just below the top bar (85px) to the bottom of the screen. A cyan packet moves down it with the scroll, and six small hop markers, one per section (Intro with the drawing, Case studies, Experience, Skills, Education and certifications, Contact), light up as the packet passes them; a section counts as reached when its top passes 40% of the window height. The packet and markers keep 8px inside each end. `aria-hidden`, hidden without motion.
+**Rail.** On screens at least 1320px wide: a 1px rule line 24px from the left, from the very top of the window to the bottom, above the top bar so nothing covers it. It fills in cyan from the top down to a 9px cyan packet dot that moves with the scroll (from 80px, level with the top bar, to 8px above the bottom), and stays dim below it. Six small hop markers, one per section (Intro with the drawing, Case studies, Experience, Skills, Education and certifications, Contact), on the same scale, turn cyan as the packet passes them; a section counts as reached when its top passes 40% of the window height. `aria-hidden`, hidden without motion.
 
 **Ticker.** 70 s per loop, linear; pauses on hover, on keyboard focus and with its Pause button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
@@ -363,7 +395,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Known limit.** Under the CS-01 outcome: a 1.5px rule outline, 10px radius, starting with "Known limit:" in bold.
 
-**Skills.** A definition list: Networking; Automation and platforms (working knowledge); Security and monitoring. Plain comma-separated text, no chips, bars or ratings.
+**Skills.** A definition list: Networking; Automation and platforms (working knowledge); Security and monitoring. Each group is a list of small outlined chips (muted text, 1px rule border, 6px radius) with the same wording as before. No bars, levels or ratings.
 
 **My lines.** The hero headline lines, Problem lines, the Lieutenant sentence, the contact text, the section headings and the topology caption are Oussema's words. They live in `content/my-lines.md` and are copied into `data-line` elements by `python3 scripts/my-lines.py --write`. Don't edit them in `index.html`.
 
@@ -378,6 +410,7 @@ With motion on:
 - **Ticker**, as above.
 - **Section fade-ins**: once, 0.7 s, 18px rise, `cubic-bezier(.16,1,.3,1)`, only if motion was on at load.
 - **Count-ups**, the **rail** and the **delivery counter**, the **stacking case cards** (1100px and up).
+- **Hover movements**: rows slide, chips and buttons lift (colour changes stay without motion).
 
 All moving parts are decorative and `aria-hidden`; the same facts are in the text. Nothing that moves or sticks covers content. No layout shift.
 
@@ -390,14 +423,14 @@ A Notes section is planned but hidden until Oussema writes the posts. No placeho
 ### Do:
 - **Do** keep the name, headline and both buttons in the first screen at 375px and 1440px.
 - **Do** end every case study with an outcome line, and keep CS-01's Known limit.
-- **Do** regenerate the drawing and the hero background with `scripts/topology.py` if the lab changes, and keep them to the lab's real nodes and links.
+- **Do** regenerate the drawing with `scripts/topology.py` if the lab changes, and keep it to the lab's real nodes and links. Change the hero network only in `hero-network.json`, then run `scripts/hero-network.py --write`.
 - **Do** check every Verify link logged-out before adding it.
 - **Do** check at 360px: no horizontal scroll, visible focus, alt text on the portrait, reduced motion respected, both themes.
-- **Do** keep the hero network behind the portrait and away from the text.
+- **Do** keep the hero network faint, behind the portrait and faded out under the text.
 
 ### Don't:
 - **Don't** add badge images or logo walls for certifications.
-- **Don't** add skill percentages, bars, chips or self-ratings, or present tools as projects.
+- **Don't** add skill percentages, bars, levels or self-ratings, or present tools as projects.
 - **Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.
 - **Don't** add shadows, glows or a second accent colour; fault red stays in the CS-01 fault story.
 - **Don't** put the fault story, or any red, in the hero.
@@ -413,4 +446,4 @@ Do these one at a time.
 1. Add the Notes section when the first post is written.
 2. Add one real screenshot to CS-01: the validator output (100 checks passing) or the fault ledger table.
 3. Add `sitemap.xml` and `robots.txt`.
-4. A wider source photo would remove the straight edge where the right sleeve is cropped.
+4. A wider source photo would remove the straight edge where the right sleeve is cropped (the side fade softens it).
