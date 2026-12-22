@@ -1,5 +1,5 @@
 {
- "_about": "netops-intent-lab topology (github.com/Oussema-Neffati/netops-intent-lab): nodes and links from intent/network.yml, faults from results/fault-ledger.md (only the ones tied to one link: 6, 7 and 8 are not). x,y: wide layout in 0-1 space (the CS-01 drawing is 1200x380); tall: phone layout (340x720). Single source for scripts/topology.py and the hero.",
+ "_about": "netops-intent-lab topology (github.com/Oussema-Neffati/netops-intent-lab): nodes and links from intent/network.yml, faults from results/fault-ledger.md (only the ones tied to one link: 6, 7 and 8 are not). x,y: wide layout in 0-1 space (the CS-01 drawing is 1200x380); tall: phone layout (340x720). Single source for scripts/topology.py and the CS-01 packets and faults (the hero background is hero-network.json).",
  "nodes": [
   {
    "id": "ISP1",

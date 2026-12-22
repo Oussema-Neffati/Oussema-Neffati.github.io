@@ -325,23 +325,29 @@ html{scroll-padding-top:84px}
 .node-tag{position:absolute;left:14px;bottom:6%;padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);
   font:500 13px/1.3 var(--mono);color:var(--ink);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
 
-/* Background: the lab topology framing the whole hero, faint; packets move, nothing else.
-   Routers along the top and bottom, hosts in the corners; it passes behind the cut-out and the
-   clear zone keeps it from under the text. Placement comes from scripts/topology.py (data-box-*). */
-.hmesh{position:absolute;inset:0;z-index:0;color:var(--cyan);pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 7%,#000 90%,transparent)}
-.hmesh .narrow{display:none}
+/* Background: a generic three-tier enterprise network (hero-network.json), faint, across the whole
+   hero; only packets move. Positions are percentages of the hero box, icons keep fixed pixel sizes and
+   lines stay 1px. Still frame written by scripts/hero-network.py; the canvas draws the same data. */
+:root{--hn-layer:.55}
+:root[data-theme="light"]{--hn-layer:.42}
+.hmesh{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--hn-layer)}
 .hmesh svg,.hmesh canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hmesh .l line{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-link) * 100%),var(--bg));stroke-width:1}
-.hmesh .n circle,.hmesh .n rect{fill:var(--bg)}
-.hmesh .n{stroke:color-mix(in srgb,var(--cyan) calc(var(--hm-icon) * 100%),var(--bg));stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.hmesh .n .ring{stroke-width:.9;fill:none}
-.hmesh .n path{stroke-width:1.2}
+.hmesh .narrow{display:none}
+.hmesh .l line{stroke:var(--cyan);stroke-width:1;stroke-opacity:.3}
+.hmesh .l .x{stroke-opacity:.16}
+.hmesh .bx{fill:var(--bg)}
+.hmesh .n path{fill:none;stroke:var(--cyan);stroke-opacity:.4;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .hmesh canvas{opacity:0;transition:opacity .9s ease}
 .hmesh.live canvas{opacity:1}
 .hmesh.live .snap{opacity:0;transition:opacity .9s ease}
-:root{--hm-link:.24;--hm-icon:.52}
-:root[data-theme="light"]{--hm-link:.3;--hm-icon:.58}
+/* a soft fade of the page colour behind the text block: the network almost disappears under it */
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(30% 30% at 28% 55%,var(--bg) 30%,transparent 100%)}
+@media (max-width:767px){
+  /* phones: an upright version behind the photo, in a fixed 844px box, gone before the text block */
+  .hmesh{bottom:auto;height:844px;-webkit-mask-image:linear-gradient(180deg,#000 440px,transparent 480px);mask-image:linear-gradient(180deg,#000 440px,transparent 480px)}
+  .hmesh .wide{display:none}.hmesh .narrow{display:inline}
+  .hero::after{display:none}
+}
 .probe{position:absolute;width:0;height:0;overflow:hidden}
 .probe .c{color:var(--cyan)}.probe .b{color:var(--bg)}
 
@@ -358,7 +364,6 @@ html{scroll-padding-top:84px}
   .headline{font-size:clamp(34px,10vw,44px);margin:24px 0 16px}
   .hero .sub{font-size:18px}
   .portrait{width:min(82%,340px);justify-self:center}
-  .hmesh .wide{display:none}.hmesh .narrow{display:inline}
   .btn{flex:1 1 0;justify-content:center;padding:0 12px;white-space:nowrap}
 }
 @media (min-width:900px){.headline .ln{white-space:nowrap}.node-tag{bottom:9%}}  /* the tag stays clear of the hero network's bottom row */
@@ -377,98 +382,93 @@ html{scroll-padding-top:84px}
 </header>
 <main>
   <section class="hero" id="top" aria-labelledby="hero-name" data-hop="Intro">
-    <div class="hmesh" aria-hidden="true" data-box-wide="0.075 0.955 0.17 0.86 1.0" data-box-narrow="0.1 0.9 0.05 0.95 1.0">
-<!-- hero-mesh:start -->
+    <div class="hmesh" aria-hidden="true">
+<!-- hero-network:start -->
 <svg class="snap" focusable="false"><defs>
-<g id="hm-rtr"><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-isp"><circle r="12.5" stroke-width=".9" style="fill:none"/><circle r="9" style="fill:var(--bg)"/><path d="M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" style="fill:var(--bg)"/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" style="fill:none"/></g>
-<g id="hm-host"><rect x="-8" y="-6" width="16" height="11" rx="2" style="fill:var(--bg)"/><path d="M-4 8h8" style="fill:none"/></g>
+<g id="hn-wide-cloud"><rect class="bx" x="-32" y="-20" width="64" height="40"/><path transform="translate(-29 -17) scale(1)" d="M12 32H46A10 10 0 0 0 48 12A14 14 0 0 0 22 7A11 11 0 0 0 9 15A9 9 0 0 0 12 32Z"/></g>
+<g id="hn-wide-firewall"><rect class="bx" x="-25" y="-18" width="50" height="36"/><path transform="translate(-22 -15) scale(1)" d="M3 1H41A2 2 0 0 1 43 3V27A2 2 0 0 1 41 29H3A2 2 0 0 1 1 27V3A2 2 0 0 1 3 1ZM1 10.3H43M1 19.6H43M15 1V10.3M29 1V10.3M22 10.3V19.6M15 19.6V29M29 19.6V29"/></g>
+<g id="hn-wide-switch"><rect class="bx" x="-27" y="-14" width="54" height="28"/><path transform="translate(-24 -11) scale(1)" d="M4 1H44A3 3 0 0 1 47 4V18A3 3 0 0 1 44 21H4A3 3 0 0 1 1 18V4A3 3 0 0 1 4 1ZM12 8H36M32 5L36 8L32 11M36 14H12M16 11L12 14L16 17"/></g>
+<g id="hn-wide-server"><rect class="bx" x="-12" y="-16" width="24" height="32"/><path transform="translate(-9 -13) scale(1)" d="M3 1H15A2 2 0 0 1 17 3V23A2 2 0 0 1 15 25H3A2 2 0 0 1 1 23V3A2 2 0 0 1 3 1ZM4 8H14M4 14H14"/></g>
+<g id="hn-wide-laptop"><rect class="bx" x="-18" y="-13" width="36" height="26"/><path transform="translate(-15 -10) scale(1)" d="M5.5 1H24.5A1.5 1.5 0 0 1 26 2.5V13.5A1.5 1.5 0 0 1 24.5 15H5.5A1.5 1.5 0 0 1 4 13.5V2.5A1.5 1.5 0 0 1 5.5 1ZM1 19H29"/></g>
+<g id="hn-wide-ap"><rect class="bx" x="-16" y="-14" width="32" height="28"/><path transform="translate(-13 -11) scale(1)" d="M10.5 18A2.5 2.5 0 1 0 15.5 18A2.5 2.5 0 1 0 10.5 18ZM7 12A8.5 8.5 0 0 1 19 12M2.5 7A14.5 14.5 0 0 1 23.5 7"/></g>
+<g id="hn-narrow-cloud"><rect class="bx" x="-26.2" y="-16.6" width="52.4" height="33.2"/><path transform="translate(-23.2 -13.6) scale(0.8)" d="M12 32H46A10 10 0 0 0 48 12A14 14 0 0 0 22 7A11 11 0 0 0 9 15A9 9 0 0 0 12 32Z"/></g>
+<g id="hn-narrow-firewall"><rect class="bx" x="-20.6" y="-15" width="41.2" height="30"/><path transform="translate(-17.6 -12) scale(0.8)" d="M3 1H41A2 2 0 0 1 43 3V27A2 2 0 0 1 41 29H3A2 2 0 0 1 1 27V3A2 2 0 0 1 3 1ZM1 10.3H43M1 19.6H43M15 1V10.3M29 1V10.3M22 10.3V19.6M15 19.6V29M29 19.6V29"/></g>
+<g id="hn-narrow-switch"><rect class="bx" x="-22.2" y="-11.8" width="44.4" height="23.6"/><path transform="translate(-19.2 -8.8) scale(0.8)" d="M4 1H44A3 3 0 0 1 47 4V18A3 3 0 0 1 44 21H4A3 3 0 0 1 1 18V4A3 3 0 0 1 4 1ZM12 8H36M32 5L36 8L32 11M36 14H12M16 11L12 14L16 17"/></g>
+<g id="hn-narrow-server"><rect class="bx" x="-10.2" y="-13.4" width="20.4" height="26.8"/><path transform="translate(-7.2 -10.4) scale(0.8)" d="M3 1H15A2 2 0 0 1 17 3V23A2 2 0 0 1 15 25H3A2 2 0 0 1 1 23V3A2 2 0 0 1 3 1ZM4 8H14M4 14H14"/></g>
+<g id="hn-narrow-laptop"><rect class="bx" x="-15" y="-11" width="30" height="22"/><path transform="translate(-12 -8) scale(0.8)" d="M5.5 1H24.5A1.5 1.5 0 0 1 26 2.5V13.5A1.5 1.5 0 0 1 24.5 15H5.5A1.5 1.5 0 0 1 4 13.5V2.5A1.5 1.5 0 0 1 5.5 1ZM1 19H29"/></g>
+<g id="hn-narrow-ap"><rect class="bx" x="-13.4" y="-11.8" width="26.8" height="23.6"/><path transform="translate(-10.4 -8.8) scale(0.8)" d="M10.5 18A2.5 2.5 0 1 0 15.5 18A2.5 2.5 0 1 0 10.5 18ZM7 12A8.5 8.5 0 0 1 19 12M2.5 7A14.5 14.5 0 0 1 23.5 7"/></g>
 </defs>
 <g class="wide"><g class="l">
-<line x1="51.5%" y1="17.0%" x2="39.64%" y2="17.0%"/>
-<line x1="51.5%" y1="86.0%" x2="39.64%" y2="86.0%"/>
-<line x1="51.5%" y1="17.0%" x2="63.36%" y2="17.0%"/>
-<line x1="51.5%" y1="86.0%" x2="63.36%" y2="86.0%"/>
-<line x1="39.64%" y1="17.0%" x2="27.37%" y2="17.0%"/>
-<line x1="39.64%" y1="17.0%" x2="27.37%" y2="86.0%"/>
-<line x1="39.64%" y1="86.0%" x2="27.37%" y2="17.0%"/>
-<line x1="39.64%" y1="86.0%" x2="27.37%" y2="86.0%"/>
-<line x1="39.64%" y1="17.0%" x2="39.64%" y2="86.0%"/>
-<line x1="27.37%" y1="17.0%" x2="16.74%" y2="51.5%"/>
-<line x1="27.37%" y1="86.0%" x2="16.74%" y2="51.5%"/>
-<line x1="16.74%" y1="51.5%" x2="7.5%" y2="23.9%"/>
-<line x1="16.74%" y1="51.5%" x2="7.5%" y2="79.1%"/>
-<line x1="63.36%" y1="17.0%" x2="75.63%" y2="17.0%"/>
-<line x1="63.36%" y1="17.0%" x2="75.63%" y2="86.0%"/>
-<line x1="63.36%" y1="86.0%" x2="75.63%" y2="17.0%"/>
-<line x1="63.36%" y1="86.0%" x2="75.63%" y2="86.0%"/>
-<line x1="63.36%" y1="17.0%" x2="63.36%" y2="86.0%"/>
-<line x1="75.63%" y1="17.0%" x2="86.26%" y2="51.5%"/>
-<line x1="75.63%" y1="86.0%" x2="86.26%" y2="51.5%"/>
-<line x1="86.26%" y1="51.5%" x2="95.5%" y2="23.9%"/>
-<line x1="86.26%" y1="51.5%" x2="95.5%" y2="79.1%"/>
+<line x1="50%" y1="12%" x2="50%" y2="21%"/>
+<line x1="50%" y1="21%" x2="58%" y2="21%"/>
+<line x1="50%" y1="21%" x2="38%" y2="31%"/>
+<line x1="50%" y1="21%" x2="62%" y2="31%"/>
+<line x1="38%" y1="31%" x2="62%" y2="31%"/>
+<line x1="38%" y1="31%" x2="22%" y2="48%"/>
+<line x1="38%" y1="31%" x2="78%" y2="48%"/>
+<line x1="62%" y1="31%" x2="22%" y2="48%"/>
+<line x1="62%" y1="31%" x2="78%" y2="48%"/>
+<line x1="22%" y1="48%" x2="12.5%" y2="79%"/>
+<line x1="22%" y1="48%" x2="37.5%" y2="79%"/>
+<line class="x" x1="22%" y1="48%" x2="62.5%" y2="79%"/>
+<line class="x" x1="22%" y1="48%" x2="87.5%" y2="79%"/>
+<line class="x" x1="78%" y1="48%" x2="12.5%" y2="79%"/>
+<line class="x" x1="78%" y1="48%" x2="37.5%" y2="79%"/>
+<line x1="78%" y1="48%" x2="62.5%" y2="79%"/>
+<line x1="78%" y1="48%" x2="87.5%" y2="79%"/>
+<line x1="12.5%" y1="79%" x2="9.5%" y2="87%"/>
+<line x1="12.5%" y1="79%" x2="15.5%" y2="87%"/>
+<line x1="37.5%" y1="79%" x2="34.5%" y2="87%"/>
+<line x1="37.5%" y1="79%" x2="40.5%" y2="87%"/>
+<line x1="62.5%" y1="79%" x2="59.5%" y2="87%"/>
+<line x1="62.5%" y1="79%" x2="65.5%" y2="87%"/>
+<line x1="87.5%" y1="79%" x2="84.5%" y2="87%"/>
+<line x1="87.5%" y1="79%" x2="90.5%" y2="87%"/>
 </g><g class="n">
-<use href="#hm-isp" x="51.5%" y="17.0%"/>
-<use href="#hm-isp" x="51.5%" y="86.0%"/>
-<use href="#hm-rtr" x="39.64%" y="17.0%"/>
-<use href="#hm-rtr" x="39.64%" y="86.0%"/>
-<use href="#hm-rtr" x="27.37%" y="17.0%"/>
-<use href="#hm-rtr" x="27.37%" y="86.0%"/>
-<use href="#hm-sw" x="16.74%" y="51.5%"/>
-<use href="#hm-host" x="7.5%" y="23.9%"/>
-<use href="#hm-host" x="7.5%" y="79.1%"/>
-<use href="#hm-rtr" x="63.36%" y="17.0%"/>
-<use href="#hm-rtr" x="63.36%" y="86.0%"/>
-<use href="#hm-rtr" x="75.63%" y="17.0%"/>
-<use href="#hm-rtr" x="75.63%" y="86.0%"/>
-<use href="#hm-sw" x="86.26%" y="51.5%"/>
-<use href="#hm-host" x="95.5%" y="23.9%"/>
-<use href="#hm-host" x="95.5%" y="79.1%"/>
+<use href="#hn-wide-cloud" x="50%" y="12%"/>
+<use href="#hn-wide-firewall" x="50%" y="21%"/>
+<use href="#hn-wide-server" x="58%" y="21%"/>
+<use href="#hn-wide-switch" x="38%" y="31%"/>
+<use href="#hn-wide-switch" x="62%" y="31%"/>
+<use href="#hn-wide-switch" x="22%" y="48%"/>
+<use href="#hn-wide-switch" x="78%" y="48%"/>
+<use href="#hn-wide-switch" x="12.5%" y="79%"/>
+<use href="#hn-wide-switch" x="37.5%" y="79%"/>
+<use href="#hn-wide-switch" x="62.5%" y="79%"/>
+<use href="#hn-wide-switch" x="87.5%" y="79%"/>
+<use href="#hn-wide-server" x="9.5%" y="87%"/>
+<use href="#hn-wide-server" x="15.5%" y="87%"/>
+<use href="#hn-wide-laptop" x="34.5%" y="87%"/>
+<use href="#hn-wide-laptop" x="40.5%" y="87%"/>
+<use href="#hn-wide-ap" x="59.5%" y="87%"/>
+<use href="#hn-wide-laptop" x="65.5%" y="87%"/>
+<use href="#hn-wide-laptop" x="84.5%" y="87%"/>
+<use href="#hn-wide-laptop" x="90.5%" y="87%"/>
 </g></g>
 <g class="narrow"><g class="l">
-<line x1="10.0%" y1="50.0%" x2="10.0%" y2="38.08%"/>
-<line x1="90.0%" y1="50.0%" x2="90.0%" y2="38.08%"/>
-<line x1="10.0%" y1="50.0%" x2="10.0%" y2="61.92%"/>
-<line x1="90.0%" y1="50.0%" x2="90.0%" y2="61.92%"/>
-<line x1="10.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
-<line x1="10.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
-<line x1="90.0%" y1="38.08%" x2="10.0%" y2="24.67%"/>
-<line x1="90.0%" y1="38.08%" x2="90.0%" y2="24.67%"/>
-<line x1="10.0%" y1="38.08%" x2="90.0%" y2="38.08%"/>
-<line x1="10.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
-<line x1="90.0%" y1="24.67%" x2="50.0%" y2="13.94%"/>
-<line x1="50.0%" y1="13.94%" x2="16.86%" y2="5.0%"/>
-<line x1="50.0%" y1="13.94%" x2="83.14%" y2="5.0%"/>
-<line x1="10.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
-<line x1="10.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
-<line x1="90.0%" y1="61.92%" x2="10.0%" y2="75.33%"/>
-<line x1="90.0%" y1="61.92%" x2="90.0%" y2="75.33%"/>
-<line x1="10.0%" y1="61.92%" x2="90.0%" y2="61.92%"/>
-<line x1="10.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
-<line x1="90.0%" y1="75.33%" x2="50.0%" y2="86.06%"/>
-<line x1="50.0%" y1="86.06%" x2="16.86%" y2="95.0%"/>
-<line x1="50.0%" y1="86.06%" x2="83.14%" y2="95.0%"/>
+<line x1="50%" y1="15%" x2="50%" y2="23%"/>
+<line x1="50%" y1="23%" x2="74%" y2="23%"/>
+<line x1="50%" y1="23%" x2="50%" y2="31%"/>
+<line x1="50%" y1="31%" x2="24%" y2="40%"/>
+<line x1="50%" y1="31%" x2="76%" y2="40%"/>
+<line x1="24%" y1="40%" x2="14%" y2="50%"/>
+<line x1="24%" y1="40%" x2="34%" y2="50%"/>
+<line x1="76%" y1="40%" x2="66%" y2="50%"/>
+<line x1="76%" y1="40%" x2="86%" y2="50%"/>
 </g><g class="n">
-<use href="#hm-isp" x="10.0%" y="50.0%"/>
-<use href="#hm-isp" x="90.0%" y="50.0%"/>
-<use href="#hm-rtr" x="10.0%" y="38.08%"/>
-<use href="#hm-rtr" x="90.0%" y="38.08%"/>
-<use href="#hm-rtr" x="10.0%" y="24.67%"/>
-<use href="#hm-rtr" x="90.0%" y="24.67%"/>
-<use href="#hm-sw" x="50.0%" y="13.94%"/>
-<use href="#hm-host" x="16.86%" y="5.0%"/>
-<use href="#hm-host" x="83.14%" y="5.0%"/>
-<use href="#hm-rtr" x="10.0%" y="61.92%"/>
-<use href="#hm-rtr" x="90.0%" y="61.92%"/>
-<use href="#hm-rtr" x="10.0%" y="75.33%"/>
-<use href="#hm-rtr" x="90.0%" y="75.33%"/>
-<use href="#hm-sw" x="50.0%" y="86.06%"/>
-<use href="#hm-host" x="16.86%" y="95.0%"/>
-<use href="#hm-host" x="83.14%" y="95.0%"/>
+<use href="#hn-narrow-cloud" x="50%" y="15%"/>
+<use href="#hn-narrow-firewall" x="50%" y="23%"/>
+<use href="#hn-narrow-server" x="74%" y="23%"/>
+<use href="#hn-narrow-switch" x="50%" y="31%"/>
+<use href="#hn-narrow-switch" x="24%" y="40%"/>
+<use href="#hn-narrow-switch" x="76%" y="40%"/>
+<use href="#hn-narrow-server" x="14%" y="50%"/>
+<use href="#hn-narrow-laptop" x="34%" y="50%"/>
+<use href="#hn-narrow-ap" x="66%" y="50%"/>
+<use href="#hn-narrow-laptop" x="86%" y="50%"/>
 </g></g>
 </svg>
-<!-- hero-mesh:end -->
+<!-- hero-network:end -->
 <canvas class="hmesh-static"></canvas><canvas class="hmesh-live"></canvas>
 <span class="probe"><i class="c"></i><i class="b"></i></span>
     </div>
@@ -844,7 +844,8 @@ const set=l=>{if(l)r.dataset.theme='light';else delete r.dataset.theme;t.textCon
 set(r.dataset.theme==='light');
 b.addEventListener('click',()=>{const l=r.dataset.theme!=='light';set(l);try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}});})();
 </script>
-<script type="application/json" id="topology-data">{"_about":"netops-intent-lab topology (github.com/Oussema-Neffati/netops-intent-lab): nodes and links from intent/network.yml, faults from results/fault-ledger.md (only the ones tied to one link: 6, 7 and 8 are not). x,y: wide layout in 0-1 space (the CS-01 drawing is 1200x380); tall: phone layout (340x720). Single source for scripts/topology.py and the hero.","nodes":[{"id":"ISP1","kind":"isp","site":null,"x":0.5,"y":0.31579,"tall":{"x":0.29412,"y":0.5}},{"id":"ISP2","kind":"isp","site":null,"x":0.5,"y":0.71053,"tall":{"x":0.70588,"y":0.5}},{"id":"A-E1","kind":"edge","site":"A","x":0.37917,"y":0.31579,"tall":{"x":0.29412,"y":0.38889}},{"id":"A-E2","kind":"edge","site":"A","x":0.37917,"y":0.71053,"tall":{"x":0.70588,"y":0.38889}},{"id":"A-C1","kind":"core","site":"A","x":0.25417,"y":0.31579,"tall":{"x":0.29412,"y":0.26389}},{"id":"A-C2","kind":"core","site":"A","x":0.25417,"y":0.71053,"tall":{"x":0.70588,"y":0.26389}},{"id":"A-SW","kind":"sw","site":"A","x":0.14583,"y":0.51316,"tall":{"x":0.5,"y":0.16389}},{"id":"h-a1","kind":"host","site":"A","x":0.05167,"y":0.35526,"tall":{"x":0.32941,"y":0.08056}},{"id":"h-a2","kind":"host","site":"A","x":0.05167,"y":0.67105,"tall":{"x":0.67059,"y":0.08056}},{"id":"B-E1","kind":"edge","site":"B","x":0.62083,"y":0.31579,"tall":{"x":0.29412,"y":0.61111}},{"id":"B-E2","kind":"edge","site":"B","x":0.62083,"y":0.71053,"tall":{"x":0.70588,"y":0.61111}},{"id":"B-C1","kind":"core","site":"B","x":0.74583,"y":0.31579,"tall":{"x":0.29412,"y":0.73611}},{"id":"B-C2","kind":"core","site":"B","x":0.74583,"y":0.71053,"tall":{"x":0.70588,"y":0.73611}},{"id":"B-SW","kind":"sw","site":"B","x":0.85417,"y":0.51316,"tall":{"x":0.5,"y":0.83611}},{"id":"h-b1","kind":"host","site":"B","x":0.94833,"y":0.35526,"tall":{"x":0.32941,"y":0.91944}},{"id":"h-b2","kind":"host","site":"B","x":0.94833,"y":0.67105,"tall":{"x":0.67059,"y":0.91944}}],"links":[{"id":"W1","a":"ISP1","b":"A-E1","type":"wan"},{"id":"W2","a":"ISP2","b":"A-E2","type":"wan"},{"id":"W3","a":"ISP1","b":"B-E1","type":"wan"},{"id":"W4","a":"ISP2","b":"B-E2","type":"wan"},{"id":"A1","a":"A-E1","b":"A-C1","type":"ospf"},{"id":"A2","a":"A-E1","b":"A-C2","type":"ospf"},{"id":"A3","a":"A-E2","b":"A-C1","type":"ospf"},{"id":"A4","a":"A-E2","b":"A-C2","type":"ospf"},{"id":"A5","a":"A-E1","b":"A-E2","type":"ibgp"},{"id":"A-T1","a":"A-C1","b":"A-SW","type":"trunk"},{"id":"A-T2","a":"A-C2","b":"A-SW","type":"trunk"},{"id":"A-H1","a":"A-SW","b":"h-a1","type":"access"},{"id":"A-H2","a":"A-SW","b":"h-a2","type":"access"},{"id":"B1","a":"B-E1","b":"B-C1","type":"ospf"},{"id":"B2","a":"B-E1","b":"B-C2","type":"ospf"},{"id":"B3","a":"B-E2","b":"B-C1","type":"ospf"},{"id":"B4","a":"B-E2","b":"B-C2","type":"ospf"},{"id":"B5","a":"B-E1","b":"B-E2","type":"ibgp"},{"id":"B-T1","a":"B-C1","b":"B-SW","type":"trunk"},{"id":"B-T2","a":"B-C2","b":"B-SW","type":"trunk"},{"id":"B-H1","a":"B-SW","b":"h-b1","type":"access"},{"id":"B-H2","a":"B-SW","b":"h-b2","type":"access"}],"faults":[{"n":1,"link":"W1","short":"WAN link W1 shut down (ISP 1 to A-E1)","fault":"WAN link W1 shut down (isp1 eth1, towards a-edge1)","caught_by":["BGP session","BFD","BGP prefixes","path count (ECMP)"],"ping":"missed"},{"n":2,"link":"A1","short":"passive-interface on link A1 (A-E1 to A-C1)","fault":"passive-interface on a router-to-router link (a-edge1 eth2, link A1)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":3,"link":"A3","short":"MTU lowered to 1400 on link A3 (A-E2 to A-C1)","fault":"MTU lowered to 1400 on a-edge2 eth2 (link A3, a-core1 keeps its MTU)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":4,"link":"B1","short":"hello interval 5 s on link B1 (B-E1 to B-C1)","fault":"hello interval 5 s on b-edge1 eth2 (link B1, b-core1 keeps 10 s)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":5,"link":"B4","short":"B-C2 puts link B4 in area 1 (B-E2 keeps area 0)","fault":"b-core2 puts link B4 in area 1 (b-edge2 keeps area 0)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":9,"link":"A-T1","short":"A-C1 loses its trunk to A-SW: A-C2 must take over the gateway","fault":"a-core1 loses its trunk to a-sw1: a-core2 must take over the gateway","caught_by":["path count (ECMP)","VRRP role"],"ping":"missed"}]}</script>
+<script type="application/json" id="hero-network-data">{"_about":"Hero background: a generic three-tier enterprise network (cloud, firewall with a DMZ server, core, distribution and access switches, devices). It is not the lab: the netops-intent-lab drawing lives in topology.json. x and y are percentages of the hero box, so the network stretches with the screen while icons (w x h px, path data in a w x h box) and 1px lines keep their size. Links marked cross are the fainter distribution-to-far-access links. wide: 768px and up; narrow: phones, drawn at scale 0.8 inside an 844px-tall box. Read by scripts/hero-network.py (the still frame) and the hero script (the live canvas).","icons":{"cloud":{"w":58,"h":34,"d":"M12 32H46A10 10 0 0 0 48 12A14 14 0 0 0 22 7A11 11 0 0 0 9 15A9 9 0 0 0 12 32Z"},"firewall":{"w":44,"h":30,"d":"M3 1H41A2 2 0 0 1 43 3V27A2 2 0 0 1 41 29H3A2 2 0 0 1 1 27V3A2 2 0 0 1 3 1ZM1 10.3H43M1 19.6H43M15 1V10.3M29 1V10.3M22 10.3V19.6M15 19.6V29M29 19.6V29"},"switch":{"w":48,"h":22,"d":"M4 1H44A3 3 0 0 1 47 4V18A3 3 0 0 1 44 21H4A3 3 0 0 1 1 18V4A3 3 0 0 1 4 1ZM12 8H36M32 5L36 8L32 11M36 14H12M16 11L12 14L16 17"},"server":{"w":18,"h":26,"d":"M3 1H15A2 2 0 0 1 17 3V23A2 2 0 0 1 15 25H3A2 2 0 0 1 1 23V3A2 2 0 0 1 3 1ZM4 8H14M4 14H14"},"laptop":{"w":30,"h":20,"d":"M5.5 1H24.5A1.5 1.5 0 0 1 26 2.5V13.5A1.5 1.5 0 0 1 24.5 15H5.5A1.5 1.5 0 0 1 4 13.5V2.5A1.5 1.5 0 0 1 5.5 1ZM1 19H29"},"ap":{"w":26,"h":22,"d":"M10.5 18A2.5 2.5 0 1 0 15.5 18A2.5 2.5 0 1 0 10.5 18ZM7 12A8.5 8.5 0 0 1 19 12M2.5 7A14.5 14.5 0 0 1 23.5 7"}},"layouts":{"wide":{"scale":1,"packet":6,"nodes":[{"id":"cloud","kind":"cloud","x":50,"y":12},{"id":"fw","kind":"firewall","x":50,"y":21},{"id":"dmz","kind":"server","x":58,"y":21},{"id":"core1","kind":"switch","x":38,"y":31},{"id":"core2","kind":"switch","x":62,"y":31},{"id":"dist1","kind":"switch","x":22,"y":48},{"id":"dist2","kind":"switch","x":78,"y":48},{"id":"acc1","kind":"switch","x":12.5,"y":79},{"id":"acc2","kind":"switch","x":37.5,"y":79},{"id":"acc3","kind":"switch","x":62.5,"y":79},{"id":"acc4","kind":"switch","x":87.5,"y":79},{"id":"dev1a","kind":"server","x":9.5,"y":87},{"id":"dev1b","kind":"server","x":15.5,"y":87},{"id":"dev2a","kind":"laptop","x":34.5,"y":87},{"id":"dev2b","kind":"laptop","x":40.5,"y":87},{"id":"dev3a","kind":"ap","x":59.5,"y":87},{"id":"dev3b","kind":"laptop","x":65.5,"y":87},{"id":"dev4a","kind":"laptop","x":84.5,"y":87},{"id":"dev4b","kind":"laptop","x":90.5,"y":87}],"links":[{"a":"cloud","b":"fw"},{"a":"fw","b":"dmz"},{"a":"fw","b":"core1"},{"a":"fw","b":"core2"},{"a":"core1","b":"core2"},{"a":"core1","b":"dist1"},{"a":"core1","b":"dist2"},{"a":"core2","b":"dist1"},{"a":"core2","b":"dist2"},{"a":"dist1","b":"acc1"},{"a":"dist1","b":"acc2"},{"a":"dist1","b":"acc3","cross":true},{"a":"dist1","b":"acc4","cross":true},{"a":"dist2","b":"acc1","cross":true},{"a":"dist2","b":"acc2","cross":true},{"a":"dist2","b":"acc3"},{"a":"dist2","b":"acc4"},{"a":"acc1","b":"dev1a"},{"a":"acc1","b":"dev1b"},{"a":"acc2","b":"dev2a"},{"a":"acc2","b":"dev2b"},{"a":"acc3","b":"dev3a"},{"a":"acc3","b":"dev3b"},{"a":"acc4","b":"dev4a"},{"a":"acc4","b":"dev4b"}]},"narrow":{"scale":0.8,"packet":5,"nodes":[{"id":"cloud","kind":"cloud","x":50,"y":15},{"id":"fw","kind":"firewall","x":50,"y":23},{"id":"dmz","kind":"server","x":74,"y":23},{"id":"core","kind":"switch","x":50,"y":31},{"id":"acc1","kind":"switch","x":24,"y":40},{"id":"acc2","kind":"switch","x":76,"y":40},{"id":"dev1","kind":"server","x":14,"y":50},{"id":"dev2","kind":"laptop","x":34,"y":50},{"id":"dev3","kind":"ap","x":66,"y":50},{"id":"dev4","kind":"laptop","x":86,"y":50}],"links":[{"a":"cloud","b":"fw"},{"a":"fw","b":"dmz"},{"a":"fw","b":"core"},{"a":"core","b":"acc1"},{"a":"core","b":"acc2"},{"a":"acc1","b":"dev1"},{"a":"acc1","b":"dev2"},{"a":"acc2","b":"dev3"},{"a":"acc2","b":"dev4"}]}}}</script>
+<script type="application/json" id="topology-data">{"_about":"netops-intent-lab topology (github.com/Oussema-Neffati/netops-intent-lab): nodes and links from intent/network.yml, faults from results/fault-ledger.md (only the ones tied to one link: 6, 7 and 8 are not). x,y: wide layout in 0-1 space (the CS-01 drawing is 1200x380); tall: phone layout (340x720). Single source for scripts/topology.py and the CS-01 packets and faults (the hero background is hero-network.json).","nodes":[{"id":"ISP1","kind":"isp","site":null,"x":0.5,"y":0.31579,"tall":{"x":0.29412,"y":0.5}},{"id":"ISP2","kind":"isp","site":null,"x":0.5,"y":0.71053,"tall":{"x":0.70588,"y":0.5}},{"id":"A-E1","kind":"edge","site":"A","x":0.37917,"y":0.31579,"tall":{"x":0.29412,"y":0.38889}},{"id":"A-E2","kind":"edge","site":"A","x":0.37917,"y":0.71053,"tall":{"x":0.70588,"y":0.38889}},{"id":"A-C1","kind":"core","site":"A","x":0.25417,"y":0.31579,"tall":{"x":0.29412,"y":0.26389}},{"id":"A-C2","kind":"core","site":"A","x":0.25417,"y":0.71053,"tall":{"x":0.70588,"y":0.26389}},{"id":"A-SW","kind":"sw","site":"A","x":0.14583,"y":0.51316,"tall":{"x":0.5,"y":0.16389}},{"id":"h-a1","kind":"host","site":"A","x":0.05167,"y":0.35526,"tall":{"x":0.32941,"y":0.08056}},{"id":"h-a2","kind":"host","site":"A","x":0.05167,"y":0.67105,"tall":{"x":0.67059,"y":0.08056}},{"id":"B-E1","kind":"edge","site":"B","x":0.62083,"y":0.31579,"tall":{"x":0.29412,"y":0.61111}},{"id":"B-E2","kind":"edge","site":"B","x":0.62083,"y":0.71053,"tall":{"x":0.70588,"y":0.61111}},{"id":"B-C1","kind":"core","site":"B","x":0.74583,"y":0.31579,"tall":{"x":0.29412,"y":0.73611}},{"id":"B-C2","kind":"core","site":"B","x":0.74583,"y":0.71053,"tall":{"x":0.70588,"y":0.73611}},{"id":"B-SW","kind":"sw","site":"B","x":0.85417,"y":0.51316,"tall":{"x":0.5,"y":0.83611}},{"id":"h-b1","kind":"host","site":"B","x":0.94833,"y":0.35526,"tall":{"x":0.32941,"y":0.91944}},{"id":"h-b2","kind":"host","site":"B","x":0.94833,"y":0.67105,"tall":{"x":0.67059,"y":0.91944}}],"links":[{"id":"W1","a":"ISP1","b":"A-E1","type":"wan"},{"id":"W2","a":"ISP2","b":"A-E2","type":"wan"},{"id":"W3","a":"ISP1","b":"B-E1","type":"wan"},{"id":"W4","a":"ISP2","b":"B-E2","type":"wan"},{"id":"A1","a":"A-E1","b":"A-C1","type":"ospf"},{"id":"A2","a":"A-E1","b":"A-C2","type":"ospf"},{"id":"A3","a":"A-E2","b":"A-C1","type":"ospf"},{"id":"A4","a":"A-E2","b":"A-C2","type":"ospf"},{"id":"A5","a":"A-E1","b":"A-E2","type":"ibgp"},{"id":"A-T1","a":"A-C1","b":"A-SW","type":"trunk"},{"id":"A-T2","a":"A-C2","b":"A-SW","type":"trunk"},{"id":"A-H1","a":"A-SW","b":"h-a1","type":"access"},{"id":"A-H2","a":"A-SW","b":"h-a2","type":"access"},{"id":"B1","a":"B-E1","b":"B-C1","type":"ospf"},{"id":"B2","a":"B-E1","b":"B-C2","type":"ospf"},{"id":"B3","a":"B-E2","b":"B-C1","type":"ospf"},{"id":"B4","a":"B-E2","b":"B-C2","type":"ospf"},{"id":"B5","a":"B-E1","b":"B-E2","type":"ibgp"},{"id":"B-T1","a":"B-C1","b":"B-SW","type":"trunk"},{"id":"B-T2","a":"B-C2","b":"B-SW","type":"trunk"},{"id":"B-H1","a":"B-SW","b":"h-b1","type":"access"},{"id":"B-H2","a":"B-SW","b":"h-b2","type":"access"}],"faults":[{"n":1,"link":"W1","short":"WAN link W1 shut down (ISP 1 to A-E1)","fault":"WAN link W1 shut down (isp1 eth1, towards a-edge1)","caught_by":["BGP session","BFD","BGP prefixes","path count (ECMP)"],"ping":"missed"},{"n":2,"link":"A1","short":"passive-interface on link A1 (A-E1 to A-C1)","fault":"passive-interface on a router-to-router link (a-edge1 eth2, link A1)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":3,"link":"A3","short":"MTU lowered to 1400 on link A3 (A-E2 to A-C1)","fault":"MTU lowered to 1400 on a-edge2 eth2 (link A3, a-core1 keeps its MTU)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":4,"link":"B1","short":"hello interval 5 s on link B1 (B-E1 to B-C1)","fault":"hello interval 5 s on b-edge1 eth2 (link B1, b-core1 keeps 10 s)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":5,"link":"B4","short":"B-C2 puts link B4 in area 1 (B-E2 keeps area 0)","fault":"b-core2 puts link B4 in area 1 (b-edge2 keeps area 0)","caught_by":["OSPF adjacency","path count (ECMP)"],"ping":"missed"},{"n":9,"link":"A-T1","short":"A-C1 loses its trunk to A-SW: A-C2 must take over the gateway","fault":"a-core1 loses its trunk to a-sw1: a-core2 must take over the gateway","caught_by":["path count (ECMP)","VRRP role"],"ping":"missed"}]}</script>
 <script>
 /* Motion switch and stage. MO.on mirrors the .motion class on <html> (set before first
    paint from localStorage, or from prefers-reduced-motion when nothing is stored).
@@ -1073,14 +1074,14 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   }
 })();
 
-/* Hero background: the lab topology across the whole hero, faint, with packets moving on
-   its real links. Static layer (links and icons) drawn once; live layer redrawn per frame
+/* Hero background: a generic enterprise network (hero-network.json), faint, with packets moving
+   along its links. Static layer (links and icons) drawn once; live layer redrawn per frame
    (packets only). Plain canvas 2D, no shadowBlur. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const hero = $('.hero'), mesh = $('.hmesh');
   if (!mesh) return;
-  const data = JSON.parse($('#topology-data').textContent);
+  const data = JSON.parse($('#hero-network-data').textContent);
   const cvS = $('.hmesh-static'), cvL = $('.hmesh-live');
   const ctxS = cvS.getContext('2d'), ctxL = cvL.getContext('2d');
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -1088,95 +1089,80 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   const lowPower = !!((c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
   const DPR = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
   const FRAME = touch ? 1000 / 30 - 2 : 0;              // 30 fps cap on phones
-  const N = {}; data.nodes.forEach(n => N[n.id] = n);
-  const ROUTER = { isp: 1, edge: 1, core: 1 };
-  // Same icons and the same 0-1 placement as the SVG snapshot written by the build.
-  const ICON = {
-    arrows: new Path2D('M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5'),
-    sw: new Path2D('M-7 -2h14M7 2.5h-14'),
-    stand: new Path2D('M-4 8h8')
-  };
-  // placement per layout, written by scripts/topology.py: x0 x1 y0 y1 and a curve p for x
-  const BOXES = { wide: mesh.dataset.boxWide.split(' ').map(Number), narrow: mesh.dataset.boxNarrow.split(' ').map(Number) };
-  const wideMQ = matchMedia('(min-width: 900px)');
-  const at0 = (n, k) => k === 'narrow' ? n.tall : n;   // phones use the lab's tall layout
-  const span = k => { const q = data.nodes.map(n => at0(n, k)), xs = q.map(v => v.x), ys = q.map(v => v.y);
-                      return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]; };
-  const SPAN = { wide: span('wide'), narrow: span('narrow') };
+  const narrowMQ = matchMedia('(max-width: 767px)');
+  const ICON = {};
+  for (const [k, v] of Object.entries(data.icons)) ICON[k] = { w: v.w, h: v.h, path: new Path2D(v.d) };
+  const PAD = 3, LINE = .3, CROSS = .16, ICON_A = .4;    // the same values as the still frame's CSS
 
-  let W = 0, H = 0, P = {}, col = {}, mouse = null;
+  let W = 0, H = 0, lay = null, P = {}, Y = {}, adj = {}, leaves = [], col = {}, packets = [];
 
-  const mixCol = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v * k + b[i] * (1 - k))).join(',')})`;
   function readColors() {
     const pr = $('.probe', mesh), g = s => getComputedStyle($(s, pr)).color.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
-    const cs = getComputedStyle(document.documentElement), cy = g('.c'), bg = g('.b');
-    const iconK = +cs.getPropertyValue('--hm-icon');
-    col = { cyan: `rgb(${cy})`, bg: `rgb(${bg})`, line: mixCol(cy, bg, +cs.getPropertyValue('--hm-link')), icon: mixCol(cy, bg, iconK), cy, bgv: bg, iconK };
+    col = { cyan: `rgb(${g('.c')})`, bg: `rgb(${g('.b')})` };
   }
   function layout() {
-    const r = mesh.getBoundingClientRect();
+    const r = mesh.getBoundingClientRect(), k = narrowMQ.matches ? 'narrow' : 'wide';
     W = r.width; H = r.height;
-    const k = wideMQ.matches ? 'wide' : 'narrow', [X0, X1, Y0, Y1, p] = BOXES[k], [x0, x1, y0, y1] = SPAN[k];
-    data.nodes.forEach(n => { const q = at0(n, k);
-      P[n.id] = [(X0 + ((q.x - x0) / (x1 - x0)) ** p * (X1 - X0)) * W, (Y0 + (q.y - y0) / (y1 - y0) * (Y1 - Y0)) * H]; });
+    if (!lay || lay !== data.layouts[k]) {
+      lay = data.layouts[k]; adj = {}; Y = {};
+      lay.nodes.forEach(n => { adj[n.id] = []; Y[n.id] = n.y; });
+      lay.links.forEach(l => { adj[l.a].push(l.b); adj[l.b].push(l.a); });
+      leaves = lay.nodes.filter(n => adj[n.id].length === 1 && n.id !== 'dmz' && n.id !== 'cloud').map(n => n.id);
+      packets = Array.from({ length: touch || k === 'narrow' ? 8 : 14 }, () => newPacket(Math.random() * 4000));
+    }
+    P = {}; lay.nodes.forEach(n => { P[n.id] = [n.x / 100 * W, n.y / 100 * H]; });
     for (const cv of [cvS, cvL]) { cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); }
   }
-
-  function icon(ctx, n, stroke) {
-    const [x, y] = P[n.id];
-    ctx.save(); ctx.translate(x, y); ctx.lineWidth = 1.4; ctx.strokeStyle = stroke; ctx.fillStyle = col.bg;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (ROUTER[n.kind]) {
-      if (n.kind === 'isp') { ctx.lineWidth = .9; ctx.beginPath(); ctx.arc(0, 0, 12.5, 0, 7); ctx.stroke(); ctx.lineWidth = 1.4; }
-      ctx.beginPath(); ctx.arc(0, 0, 9, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1.2; ctx.stroke(ICON.arrows);
-    } else if (n.kind === 'sw') {
-      ctx.beginPath(); ctx.roundRect(-12, -7, 24, 14, 3); ctx.fill(); ctx.stroke(); ctx.lineWidth = 1.2; ctx.stroke(ICON.sw);
-    } else {
-      ctx.beginPath(); ctx.roundRect(-8, -6, 16, 11, 2); ctx.fill(); ctx.stroke(); ctx.stroke(ICON.stand);
-    }
-    ctx.restore();
-  }
   function drawStatic() {
-    ctxS.setTransform(DPR, 0, 0, DPR, 0, 0); ctxS.clearRect(0, 0, W, H);
-    ctxS.strokeStyle = col.line; ctxS.lineWidth = 1;
-    ctxS.beginPath();
-    data.links.forEach(l => { ctxS.moveTo(...P[l.a]); ctxS.lineTo(...P[l.b]); });
-    ctxS.stroke();
-    data.nodes.forEach(n => icon(ctxS, n, col.icon));
+    const x = ctxS;
+    x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, W, H);
+    x.strokeStyle = col.cyan; x.lineWidth = 1;
+    for (const cross of [false, true]) {
+      x.globalAlpha = cross ? CROSS : LINE; x.beginPath();
+      lay.links.forEach(l => { if (!!l.cross !== cross) return; x.moveTo(...P[l.a]); x.lineTo(...P[l.b]); });
+      x.stroke();
+    }
+    const s = lay.scale;
+    lay.nodes.forEach(n => {
+      const ic = ICON[n.kind], w = ic.w * s, h = ic.h * s, [cx, cy] = P[n.id];
+      x.globalAlpha = 1; x.fillStyle = col.bg; x.fillRect(cx - w / 2 - PAD, cy - h / 2 - PAD, w + 2 * PAD, h + 2 * PAD);
+      x.save(); x.translate(cx - w / 2, cy - h / 2); x.scale(s, s);
+      x.globalAlpha = ICON_A; x.lineWidth = 1.3 / s; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(ic.path);
+      x.restore();
+    });
+    x.globalAlpha = 1;
   }
 
-  /* packets: only on real links (host, switch, core, edge, ISP, edge, core, switch, host),
-     with a short pause at each router */
+  /* packets: along the links, from a device up through access, distribution and core to the
+     firewall and out to the cloud (or the DMZ server), or the same way down; linear, staggered */
   const pick = a => a[Math.floor(Math.random() * a.length)];
   function route() {
-    const [s, d] = pick([['A', 'B'], ['B', 'A']]), k = pick(['1', '2']);
-    return ['h-' + s.toLowerCase() + pick(['1', '2']), s + '-SW', s + '-' + pick(['C1', 'C2']), s + '-E' + k,
-            'ISP' + k, d + '-E' + k, d + '-' + pick(['C1', 'C2']), d + '-SW', 'h-' + d.toLowerCase() + pick(['1', '2'])];
+    const r = [pick(leaves)];
+    for (let cur = r[0]; cur !== 'cloud' && cur !== 'dmz';) {
+      if (cur === 'fw' && Math.random() < .3) { r.push('dmz'); break; }
+      const up = adj[cur].filter(m => Y[m] < Y[cur]);
+      if (!up.length) break;
+      cur = pick(up); r.push(cur);
+    }
+    return Math.random() < .5 ? r : r.reverse();
   }
-  const newPacket = wait => ({ r: route(), seg: 0, t: 0, wait, fresh: true, spd: 80 + Math.random() * 40 });
-  const packets = Array.from({ length: touch ? 6 : 9 }, () => newPacket(Math.random() * 3000));
+  const newPacket = wait => ({ r: route(), seg: 0, t: 0, wait, fresh: true, spd: 70 + Math.random() * 40 });
   function move(p, dt) {
     if (p.wait > 0) { p.wait -= dt; return; }
     p.fresh = false;
     const a = P[p.r[p.seg]], b = P[p.r[p.seg + 1]];
     p.t += p.spd * dt / 1000 / Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
-    if (p.t >= 1) {
-      p.seg++; p.t = 0;
-      if (p.seg >= p.r.length - 1) { Object.assign(p, newPacket(200 + Math.random() * 900)); return; }
-      if (ROUTER[N[p.r[p.seg]].kind]) p.wait = 160 + Math.random() * 140;
-    }
+    if (p.t >= 1) { p.seg++; p.t = 0; if (p.seg >= p.r.length - 1) Object.assign(p, newPacket(300 + Math.random() * 1500)); }
   }
-  const at = p => { const a = P[p.r[p.seg]], b = P[p.r[p.seg + 1]]; return [a[0] + (b[0] - a[0]) * p.t, a[1] + (b[1] - a[1]) * p.t]; };
-
   function render() {
     ctxL.setTransform(1, 0, 0, 1, 0, 0); ctxL.clearRect(0, 0, cvL.width, cvL.height);
-    ctxL.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (mouse) data.nodes.forEach(n => {          // nearby nodes brighten slightly; nodes never move
-      const d = Math.hypot(P[n.id][0] - mouse[0], P[n.id][1] - mouse[1]);
-      if (d < 150) icon(ctxL, n, mixCol(col.cy, col.bgv, Math.min(1, col.iconK + .35 * (1 - d / 150))));
+    ctxL.setTransform(DPR, 0, 0, DPR, 0, 0); ctxL.fillStyle = col.cyan;
+    const rad = lay.packet / 2;
+    packets.forEach(p => {
+      if (p.fresh || p.r.length < 2) return;
+      const a = P[p.r[p.seg]], b = P[p.r[p.seg + 1]];
+      ctxL.beginPath(); ctxL.arc(a[0] + (b[0] - a[0]) * p.t, a[1] + (b[1] - a[1]) * p.t, rad, 0, 7); ctxL.fill();
     });
-    ctxL.fillStyle = col.cyan;
-    packets.forEach(p => { if (p.fresh) return; const q = at(p); ctxL.beginPath(); ctxL.arc(q[0], q[1], touch ? 2.5 : 3, 0, 7); ctxL.fill(); });
   }
 
   let raf = 0, lastT = 0, running = false, ready = false;
@@ -1192,19 +1178,16 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   item.off = lowPower;
 
   function golive() { mesh.classList.toggle('live', MO.on && !lowPower); }
+  function redraw() { if (!ready) return; layout(); drawStatic(); render(); }
   function boot() { readColors(); layout(); drawStatic(); render(); ready = true; golive(); Stage.decide(); }
-  // The static SVG shows first; the canvas fades in once the page has loaded.
+  // The still frame shows first; the canvas fades in once the page has loaded.
   if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
 
   document.addEventListener('motionchange', () => { if (ready) golive(); });
   new MutationObserver(() => { if (!ready) return; readColors(); drawStatic(); render(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   let rz = 0;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!ready) return; layout(); drawStatic(); render(); }, 150); });
-  if (!touch) {
-    hero.addEventListener('pointermove', e => { const r = mesh.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; }, { passive: true });
-    hero.addEventListener('pointerleave', () => { mouse = null; if (!running) render(); });
-  }
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redraw, 150); });
 })();
 </script>
 </body>

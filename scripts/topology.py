@@ -4,17 +4,16 @@
     python3 scripts/topology.py           print both SVGs (wide and tall)
     python3 scripts/topology.py --write   replace them in index.html, between
                                           <!-- topology:start --> and <!-- topology:end -->,
-                                          the hero background between <!-- hero-mesh:start/end -->,
                                           and refresh the page's topology-data copy of topology.json
 
 Nodes, links and their 0-1 positions come from topology.json (the single source for this
-drawing and the hero). They are the lab's real ones (github.com/Oussema-Neffati/netops-intent-lab):
+drawing and its packets and faults). The hero background is a different, generic network:
+see hero-network.json and scripts/hero-network.py. They are the lab's real ones (github.com/Oussema-Neffati/netops-intent-lab):
 2 ISPs, and per site 2 edge routers (iBGP), 2 core routers (VRRP), OSPF between them,
 1 access switch and 2 hosts: 16 nodes. Colours come from the page's CSS (currentColor).
 Standard library only.
 """
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -123,43 +122,6 @@ def svg(layout, cls, label):
     o.append('</g></svg>')
     return "\n".join(o)
 
-# Hero background: the same nodes and links, faint, across the whole hero.
-# HERO_BOX gives, per layout, where the drawing sits in the hero (x0, x1, y0, y1 as 0-1
-# fractions) and a curve p for x (1 = linear). The wide layout frames the whole hero:
-# routers in a row along the top and bottom, hosts in the four corners. Phones use the
-# lab's tall layout over the full hero height. The page's canvas reads the same values
-# from data-box-*, so still and live frames match.
-HERO_BOX = {"wide": (0.075, 0.955, 0.17, 0.86, 1.0), "narrow": (0.1, 0.9, 0.05, 0.95, 1.0)}
-ARROWS = "M-5 -2.5h10M3 -5l2 2.5-2 2.5M5 2.5h-10M-3 0l-2 2.5 2 2.5"
-
-def hero_positions(layout):
-    q = {n["id"]: (n["tall"] if layout == "narrow" else n) for n in DATA["nodes"]}
-    xs = [v["x"] for v in q.values()]; ys = [v["y"] for v in q.values()]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); X0, X1, Y0, Y1, p = HERO_BOX[layout]
-    return {i: (round((X0 + ((v["x"] - x0) / (x1 - x0)) ** p * (X1 - X0)) * 100, 2),
-                round((Y0 + (v["y"] - y0) / (y1 - y0) * (Y1 - Y0)) * 100, 2)) for i, v in q.items()}
-
-def hero_mesh():
-    bg, no = 'style="fill:var(--bg)"', 'style="fill:none"'
-    o = ['<svg class="snap" focusable="false"><defs>',
-         f'<g id="hm-rtr"><circle r="9" {bg}/><path d="{ARROWS}" stroke-width="1.2" {no}/></g>',
-         f'<g id="hm-isp"><circle r="12.5" stroke-width=".9" {no}/><circle r="9" {bg}/><path d="{ARROWS}" stroke-width="1.2" {no}/></g>',
-         f'<g id="hm-sw"><rect x="-12" y="-7" width="24" height="14" rx="3" {bg}/><path d="M-7 -2h14M7 2.5h-14" stroke-width="1.2" {no}/></g>',
-         f'<g id="hm-host"><rect x="-8" y="-6" width="16" height="11" rx="2" {bg}/><path d="M-4 8h8" {no}/></g>',
-         '</defs>']
-    for layout in HERO_BOX:
-        P = hero_positions(layout)
-        o.append(f'<g class="{layout}"><g class="l">')
-        for a, b, _ in LINKS:
-            o.append(f'<line x1="{P[a][0]}%" y1="{P[a][1]}%" x2="{P[b][0]}%" y2="{P[b][1]}%"/>')
-        o.append('</g><g class="n">')
-        for n in DATA["nodes"]:
-            ic = {"edge": "rtr", "core": "rtr"}.get(n["kind"], n["kind"])
-            o.append(f'<use href="#hm-{ic}" x="{P[n["id"]][0]}%" y="{P[n["id"]][1]}%"/>')
-        o.append('</g></g>')
-    o.append('</svg>')
-    return "\n".join(o)
-
 LABEL = ("netops-intent-lab topology, 16 nodes: two internet providers, ISP 1 and ISP 2, each connected to both sites. "
          "Site A (AS 65001) and site B (AS 65002) each have two edge routers peering over iBGP, two core routers sharing a VRRP gateway over the access switch, "
          "OSPF between edge and core routers, and an access switch carrying VLANs to two hosts.")
@@ -175,24 +137,14 @@ def main():
         sys.exit("index.html needs exactly one topology:start and one topology:end marker")
     i, j = s.index(a) + len(a), s.index(b)
     s = s[:i] + "\n" + out + "\n" + s[j:]
-    a, b = "<!-- hero-mesh:start -->", "<!-- hero-mesh:end -->"
-    if s.count(a) != 1 or s.count(b) != 1:
-        sys.exit("index.html needs exactly one hero-mesh:start and one hero-mesh:end marker")
-    i, j = s.index(a) + len(a), s.index(b)
-    s = s[:i] + "\n" + hero_mesh() + "\n" + s[j:]
-    for layout, box in HERO_BOX.items():
-        attr = f'data-box-{layout}="' + " ".join(str(v) for v in box) + '"'
-        s, n = re.subn(rf'(<div class="hmesh"[^>]*?) data-box-{layout}="[^"]*"', r"\1 " + attr, s)
-        if n != 1:
-            sys.exit(f"index.html needs one hmesh div with a data-box-{layout} attribute")
-    # the page's motion layer reads the same data (packets on real links, real faults)
+    # the CS-01 motion layer reads the same data (packets on real links, real faults)
     tag = '<script type="application/json" id="topology-data">'
     if s.count(tag) != 1:
         sys.exit("index.html needs exactly one topology-data script")
     k = s.index(tag) + len(tag)
     s = s[:k] + json.dumps(DATA, separators=(",", ":")) + s[s.index("</script>", k):]
     page.write_text(s, encoding="utf-8")
-    print("topology, hero mesh and topology-data written to index.html")
+    print("topology and topology-data written to index.html")
 
 
 if __name__ == "__main__":
