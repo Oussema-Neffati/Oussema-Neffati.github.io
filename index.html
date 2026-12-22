@@ -145,8 +145,11 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .clist a span{color:var(--muted);font-weight:500;overflow-wrap:anywhere;text-align:right}
 .clist .loc{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;padding:10px 0;font-weight:800}
 .clist .loc span{color:var(--muted);font-weight:500;text-align:right}
-footer{padding:24px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+/* The footer row is as tall as the corner counter block and sits as far from the bottom, so at the end
+   of the page its text shares the counter's centre line. */
+:root{--vc-bottom:22px;--vc-h:calc(15px * 1.3 + 11px * 1.3)}
+footer{padding:24px 0 var(--vc-bottom);color:var(--muted);font-size:14px;line-height:1.5;border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;min-height:var(--vc-h)}
 footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
 
 @media (max-width:980px){
@@ -252,7 +255,7 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
 .vc b{font-weight:inherit}
 .vc .lb{display:none}
 @media (min-width:1440px){
-  .vc{position:fixed;right:28px;bottom:22px;z-index:10;text-align:right}
+  .vc{position:fixed;right:28px;bottom:var(--vc-bottom);z-index:10;text-align:right}
   .vc b{display:block;font-size:15px;line-height:1.3}
   .vc .lb{display:block;font-size:11px;line-height:1.3;color:var(--muted)}
 }
