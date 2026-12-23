@@ -271,31 +271,35 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
   .vc .lb{display:block;font-size:11px;line-height:1.3;color:var(--muted)}
 }
 
-/* Scroll rail (wide screens): a thin dim track down the whole left edge of the window, above the top
-   bar so nothing covers it, with a 3px accent fill and a 14px accent dot on the same centre line. The
-   dot's centre is scroll progress x window height: at the top of the page only its lower half shows,
-   at the end only its upper half (the window edge clips it). The fill runs from the top edge to the
-   dot's centre. A soft bloom on the dot and a faint one along the fill, very subtle in light. Works
-   with motion off too: positions only, never eased. */
+/* Scroll rail (wide screens and phones): a thin dim track down the whole left edge of the window,
+   above the top bar so nothing covers it, and an accent dot on its centre line. The dot's centre is
+   scroll progress x window height, rounded to whole pixels: at the top of the page only its lower
+   half shows, at the end only its upper half (the window edge clips it). The track paints its own
+   accent fill down to the dot's centre (one element, a hard-stop gradient at --ry), so fill and track
+   can never drift apart; the dot sits at left:50% with one translate3d, on even sizes so its centre
+   lands on a whole pixel (iOS snaps separate layers differently). Desktop adds a faint bloom along
+   the fill as a purely decorative layer; phones have none. Works with motion off: positions only. */
 :root{--rail-track:light-dark(#d0d9dc,#1f2a2e);
   --rail-bloom:0 0 22px color-mix(in srgb,var(--cyan) 14%,transparent);
-  --rail-fill-bloom:0 0 10px color-mix(in srgb,var(--cyan) 10%,transparent)}
+  --rail-fill-bloom:0 0 10px color-mix(in srgb,var(--cyan) 10%,transparent);
+  --rail-bloom-sm:0 0 12px color-mix(in srgb,var(--cyan) 10%,transparent)}
 :root[data-theme="dark"]{--rail-bloom:0 0 22px color-mix(in srgb,var(--cyan) 30%,transparent);
-  --rail-fill-bloom:0 0 10px color-mix(in srgb,var(--cyan) 25%,transparent)}
+  --rail-fill-bloom:0 0 10px color-mix(in srgb,var(--cyan) 25%,transparent);
+  --rail-bloom-sm:0 0 14px color-mix(in srgb,var(--cyan) 22%,transparent)}
 .rail{display:none}
 @media (max-width:767px),(min-width:1320px){
-  .rail{display:block;position:fixed;left:23px;top:0;bottom:0;width:2px;background:var(--rail-track);z-index:31;pointer-events:none;overflow-y:clip}
-  .rail .fill{position:absolute;left:-.5px;top:0;width:3px;height:100%;background:var(--cyan);box-shadow:var(--rail-fill-bloom);transform:translateY(-100%);will-change:transform}
-  .rail .dot{position:absolute;left:-6px;top:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--cyan);box-shadow:var(--rail-bloom);will-change:transform}
+  .rail{--ry:0px;display:block;position:fixed;left:23px;top:0;bottom:0;width:2px;z-index:31;pointer-events:none;overflow-y:clip;
+    background:linear-gradient(to bottom,var(--cyan) 0 var(--ry),var(--rail-track) var(--ry) 100%)}
+  .rail .dot{position:absolute;left:50%;top:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--cyan);box-shadow:var(--rail-bloom);transform:translate3d(-50%,0,0)}
 }
-/* Phones: a slimmer rail on the same rules, centred 10px from the left edge, with a softer bloom;
-   page content keeps a 30px left gutter, at least 14px clear of it. */
-:root{--rail-bloom-sm:0 0 12px color-mix(in srgb,var(--cyan) 10%,transparent);--rail-fill-bloom-sm:0 0 6px color-mix(in srgb,var(--cyan) 8%,transparent)}
-:root[data-theme="dark"]{--rail-bloom-sm:0 0 14px color-mix(in srgb,var(--cyan) 22%,transparent);--rail-fill-bloom-sm:0 0 6px color-mix(in srgb,var(--cyan) 18%,transparent)}
+@media (min-width:1320px){
+  .rail::before{content:"";position:absolute;left:0;top:0;width:100%;height:var(--ry);box-shadow:var(--rail-fill-bloom)}
+}
+/* Phones: a slimmer rail on the same rules, centred 10px from the left edge, with a softer bloom on
+   the dot and none on the fill; page content keeps a 30px left gutter, at least 14px clear of it. */
 @media (max-width:767px){
   .rail{left:9px}
-  .rail .fill{left:0;width:2px;box-shadow:var(--rail-fill-bloom-sm)}
-  .rail .dot{left:-4px;width:10px;height:10px;margin-top:-5px;box-shadow:var(--rail-bloom-sm)}
+  .rail .dot{width:10px;height:10px;margin-top:-5px;box-shadow:var(--rail-bloom-sm)}
 }
 
 /* Case studies stack as you scroll (wide screens) */
@@ -938,7 +942,7 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 </main>
-<div class="rail" aria-hidden="true"><span class="fill"></span><span class="dot"></span></div>
+<div class="rail" aria-hidden="true"><span class="dot"></span></div>
 
 <footer><div class="wrap"><p>Built and maintained by Oussema Neffati. Last updated December 2026.</p><p class="fin">0% packet loss</p></div></footer>
 <script>
@@ -1055,7 +1059,7 @@ document.addEventListener('visibilitychange', () => Stage.decide());
 
   function init() {
     /* ---------- Scroll: delivery counter and rail ---------- */
-    const vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot'), fill = $('.rail .fill');
+    const vcN = $('.vc b'), rail = $('.rail'), dot = $('.rail .dot');
     let geo = null, last = -1, ticking = false;
     const measure = () => {
       geo = { max: Math.max(1, root.scrollHeight - innerHeight), railH: rail ? rail.getBoundingClientRect().height : 0 };
@@ -1067,9 +1071,9 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       if (pct !== last) { last = pct; vcN.textContent = pct + '%'; }
       if (dot && geo.railH) {
         // the dot's centre is progress x window height: half hidden at either end
-        const ry = p * geo.railH;
-        dot.style.transform = `translateY(${ry.toFixed(1)}px)`;
-        fill.style.transform = `translateY(${(ry - geo.railH).toFixed(1)}px)`;   // slides, so its glow never stretches
+        const ry = Math.round(p * geo.railH);   // whole pixels: the fill's end and the dot's centre match exactly
+        rail.style.setProperty('--ry', ry + 'px');
+        dot.style.transform = `translate3d(-50%,${ry}px,0)`;
       }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
