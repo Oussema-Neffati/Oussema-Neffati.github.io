@@ -1120,18 +1120,20 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       measure(); onScroll();
     });
 
-    /* ---------- Phone case stack: a card sticks only if it fits whole under its offset ---------- */
+    /* ---------- Phone case stack: the cards stack only if every one fits whole under its offset ---------- */
     {
       const cards = $$('.cases .case'), phone = matchMedia('(max-width:767px)');
       const fit = () => {
         cards.forEach(c => c.classList.remove('free'));
         if (!phone.matches || !root.classList.contains('motion')) return;
         const headH = $('.top').getBoundingClientRect().height;
-        cards.forEach(c => {
+        // all or nothing: if any card is taller than (viewport - header - its sticky offset - 16px),
+        // no card sticks on this screen, so the scroll stays clean
+        const tooTall = cards.some(c => {
           const top = parseFloat(getComputedStyle(c).top) || 0;   // 88px + i x 36px
-          // viewport - header - its sticky offset below the header - 16px
-          if (c.offsetHeight > innerHeight - headH - (top - headH) - 16) c.classList.add('free');
+          return c.offsetHeight > innerHeight - headH - (top - headH) - 16;
         });
+        if (tooTall) cards.forEach(c => c.classList.add('free'));
       };
       let ft;
       const later = () => { clearTimeout(ft); ft = setTimeout(fit, 100); };
