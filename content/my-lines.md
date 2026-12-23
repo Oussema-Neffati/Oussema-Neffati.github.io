@@ -26,7 +26,7 @@ Practise the full CCNA scope on one realistic network, then break it on purpose.
 Know what an attack looks like on the wire before choosing a defence.
 
 ## lieutenant
-Structured problem-solving, clear documentation and staying calm when something breaks.
+Structured problem-solving and clear documentation.
 
 ## contact
 I'm looking for a 6-month PFE from January 2027, in network infrastructure, automation, monitoring or network security. If you have a subject in that area, send me a packet.
