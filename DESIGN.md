@@ -308,7 +308,7 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 - **Fault red** (#ff6b6b dark, #c62828 light): only for an injected fault in the CS-01 drawing (the broken link, its marker and the word "injected" in the fault log). Nowhere else.
 
 ### Named rules
-**The One Accent Rule.** Cyan is the only accent. Fault red is a status colour, limited to the CS-01 fault story. No gradients as decoration, and no glow except the rail's fill and dot.
+**The One Accent Rule.** Cyan is the only accent. Fault red is a status colour, limited to the CS-01 fault story. No gradients as decoration, and no glow except the halo around the rail's dot.
 
 **The Number Rule.** In an outcome line, only the measured numbers (9/9, 1/9, 4, 6, 9, 8, 3) are cyan; the words stay ink. In the topology caption, 9/9 is cyan and 1/9 is muted.
 
@@ -361,7 +361,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 ## Elevation & Depth
 
-Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with two exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's soft bloom: one wide accent shadow on the dot (22px at 30% in dark) and, on desktop only, a faint one along the fill (10px at 25%, a decorative layer of its own); in light both are kept very subtle (14% and 10%). No hard ring.
+Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with two exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's halo: a soft radial glow around the dot, painted by the rail strip itself (cyan at 35% in dark, 25% in light, fading out over 18px, 12px on phones). No glow along the fill, no hard ring.
 
 ## Shapes
 
@@ -395,7 +395,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links; from 768 to 899px, next to the menu button, it reads "74% delivered" with the word at 11px, muted. Below 768px the top bar keeps only "ON" and the menu button, and the counter is a fixed chip in the bottom-right corner (12px from the right and the bottom): the number 13px, "delivered" 10px under it, 4px by 8px padding, 8px radius, on the page colour at 85% so it never sits directly on text. It is `aria-hidden`. It stays without motion: the number still updates.
 
-**Rail.** On screens at least 1320px wide, centred 24px from the left, above the top bar so nothing covers it: a 2px track from the very top edge of the window to the very bottom that paints its own colours, cyan from the top edge down to the dot's centre and dim below (#1f2a2e dark, #d0d9dc light), with a hard-stop gradient at `--ry`; and a 14px solid cyan dot whose centre is scroll progress × window height, rounded to whole pixels (`--ry`). Built so they cannot drift apart on iOS, which snaps separate composited layers to device pixels differently: no separate fill element, the dot at `left:50%` with one `translate3d(-50%, Ypx, 0)`, even sizes so centres land on whole pixels, no `will-change`. At the top of the page only the dot's lower half shows and at the end only its upper half (the window edge clips it). The dot has a soft bloom, and on desktop a faint bloom runs along the fill as a separate decorative layer (`::before`, see Elevation). No section markers. Phones (below 768px) get a slimmer version on the same rules: centred 10px from the left edge, the same 2px track, a 10px dot with a softer bloom (14px at 22% in dark, 10% in light) and no bloom on the fill. Phone content, the top bar and the hero text keep a 30px left gutter (at least 14px clear of the dot); the portrait shifts 3px left so it stays centred on the page. 768 to 1319px has no rail. `aria-hidden`. It stays without motion: the fill and the dot jump to the scroll position (they never ease).
+**Rail.** On phones (below 768px) and screens at least 1320px wide; 768 to 1319px has none. One fixed strip with no children and no transforms, above the top bar so nothing covers it, so nothing can be snapped to a different device pixel (iOS did that to separate layers): 48px wide centred 24px from the left on desktop, 32px wide from −6px (centred 10px from the left) on phones, `pointer-events: none`. From the strip's centre it paints four backgrounds, top to bottom: the dot, a hard-edged solid cyan circle at (50%, `--ry`), radius 7px (5px on phones); its soft halo at the same point, cyan at 35% in dark and 25% in light at the dot's edge, fading out over 18px (12px on phones), a halo, not a ring; the 2px cyan fill from the top edge to `--ry`; and the 2px dim track over the full height (#1f2a2e dark, #d0d9dc light). `--ry` is the dot's centre, scroll progress × window height in whole pixels, and the only thing the script sets: at the top of the page only the dot's lower half shows, at the end only its upper half. No section markers. Phone content, the top bar and the hero text keep a 30px left gutter (at least 14px clear of the dot); the portrait shifts 3px left so it stays centred on the page. `aria-hidden`. It stays without motion: the dot and the fill jump to the scroll position (they never ease).
 
 **Ticker.** 70 s per loop, linear; pauses on hover, on keyboard focus and with its Pause button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
@@ -444,7 +444,7 @@ A Notes section is planned but hidden until Oussema writes the posts. No placeho
 - **Don't** add badge images or logo walls for certifications.
 - **Don't** add skill percentages, bars, levels or self-ratings, or present tools as projects.
 - **Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.
-- **Don't** add shadows, glows or a second accent colour (the rail's soft bloom is the one exception); fault red stays in the CS-01 fault story.
+- **Don't** add shadows, glows or a second accent colour (the rail dot's halo is the one exception); fault red stays in the CS-01 fault story.
 - **Don't** put the fault story, or any red, in the hero.
 - **Don't** add motion beyond the list above, or a second marquee.
 - **Don't** put the portrait back in a card or frame.
