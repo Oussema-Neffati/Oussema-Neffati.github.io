@@ -182,7 +182,6 @@ footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
 .motion .tl>li:hover,.motion .tl>li:has(:focus-visible){transform:translateX(6px)}
 .chips li:hover{color:var(--cyan);border-color:var(--cyan)}
 .motion .chips li:hover{transform:translateY(-2px)}
-.cases .case:hover,.cases .case:has(:focus-visible){border-color:color-mix(in srgb,var(--cyan) 55%,var(--rule))}
 .cl li:hover,.cl li:has(:focus-visible){background:color-mix(in srgb,var(--cyan) 8%,transparent)}
 main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:focus-visible{color:var(--cyan);text-decoration-thickness:2px}
 .links a:hover,.links a:focus-visible,.clist a:hover,.clist a:focus-visible{color:var(--cyan)}
@@ -293,23 +292,6 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
   .rail{left:-6px;width:32px;--rd:5px;--rg:12px}
 }
 
-/* Case studies stack as you scroll (wide screens) */
-@media (min-width:1100px){
-  .motion .cases{display:flex;flex-direction:column;gap:24px;padding-bottom:24px}
-  .motion .case{position:sticky;top:calc(92px + var(--i) * 16px);background:var(--raised);border:1px solid var(--rule);border-radius:16px;padding:30px 34px}
-  .motion .case:last-child{border-bottom:1px solid var(--rule)}
-  .motion .case .limit{border:0;padding:0}
-}
-/* Phones: the same stack, in 36px steps so each earlier card's ID and date line stays visible above
-   the next. A card too tall to show whole under its sticky offset scrolls normally instead
-   (class "free", set by the script), so its result line and link are read before anything covers it. */
-@media (max-width:767px){
-  .motion .cases{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
-  .motion .case{position:sticky;top:calc(88px + var(--i) * 36px);background:var(--raised);border:1px solid var(--rule);border-radius:16px;padding:9px 18px 22px}
-  .motion .case:last-child{border-bottom:1px solid var(--rule)}
-  .motion .case .limit{border:0;padding:0}
-  .motion .case.free{position:relative;top:auto}
-}
 
 @media (max-width:767px){
 }
@@ -764,7 +746,7 @@ html{scroll-padding-top:88px}
       <h2 class="sh" id="cs-title" data-line="cs-heading">Five projects, each with a measured result.</h2>
       <p class="lede">Each one: the problem, what I did and what it showed. CS-01 is the one to read if you only have a minute.</p>
       <ol class="cases">
-        <li class="case lead" style="--i:0">
+        <li class="case lead">
           <div class="meta"><span class="id">CS-01</span><span>Oct–Nov 2026</span></div>
           <div>
             <h3>netops-intent-lab: a two-site network as code</h3>
@@ -777,7 +759,7 @@ html{scroll-padding-top:88px}
             <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab" target="_blank" rel="noopener noreferrer">netops-intent-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
-        <li class="case" style="--i:1">
+        <li class="case">
           <div class="meta"><span class="id">CS-02</span><span>May 2026</span></div>
           <div>
             <h3>SOC incident response environment</h3>
@@ -788,7 +770,7 @@ html{scroll-padding-top:88px}
             <p class="result"><span aria-hidden="true">→ </span><span class="n">4</span> network zones, <span class="n">6</span> security platforms integrated.</p>
           </div>
         </li>
-        <li class="case" style="--i:2">
+        <li class="case">
           <div class="meta"><span class="id">CS-03</span><span>Nov 2026</span></div>
           <div>
             <h3>DevSecOps CI/CD pipeline</h3>
@@ -800,7 +782,7 @@ html{scroll-padding-top:88px}
             <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management" target="_blank" rel="noopener noreferrer">devsecops-student-management on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
-        <li class="case" style="--i:3">
+        <li class="case">
           <div class="meta"><span class="id">CS-04</span><span>Sept 2026</span></div>
           <div>
             <h3>CCNA master lab: two-office enterprise</h3>
@@ -812,7 +794,7 @@ html{scroll-padding-top:88px}
             <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab" target="_blank" rel="noopener noreferrer">ccna-master-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
-        <li class="case" style="--i:4">
+        <li class="case">
           <div class="meta"><span class="id">CS-05</span><span>Nov 2025</span></div>
           <div>
             <h3>network-security-lab: three layer 2 and 3 attacks</h3>
@@ -1097,29 +1079,6 @@ document.addEventListener('visibilitychange', () => Stage.decide());
       measure(); onScroll();
     });
 
-    /* ---------- Phone case stack: the cards stack only if every one fits whole under its offset ---------- */
-    {
-      const cards = $$('.cases .case'), phone = matchMedia('(max-width:767px)');
-      const fit = () => {
-        cards.forEach(c => c.classList.remove('free'));
-        if (!phone.matches || !root.classList.contains('motion')) return;
-        const headH = $('.top').getBoundingClientRect().height;
-        // all or nothing: if any card is taller than (viewport - header - its sticky offset - 16px),
-        // no card sticks on this screen, so the scroll stays clean
-        const tooTall = cards.some(c => {
-          const top = parseFloat(getComputedStyle(c).top) || 0;   // 88px + i x 36px
-          return c.offsetHeight > innerHeight - headH - (top - headH) - 16;
-        });
-        if (tooTall) cards.forEach(c => c.classList.add('free'));
-      };
-      let ft;
-      const later = () => { clearTimeout(ft); ft = setTimeout(fit, 100); };
-      addEventListener('resize', later);
-      document.addEventListener('motionchange', fit);
-      if (window.ResizeObserver) { const ro = new ResizeObserver(later); cards.forEach(c => ro.observe(c)); }
-      document.fonts && document.fonts.ready.then(fit);
-      fit();
-    }
 
     /* ---------- CS-01 topology: packets and injected faults ---------- */
     const data = JSON.parse($('#topology-data').textContent);
