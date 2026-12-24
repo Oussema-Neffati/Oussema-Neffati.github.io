@@ -351,7 +351,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 
-**Case studies.** A plain list, no stacking: one row per case with even spacing (40px above and below, 1px rules between). Each row starts with its cover (16:9, 14px radius, 1px rule border, raised background), then the ID and date on one line, the title, a row of the tools' official logos (Simple Icons, 18px, muted, names hidden for screen readers; tools without an official icon are left out), "Problem." and "What I did.", the outcome, the Known limit (CS-01) and the repository link. From 980px the cover sits in a left column (5:7 with the text); below that it is on top.
+**Case studies.** A plain list, no stacking: one row per case with even spacing (40px above and below, 1px rules between). Each row starts with its cover (16:9, 16px radius, 1px rule border, raised background), then the ID and date on one line, the title, a row of the tools' official logos (Simple Icons, 18px, muted, names hidden for screen readers; tools without an official icon are left out), "Problem." and "What I did.", the outcome, the Known limit (CS-01) and the repository link. From 980px the cover sits in a left column (5:7 with the text); below that it is on top.
 
 **Experience.** Rows up to 760px wide. **Skills:** three rows, each a 260px label column and a group of chips (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
 
