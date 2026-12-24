@@ -176,7 +176,7 @@ footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
 }
 /* Hover and keyboard focus share one state. Colour changes always; the small movements (rows
    slide, chips and buttons lift) only with motion on. About 0.2s ease. */
-.tl>li,.chips li,.case,.cl li,.btn,.tbtn,.home,.links a,.clist a,.tk-btn{transition:transform .2s ease,color .2s ease,border-color .2s ease,background-color .2s ease}
+.tl>li,.chips li,.case,.cl li,.btn,.tbtn,.home,.links a,.clist a{transition:transform .2s ease,color .2s ease,border-color .2s ease,background-color .2s ease}
 .motion .tl>li:hover,.motion .tl>li:has(:focus-visible){transform:translateX(6px)}
 .chips li:hover{color:var(--cyan);border-color:var(--cyan)}
 .motion .chips li:hover{transform:translateY(-2px)}
@@ -184,7 +184,7 @@ footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
 .cl li:hover,.cl li:has(:focus-visible){background:color-mix(in srgb,var(--cyan) 8%,transparent)}
 main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:focus-visible{color:var(--cyan);text-decoration-thickness:2px}
 .links a:hover,.links a:focus-visible,.clist a:hover,.clist a:focus-visible{color:var(--cyan)}
-.home:hover,.home:focus-visible,.tbtn:hover,.tbtn:focus-visible,.tk-btn:hover,.tk-btn:focus-visible,.btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--cyan)}
+.home:hover,.home:focus-visible,.tbtn:hover,.tbtn:focus-visible,.btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--cyan)}
 .motion .btn:hover,.motion .btn:focus-visible{transform:translateY(-2px)}
 
 :root:not(.motion) *,:root:not(.motion) *::before,:root:not(.motion) *::after{animation:none!important;transition:none!important}
@@ -205,10 +205,6 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
 .tk-track li::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rule);margin:0 14px;vertical-align:3px}
 .tk-track b{color:var(--ink);font-weight:700}
 .tk-track.dup{display:none}
-.tk-side{display:flex;align-items:center;gap:14px;flex:none;font-size:14px}
-.tk-side a{font-weight:700}
-.tk-btn{display:none;min-height:36px;padding:0 12px;border:1.5px solid var(--rule);border-radius:10px;background:transparent;color:var(--ink);font:700 14px var(--sans);cursor:pointer}
-.motion .tk-btn{display:inline-flex;align-items:center}
 .motion .tk-view{position:relative}
 .motion .tk-view::before,.motion .tk-view::after{content:"";position:absolute;top:0;bottom:0;width:28px;z-index:1;pointer-events:none}
 .motion .tk-view::before{left:0;background:linear-gradient(90deg,var(--raised),transparent)}
@@ -216,7 +212,7 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
 .motion .tk-move{width:max-content;animation:tick 70s linear infinite}
 .motion .tk-track{flex-wrap:nowrap}
 .motion .tk-track.dup{display:flex}
-.motion .tk-view:hover .tk-move,.motion .tk-view:focus-within .tk-move,.motion .tk-view:focus .tk-move,.motion .ticker.paused .tk-move{animation-play-state:paused}
+.motion .tk-view:hover .tk-move,.motion .tk-view:focus-within .tk-move,.motion .tk-view:focus .tk-move{animation-play-state:paused}
 .tk-view:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 @keyframes tick{to{transform:translateX(-50%)}}
 
@@ -314,10 +310,6 @@ main a:not(.btn):hover,main a:not(.btn):focus-visible,footer a:hover,footer a:fo
 }
 
 @media (max-width:767px){
-  /* phones: the ticker on its own row, the Pause button and "Verify each" centred under it */
-  .tk{flex-wrap:wrap;gap:0 12px;padding-bottom:10px}
-  .tk-view{flex-basis:100%}
-  .tk-side{flex-basis:100%;justify-content:center}
 }
 @media (max-width:700px){
   .fault-log{min-height:5.2em;font-size:14px}
@@ -595,13 +587,12 @@ html{scroll-padding-top:88px}
     </div>
   </section>
 
-  <!-- impeccable-disable marquee: intentional. The ticker is pausable (button, hover and focus), stops with the motion button and under reduced motion, and its edges are faded. -->
+  <!-- impeccable-disable marquee: intentional. The ticker pauses on hover and keyboard focus, stops with the Motion button in the top bar and under reduced motion, and its edges are faded. -->
   <!-- impeccable-disable cramped-padding: intentional. The ticker band is full-bleed; its items scroll under faded edges, so they touch the band's sides on purpose. -->
   <div class="ticker">
     <h2 class="sr">Certifications and key skills</h2>
     <div class="wrap tk">
       <div class="tk-view" tabindex="0" role="region" aria-label="Certifications and key skills, scrolling"><div class="tk-move"><ul class="tk-track"><li><b>CCNA 200-301</b> in preparation</li><li><b>CyberOps Associate</b> NetAcad course</li><li><b>Introduction to Cybersecurity</b> Cisco</li><li><b>Networking Basics</b> Cisco</li><li><b>LFC108</b> Cybersecurity Essentials</li><li><b>LFEL1004</b> Authentication &amp; Authorization</li><li><b>LFEL1010</b> XSS Exploits and Defenses</li><li><b>Nmap network scanning</b> Coursera</li><li><b>AWS Cloud Security Foundations</b> AWS Academy</li><li>OSPF</li><li>BGP (working knowledge)</li><li>VRRP</li><li>VLANs / 802.1Q</li><li>ACLs</li><li>Ansible</li><li>Containerlab</li><li>FRRouting</li><li>Python</li><li>pfSense</li><li>Wazuh</li><li>Suricata</li></ul><ul class="tk-track dup" aria-hidden="true"><li><b>CCNA 200-301</b> in preparation</li><li><b>CyberOps Associate</b> NetAcad course</li><li><b>Introduction to Cybersecurity</b> Cisco</li><li><b>Networking Basics</b> Cisco</li><li><b>LFC108</b> Cybersecurity Essentials</li><li><b>LFEL1004</b> Authentication &amp; Authorization</li><li><b>LFEL1010</b> XSS Exploits and Defenses</li><li><b>Nmap network scanning</b> Coursera</li><li><b>AWS Cloud Security Foundations</b> AWS Academy</li><li>OSPF</li><li>BGP (working knowledge)</li><li>VRRP</li><li>VLANs / 802.1Q</li><li>ACLs</li><li>Ansible</li><li>Containerlab</li><li>FRRouting</li><li>Python</li><li>pfSense</li><li>Wazuh</li><li>Suricata</li></ul></div></div>
-      <div class="tk-side"><button class="tk-btn" type="button">Pause ticker</button><a href="#certs">Verify each</a></div>
     </div>
   </div>
 
@@ -1036,13 +1027,6 @@ document.addEventListener('visibilitychange', () => Stage.decide());
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const NS = 'http://www.w3.org/2000/svg';
-
-  /* Ticker pause button */
-  const ticker = $('.ticker'), tkBtn = $('.tk-btn');
-  if (ticker && tkBtn) tkBtn.addEventListener('click', () => {
-    const p = ticker.classList.toggle('paused');
-    tkBtn.textContent = p ? 'Play ticker' : 'Pause ticker';
-  });
 
   /* Count-up values: remember the final text before anything changes it */
   const cus = $$('.cu');
