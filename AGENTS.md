@@ -13,7 +13,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - `portrait.jpg` (1000×1500) and `portrait-900.jpg` (600×900) — my uncropped originals, 2:3. The source for the cut-out.
 - `photo.jpg` — square portrait (480×480), used only as the social preview image (`og:image`).
 - `badges/` — the real Credly badge images (110×110 PNG), downloaded from the public badge pages.
-- `icons/tools.svg` — official tool logos from Simple Icons (CC0, except Git CC BY 3.0 and Jenkins CC BY-SA 3.0, credited in the file), single colour. A tool without an official icon gets none.
+- `icons/tools.svg` — official tool logos, single colour (currentColor): from Simple Icons (CC0, except Git CC BY 3.0 and Jenkins CC BY-SA 3.0, credited in the file), or from the project's own official site or repository (Containerlab, FRRouting, Wazuh, TheHive), with the source URL in a comment. A tool without an official SVG gets none (Suricata, Gitleaks, Nmap); never draw one. Protocols stay text-only.
 - `scripts/covers.py` — the case-study covers, drawn from each project's real content.
 - `Oussema-Neffati-CV.pdf` — the CV linked by "Download CV".
 - `DESIGN.md` — design decisions. Read it before any visual change and update it when a decision changes.
