@@ -10,8 +10,9 @@ Every cover is built from the project's real content only, no pictures:
   CS-02  SOC environment (CV and the case text): 4 zones behind OPNsense and pfSense,
          6 platforms of which 3 are named (Wazuh, Suricata, TheHive). The zones have no
          public names, so they are numbered; which firewall fronts which zone is not drawn.
-  CS-03  devsecops-student-management: the Jenkinsfile's stages in order, with its three
-         blocking gates (Gitleaks, Trivy, Nmap); checkout, push and verification are left out.
+  CS-03  devsecops-student-management: the Jenkinsfile's stages in order, with its four
+         blocking gates (Gitleaks, the SonarQube quality gate, Trivy, Nmap; from the final
+         project report); checkout, push and verification are left out.
   CS-04  ccna-master-lab (FINAL-DEVICE-SUMMARY.md): ISP, R1, CSW1/2 with Po1, DSW-A1/A2,
          DSW-B1/B2 and the four access switches, per office; endpoints left out.
   CS-05  network-security-lab (README): Kali Linux against Metasploitable on 192.168.43.0/24,
@@ -101,9 +102,9 @@ def cs02():
 
 
 def cs03():
-    """The Jenkinsfile's stages; the three blocking gates in accent."""
-    b = head("3", " blocking gates", "Trivy stopped the pipeline on 9 critical image vulnerabilities")
-    rows = [[("Gitleaks", True), ("SonarQube", False), ("Build image", False), ("Trivy", True)],
+    """The Jenkinsfile's stages; the four blocking gates in accent."""
+    b = head("4", " blocking gates", "Trivy: 9 critical CVEs, 7 fixed, 2 accepted as risks")
+    rows = [[("Gitleaks", True), ("SonarQube", True), ("Build image", False), ("Trivy", True)],
             [("Deploy K8s", False), ("Nmap", True), ("ZAP", False), ("Monitoring", False)]]
     w, h, gap, x0 = 130, 50, 18, 33
     ys = (190, 290)

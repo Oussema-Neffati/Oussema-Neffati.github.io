@@ -33,9 +33,9 @@ Each sentence uses only facts stated in the repo.
 
 ### devsecops-student-management
 - A Spring Boot REST API for students, departments and enrollments, built for the ESPRIT module "Labs: Cybersecurity and Coding", 2026/2027.
-  - It runs through a Jenkins pipeline with Gitleaks, SonarQube, Trivy, Nmap and OWASP ZAP.
+  - It runs through a 12-stage Jenkins pipeline with 4 blocking security gates (Gitleaks, the SonarQube quality gate, Trivy, Nmap) and an OWASP ZAP baseline scan (from the final project report, confirmed 2026-12-24).
   - It is deployed to a Minikube Kubernetes cluster and monitored with Prometheus and Grafana.
-  - Trivy blocked the pipeline on 9 critical image vulnerabilities, which were then patched.
+  - Trivy blocked a release with 9 critical CVEs: 7 fixed, 2 documented as accepted risks (final project report).
 - URL: https://github.com/Oussema-Neffati/devsecops-student-management
 - Language shown by GitHub: Python (the app is Java 21; see Flag 4). Updated: 2026-11-16
 - GitHub description: "Spring Boot REST API delivered through a full DevSecOps pipeline: Gitleaks, SonarQube, Trivy, Nmap, OWASP ZAP, Kubernetes, Prometheus/Grafana". It matches the README. **See Flag 6**: the portfolio site's wording for this project does not match the README.
@@ -99,6 +99,8 @@ Each sentence uses only facts stated in the repo.
    - **"Jenkins pipeline on Kubernetes":** in the README, Jenkins runs on an Ubuntu VM and *deploys to* a Minikube cluster.
 
    Suggested site wording: "Jenkins pipeline with blocking secret, image and port-exposure gates (Gitleaks, Trivy, Nmap), plus SonarQube and OWASP ZAP; deploys to Kubernetes (Minikube)."
+
+   **Update 2026-12-24:** the site now follows your final project report: a 12-stage pipeline with 4 blocking gates (Gitleaks, the SonarQube quality gate, Trivy, Nmap) and a ZAP baseline scan; Trivy blocked a release with 9 critical CVEs, 7 fixed and 2 documented as accepted risks. The README still describes 3 blocking tools; align it with the report so the repo and the site agree.
 7. **Resolved (CNAME copied and pushed).** The live GitHub Pages repo had a `CNAME` but this folder did not. AGENTS.md says to add `CNAME` once the domain is claimed. Make sure pushing this site doesn't delete the remote `CNAME` (copy it here first).
 8. **JavaFX_MTE and Secondary-MTE-Project-repo both commit `logs/auth.log` (8 KB each).** I did not open it. Check that it contains no real emails, passwords or tokens before recruiters browse these repos.
 9. **Four repos have no README:** SpringBoot_Projet_Foyer, JavaFX_MTE, Secondary-MTE-Project-repo and Parky-Oussema. A three-line README (what, stack, course) would make them easier to judge.
