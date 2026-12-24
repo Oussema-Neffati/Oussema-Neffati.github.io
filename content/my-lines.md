@@ -25,6 +25,9 @@ Practise the full CCNA scope on one realistic network, then break it on purpose.
 ## cs05-problem
 Know what an attack looks like on the wire before choosing a defence.
 
+## lieutenant-duty
+Accountable for my team's discipline, safety and results.
+
 ## lieutenant
 Structured problem-solving and clear documentation.
 
@@ -38,7 +41,7 @@ netops-intent-lab, Oct–Nov 2026. The 16-node network I built from one YAML fil
 Five projects, each with a measured result.
 
 ## xp-heading
-An MSSP internship and 1.5 years as an officer.
+An MSSP internship and two years as an officer.
 
 ## edu-heading
 Where I learned it, and courses you can verify.

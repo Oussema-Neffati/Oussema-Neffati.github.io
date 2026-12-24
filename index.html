@@ -142,12 +142,13 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 #xp-title+.tl{max-width:760px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
 .tl{list-style:none;margin:22px 0 0;padding:0}
-.tl li{padding:18px 0;border-top:1px solid var(--rule)}
-.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl>li{padding:18px 0;border-top:1px solid var(--rule)}
+.tl>li:last-child{border-bottom:1px solid var(--rule)}
+.tl .intro{margin:0 0 4px;font-size:16px;max-width:70ch}
 .tl h3{font-size:20px;font-weight:800;line-height:1.3}
 .tl .when{color:var(--muted);font-size:15px;margin:2px 0 8px}
 .tl ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:16px}
-.tl ul li{border:0;padding:2px 0}
+.tl ul li{padding:2px 0}
 
 
 /* Contact */
@@ -846,21 +847,27 @@ html{scroll-padding-top:88px}
   <section id="experience" aria-labelledby="xp-title">
     <div class="wrap">
       <p class="lbl"><span>02</span> / Experience</p>
-      <h2 class="sh" id="xp-title" data-line="xp-heading">An MSSP internship and 1.5 years as an officer.</h2>
+      <h2 class="sh" id="xp-title" data-line="xp-heading">An MSSP internship and two years as an officer.</h2>
       <ol class="tl">
           <li>
-            <h3>Network engineering intern, NEXT CONSULT</h3>
-            <p class="when">Jul–Aug 2026, Tunis. Managed security services provider.</p>
+            <h3>Network &amp; security engineering intern, NEXT CONSULT</h3>
+            <p class="when">Jul–Aug 2026, Tunis (hybrid). Subject: technical design of an open-source MSSP architecture.</p>
+            <p class="intro">It started as three separate studies (Wazuh, SNMP, OPNsense), which came together into one goal: a security service the company could offer its clients, each client site linked to a central SOC by a site-to-site IPsec VPN.</p>
             <ul>
-              <li>Designed a 6-VLAN, 8-subnet multi-site architecture linking a client network to the MSSP's SOC, backup and management zones.</li>
-              <li>Configured router-on-a-stick, 802.1Q trunking and static routing across 3 routers and 2 switches, plus 3 extended ACLs.</li>
-              <li>Validated connectivity, isolation and ACL policy with structured test cases and hit counters (Packet Tracer).</li>
+              <li>Built a Wazuh prototype (Docker on VMware) that detected an SSH brute force and sent an email alert through a Postfix relay.</li>
+              <li>Compared 6 firewalls (OPNsense, pfSense, IPFire, FortiGate, Sophos, Kerio Control) and the SOC tools; chose OPNsense with Suricata, Wazuh, and Zabbix with one proxy per client site.</li>
+              <li>Designed the two-site architecture: client LAN, DMZ and management zones, SOC zones, and every client-to-SOC flow restricted to the IPsec tunnel.</li>
+              <li>Built the network part in Cisco Packet Tracer: 6 VLANs, router-on-a-stick, static routing through a simulated provider, extended ACLs, checked with test cases and ACL counters.</li>
+              <li>Documented what was built and what was only designed: the IPsec tunnel, Zabbix, TheHive and MISP were designed, not deployed.</li>
             </ul>
           </li>
           <li>
             <h3>Lieutenant</h3>
-            <p class="when">About 1.5 years, after the Military Academy</p>
-            <p data-line="lieutenant">Structured problem-solving and clear documentation.</p>
+            <p class="when">2 years, after the Military Academy</p>
+            <ul>
+              <li data-line="lieutenant-duty">Accountable for my team's discipline, safety and results.</li>
+              <li data-line="lieutenant">Structured problem-solving and clear documentation.</li>
+            </ul>
           </li>
         </ol>
     </div>
