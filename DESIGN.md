@@ -288,7 +288,7 @@ A recruiter should leave with one sentence: ping says a network is up, Oussema's
 - A slow ticker of certifications and key skills under the hero; it pauses on hover and focus and stops with the Motion button.
 - The signature: the netops-intent-lab topology as a full-width cyan line drawing.
 - Small mono section labels ("01 / Case studies") over plain statement headings.
-- Rows and rules; the case studies are a plain list, each with a drawn cover. Flat: no shadows.
+- Rows and rules; the only cards are the case studies (a featured CS-01 and a 2x2 grid), each with its cover. Flat: no shadows.
 
 ## Colors
 
@@ -351,7 +351,7 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 
-**Case studies.** A plain list, no stacking: one row per case with even spacing (40px above and below, 1px rules between). Each row starts with its cover (16:9, 16px radius, 1px rule border, raised background), then the ID and date on one line, the title, a row of tool chips in the Skills chip style (logo and name; text only for a tool without an official logo, such as Suricata, Gitleaks, Nmap, Scapy; CS-04 shows "Cisco Packet Tracer" as text because the Cisco mark is illegible at 16px), "Problem." and "What I did.", the outcome, the Known limit (CS-01) and the repository link. From 980px the cover sits in a left column (5:7 with the text); below that it is on top.
+**Case studies.** Cards (16px radius, 1px rule border, raised background, 20px padding; 16px on phones), the only cards on the page. CS-01 is featured across the full width: cover left, then ID and date, title, all its tool chips, the result line and the actions. CS-02 to CS-05 form a 2x2 grid below it (one column under 768px; 24px gaps): cover on top, ID and date, title, the result line, then up to five tool chips and a "+N" chip for the rest (hidden chips stay readable to screen readers and appear when the card is open), and the actions pinned to the bottom so cards in a row are equally tall. Actions: a native `<details>` whose `<summary>` is a ghost button reading "Read the case study" ("Close" when open), and a small "GitHub ↗" link beside it when the case has a public repository (CS-02 has none). The panel holds "Problem.", "What I did.", the Known limit (CS-01, now a 3px left rule, not a box, to avoid a box inside a card) and the full repository link; the small GitHub link hides while the panel is open. An open grid card spans the grid, and so does its row partner, so no row is left half empty; from 768px a spanning card (and CS-01) puts the cover left (5:7) and the text right. Opening eases its height (0.3s, `::details-content` with `interpolate-size`) only with motion on; it works without JavaScript and with Enter or Space.
 
 **Experience.** Rows up to 760px wide, a 1px rule above each entry and below the last (not under bullets). Each entry: title, a muted meta line, an optional intro paragraph, then bullets. The NEXT CONSULT entry has no result line. **Skills:** three rows, each a 260px label column and a group of chips (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
 
@@ -409,7 +409,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **External links.** Every link to another site (GitHub, Credly, Coursera, LinkedIn) opens in a new tab (`target="_blank" rel="noopener noreferrer"`), with a small arrow after the text and "(opens in a new tab)" for screen readers. Section anchors, the CV download and mailto links do not.
 
-**Known limit.** Under the CS-01 outcome: a 1.5px rule outline, 10px radius, starting with "Known limit:" in bold.
+**Known limit.** In the CS-01 panel, after "What I did.": a 3px rule on the left, starting with "Known limit:" in bold.
 
 **Skills.** A definition list: Networking; Automation and platforms (working knowledge); Security and monitoring. Each group is a list of small outlined chips (muted text, 1px rule border, 6px radius) with the same wording as before; a tool with an official logo (self-hosted in `icons/tools.svg`, 16px, in the text colour) shows it before its name. The logos come from Simple Icons, or, for tools it lacks (Containerlab, FRRouting, Wazuh, TheHive), from the project's own official repository, converted to one colour with the source URL in a comment. Suricata, Gitleaks and Nmap publish no official SVG and stay text-only; protocols (OSPF, BGP, VLANs and so on) are always text-only. No bars, levels or ratings.
 
