@@ -14,7 +14,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - `photo.jpg` — square portrait (480×480), used only as the social preview image (`og:image`).
 - `badges/` — the real Credly badge images (110×110 PNG), downloaded from the public badge pages.
 - `icons/tools.svg` — official tool logos, single colour (currentColor): from Simple Icons (CC0, except Git CC BY 3.0 and Jenkins CC BY-SA 3.0, credited in the file), or from the project's own official site or repository (Containerlab, FRRouting, Wazuh, TheHive), with the source URL in a comment. A tool without an official SVG gets none (Suricata, Gitleaks, Nmap); never draw one. Protocols stay text-only.
-- `scripts/covers.py` — the case-study covers, drawn from each project's real content.
+- `covers/` — the case-study covers (1600×900 WebP, my own screenshots and layouts), one per case, the same in both themes.
 - `Oussema-Neffati-CV.pdf` — the CV linked by "Download CV".
 - `DESIGN.md` — design decisions. Read it before any visual change and update it when a decision changes.
 - `CNAME` — custom domain for GitHub Pages (add once the domain is claimed; one line, e.g. `oussemaneffati.me`).
@@ -24,7 +24,6 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - My lines: `python3 scripts/my-lines.py` (check) or `--write` (copy from content/my-lines.md into index.html)
 - Topology drawing: `python3 scripts/topology.py --write` (regenerates the signature SVGs and the page's copy of topology.json in index.html)
 - Hero network: `python3 scripts/hero-network.py` (check) or `--write` (regenerates the hero's still frame and the page's copy of hero-network.json)
-- Case covers: `python3 scripts/covers.py` (check) or `--write` (regenerates the five covers in index.html)
 - Preview locally: `python3 -m http.server 8000` then open http://localhost:8000
 - Anti-slop check: `npx impeccable detect .`
 - Visual check: use the Playwright MCP to screenshot at 375px, 1366px, 1440px and 1920px wide, in light and dark mode. Use one browser at a time and close it after each check.
@@ -33,7 +32,9 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 ## Content rules (important)
 - Never invent facts, numbers, skills, dates or testimonials. Every claim must match the CV, the GitHub repos, or a fact I have confirmed directly (listed below). If something is in none of these, ask me before using it.
 - Facts I have confirmed that are not (or not exactly) in the CV:
-  - Served as a lieutenant for about 1.5 years after the Military Academy.
+  - Served as a lieutenant for 2 years after the Military Academy.
+  - NEXT CONSULT internship (Jul–Aug 2026, Tunis, hybrid), title "Network & security engineering intern". Subject: technical design of an open-source MSSP architecture (client sites linked to a central SOC by site-to-site IPsec VPN).
+    - Built vs designed (never blur this): built = the Wazuh prototype (Docker on VMware, SSH brute-force detection, email alert through a Postfix relay) and the network part in Cisco Packet Tracer (6 VLANs, router-on-a-stick, static routing, extended ACLs). Designed only, not deployed = the IPsec tunnel, Zabbix, TheHive and MISP. Never say these were deployed or running.
   - Mobility: open to Tunis, Sousse, Sfax or remote.
   - Skills: port security, Git.
   - netops-intent-lab dates: Oct–Nov 2026.
@@ -51,7 +52,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
       - AWS Academy, Cloud Security Foundations, Nov 2026 (month confirmed by me on 2026-12-22). Show it as "Cloud Security Foundations (AWS Academy)"; in the ticker "AWS Cloud Security Foundations". https://www.credly.com/badges/369192c6-1c27-4c24-8ed2-d308e6227536
 - netops-intent-lab numbers are the v2 ones only: 16 nodes, 100 checks in ~12 s, ~70 s deploy, 9/9 faults caught by the validator vs 1/9 for ping-only, 3 real bugs found. Never use v1 numbers (10 nodes, 40 checks, 8/8 vs 4/8, ~25 s).
 - Student tone. No expert claims ("I architect enterprise networks"). Python and Ansible are "working knowledge", not expert.
-- Do not list Zabbix or IPsec as skills. CCNA is "in preparation" until I say I passed.
+- Do not list Zabbix or IPsec as skills (they appear only in the internship entry, as designed, not deployed). CCNA is "in preparation" until I say I passed.
 - Do not put my phone number on the page.
 - My own lines live in `content/my-lines.md` (case-study Problem lines, the Lieutenant sentence, the contact text). That file is the source: never edit those lines in `index.html` or reword them; copy them with `python3 scripts/my-lines.py --write`, and check with `python3 scripts/my-lines.py`.
 - Hero headline (mine): "Ping says it's up. That doesn't mean it's right.", with the sub-line "My validator caught 9 of 9 injected faults; ping caught 1." The headline lines live in content/my-lines.md (hero-headline-1, hero-headline-2); the earlier headline "Ping caught 1 of 9 faults. My validator caught all 9." is kept there as an alternative.

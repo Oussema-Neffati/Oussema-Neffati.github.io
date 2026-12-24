@@ -32,7 +32,7 @@ Visitors arrive from a CV, LinkedIn or an email, on a laptop at work or on a pho
 ## Evidence on Hand
 - netops-intent-lab (Oct–Nov 2026), v2 numbers only: 16 nodes (Containerlab + FRR), 100 checks in about 12 s, about 70 s from empty to validated network, 9/9 injected faults caught by the validator vs 1/9 for ping-only, 3 real design bugs found. Repo: github.com/Oussema-Neffati/netops-intent-lab. Never use the v1 numbers.
 - Other projects: DevSecOps CI/CD pipeline (Nov 2026), CCNA master lab (Sept 2026), SOC incident response environment (May 2026).
-- NEXT CONSULT network engineering internship, Jul–Aug 2026.
+- NEXT CONSULT network & security engineering internship, Jul–Aug 2026: technical design of an open-source MSSP architecture.
 - `photo.jpg` (480×480 portrait), `Oussema-Neffati-CV.pdf`.
 - Facts must come from the CV, the GitHub repos, or facts confirmed by Oussema (listed in AGENTS.md). No testimonials exist; do not invent any.
 
