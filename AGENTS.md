@@ -12,6 +12,9 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - `portrait-cut-600.webp`, `portrait-cut-1000.webp`, `portrait-cut-1000.png` — the hero portrait: a cut-out (transparent background, 2:3) of `portrait.jpg`. 600 for phones, 1000 for desktop, PNG as the fallback.
 - `portrait.jpg` (1000×1500) and `portrait-900.jpg` (600×900) — my uncropped originals, 2:3. The source for the cut-out.
 - `photo.jpg` — square portrait (480×480), used only as the social preview image (`og:image`).
+- `badges/` — the real Credly badge images (110×110 PNG), downloaded from the public badge pages.
+- `icons/tools.svg` — official tool logos from Simple Icons (CC0, except Git CC BY 3.0 and Jenkins CC BY-SA 3.0, credited in the file), single colour. A tool without an official icon gets none.
+- `scripts/covers.py` — the case-study covers, drawn from each project's real content.
 - `Oussema-Neffati-CV.pdf` — the CV linked by "Download CV".
 - `DESIGN.md` — design decisions. Read it before any visual change and update it when a decision changes.
 - `CNAME` — custom domain for GitHub Pages (add once the domain is claimed; one line, e.g. `oussemaneffati.me`).
@@ -21,6 +24,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - My lines: `python3 scripts/my-lines.py` (check) or `--write` (copy from content/my-lines.md into index.html)
 - Topology drawing: `python3 scripts/topology.py --write` (regenerates the signature SVGs and the page's copy of topology.json in index.html)
 - Hero network: `python3 scripts/hero-network.py` (check) or `--write` (regenerates the hero's still frame and the page's copy of hero-network.json)
+- Case covers: `python3 scripts/covers.py` (check) or `--write` (regenerates the five covers in index.html)
 - Preview locally: `python3 -m http.server 8000` then open http://localhost:8000
 - Anti-slop check: `npx impeccable detect .`
 - Visual check: use the Playwright MCP to screenshot at 375px, 1366px, 1440px and 1920px wide, in light and dark mode. Use one browser at a time and close it after each check.
@@ -33,7 +37,7 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
   - Mobility: open to Tunis, Sousse, Sfax or remote.
   - Skills: port security, Git.
   - netops-intent-lab dates: Oct–Nov 2026.
-  - Certifications and courses (show as a compact grouped list: name, issuer, date, Verify link; no badge images or logo walls). Links checked logged-out on 2026-12-21 (Networking Basics and AWS Academy on 2026-12-22); Credly links must be the public `credly.com/badges/<id>` form, never `credly.com/earner/earned/...` (that one needs a login).
+  - Certifications and courses (show as a compact grouped list: name, issuer, date; the real Credly badge image and a "Verify on Credly" button when there is a Credly link, otherwise a Verify link or none). Links checked logged-out on 2026-12-21 (Networking Basics and AWS Academy on 2026-12-22); Credly links must be the public `credly.com/badges/<id>` form, never `credly.com/earner/earned/...` (that one needs a login).
     - In progress: CCNA 200-301 (Cisco). No link.
     - Cisco Networking Academy:
       - CyberOps Associate, Jan 2026. Label it as the NetAcad course, not the 200-201 exam, until I say I passed 200-201. https://www.credly.com/badges/c01775e6-d186-479f-a620-4dbbc16191cd
@@ -68,8 +72,9 @@ Static one-page portfolio for a network & security engineering student (ESPRIT, 
 - One switch: the `motion` class on `<html>`. It is on when the visitor has not asked for reduced motion, and the Motion button in the top bar overrides it (remembered in localStorage). Without it nothing animates: no packets, no ticker, no count-ups, no fade-ins, no transitions. The delivery counter and the rail stay visible and follow the scroll (the number updates, the rail fill and dot jump to the position).
 - At most one network animation runs at a time (hero or the CS-01 drawing, whichever is more on screen), and none while the tab is hidden.
 - Moving parts are decorative and `aria-hidden`; the same information is always in the text.
-- Nothing that moves or sticks may cover content. The delivery counter (0% to 100% of the page scrolled, labelled "delivered") sits small in the bottom-right corner from 1440px wide, in the top bar from 768 to 1439px, and below 768px in the bottom-right corner again as a small chip on the page colour at 85% (the one thing allowed to sit over text, because its background keeps both readable). The footer line shares the corner counter's centre line at the end of the page. Phone case cards stack only when every card fits whole under its sticky offset (all or nothing), so a result line and its link are always readable before the next card covers them. The rail (1320px and up, and a slimmer one below 768px with a 30px content gutter) is one fixed strip with no children and no transforms (so nothing can drift apart on iOS) that paints, from its centre, a 14px cyan dot (10px on phones) with a soft halo, a 2px cyan fill down to the dot's centre and a 2px dim track from the very top to the very bottom of the window, above the top bar. The dot's centre (`--ry`, whole pixels, the only thing the script sets) runs from the top edge (0%) to the bottom edge (100%), half clipped at each end. No section markers. Check the photo tag, the Verify links and the contact rows at 1366, 1440 and 1920 after any change to them.
-- The ticker is the only marquee. It must stay pausable (button, hover, focus) and keep faded edges; its two detector waivers in index.html say why.
+- Nothing that moves or sticks may cover content. The delivery counter (0% to 100% of the page scrolled, labelled "delivered") sits small in the bottom-right corner from 1440px wide, in the top bar from 768 to 1439px, and below 768px in the bottom-right corner again as a small chip on the page colour at 85% (the one thing allowed to sit over text, because its background keeps both readable). The footer line shares the corner counter's centre line at the end of the page. The rail (1320px and up, and a slimmer one below 768px with a 30px content gutter) is one fixed strip with no children and no transforms (so nothing can drift apart on iOS) that paints, from its centre, a 14px cyan dot (10px on phones) with a soft halo, a 2px cyan fill down to the dot's centre and a 2px dim track from the very top to the very bottom of the window, above the top bar. The dot's centre (`--ry`, whole pixels, the only thing the script sets) runs from the top edge (0%) to the bottom edge (100%), half clipped at each end. No section markers. Check the photo tag, the Verify links and the contact rows at 1366, 1440 and 1920 after any change to them.
+- The ticker is the only marquee. It must stay pausable (hover, focus, the Motion button, reduced motion) and keep faded edges; its two detector waivers in index.html say why.
+- External links (GitHub, Credly, Coursera, LinkedIn) open in a new tab with `rel="noopener noreferrer"`, a small arrow and hidden "(opens in a new tab)"; anchors, the CV and mailto do not.
 - No layout shift (CLS 0), smooth on a mid-range phone (check with a DevTools trace at 4x CPU slowdown).
 
 ## Working environment

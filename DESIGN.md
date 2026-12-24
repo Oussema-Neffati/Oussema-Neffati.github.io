@@ -285,10 +285,10 @@ A recruiter should leave with one sentence: ping says a network is up, Oussema's
 - Light by default (light grey ground, white raised surfaces), with a dark theme on black and graphite; one cyan accent.
 - A transparent top bar: initials, section links, Motion and theme icon buttons (a menu below 900px).
 - A full-screen hero: name, role, availability label, headline, sub-line, Download CV and Email me, centred on the same line as the cut-out portrait on the right; a faint three-tier enterprise network behind both.
-- A slow, pausable ticker of certifications and key skills under the hero.
+- A slow ticker of certifications and key skills under the hero; it pauses on hover and focus and stops with the Motion button.
 - The signature: the netops-intent-lab topology as a full-width cyan line drawing.
 - Small mono section labels ("01 / Case studies") over plain statement headings.
-- Rows and rules; the only cards are the case studies, which stack as you scroll on wide screens and on phones. Flat: no shadows.
+- Rows and rules; the case studies are a plain list, each with a drawn cover. Flat: no shadows.
 
 ## Colors
 
@@ -300,7 +300,7 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 - **Cyan wash** (#0e2328 dark, #e2f4f8 light): text selection only.
 
 ### Neutral
-- **Ground** (#000000 dark, #f4f5f7 light) and **Raised** (#0e1013 dark, #ffffff light). Raised is for the ticker band, the contact section and the stacked case cards.
+- **Ground** (#000000 dark, #f4f5f7 light) and **Raised** (#0e1013 dark, #ffffff light). Raised is for the ticker band, the contact section and the case covers.
 - **Ink** (#e7e9ec dark, #14161a light) and **Muted** (#a4abb6 dark, #4b525e light). Muted is at least 7.1:1 on both grounds; it also colours the 1/9 figure.
 - **Rule** (#272b32 dark, #d6dae1 light): row rules, section borders, the site outlines in the drawing, the rail, button borders, the Known limit outline.
 
@@ -316,7 +316,7 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 **Sans:** Hanken Grotesk (variable, 100 to 900), self-hosted in `fonts/` as WOFF2 (latin and latin-ext), `font-display: swap`, with a metric-matched "Hanken Fallback" so the swap does not shift the layout.
 
-**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the "ON" initials, the case IDs (CS-01 to CS-05), the five section labels, the photo tag (NODE-00 · BIZERTE), the delivery counter and the footer line ("0% packet loss"). Nothing else is mono.
+**Mono:** Martian Mono 500, self-hosted, for identifiers and tags only: the "ON" initials, the case IDs (CS-01 to CS-05), the five section labels, the photo tag (NODE-00), the delivery counter and the footer line ("0% packet loss"). Nothing else is mono.
 
 ### Hierarchy
 - **Hero name** (800, `clamp(44px, 5vw, 72px)`, line-height 1.02, -0.025em; 40px on phones): "Oussema Neffati", the page's h1 and the largest text on the page.
@@ -347,11 +347,11 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 **Hero (below 768px).** Top bar, then the portrait centred 110px from the top at 370px tall, then the text block with 24px side padding: name, role, label, headline, sub-line, the two buttons side by side at their natural width, no icons.
 
-**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, AWS Cloud Security Foundations, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left, a Pause button and "Verify each" linking to the full list. Without motion it is a still, scrollable line with the same link. Below 768px the band takes its own row and the Pause button and "Verify each" are centred on the row under it.
+**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, AWS Cloud Security Foundations, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left. No button or link beside it: it pauses on hover and keyboard focus, and stops with the Motion button in the top bar and under reduced motion (WCAG 2.2.2 is met by that switch). Without motion it is a still, scrollable line.
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 
-**Case studies.** Rows with 1px rules. Desktop: 150px for ID and date; the problem and what I did; then the outcome line, the Known limit (CS-01) and the repository link. At 980px the outcome moves under the text; on phones the ID and date share a line above the title. From 1100px with motion on, each row becomes a raised card (16px radius, 1px rule border, 30px by 34px padding) that sticks below the top bar, 16px lower than the one before, so the five stack as you scroll. Each card is as tall as its own content. Phones (below 768px, motion on): the same cards (16px radius, 9px by 18px padding, 22px at the bottom) stick at 88px plus 36px per card, so each earlier card's ID and date line stays visible above the next. Safety rule: a card taller than the window minus the top bar, its sticky offset below the top bar and 16px scrolls normally instead (class `free`, measured on load, resize, font load and card resize), so its result line and repository link are always read before another card covers it. All or nothing: if any card is too tall on that screen, every card gets `free` and none stack (at 375×667 none stack; at 390×844 all five do). 768 to 1099px keeps rows.
+**Case studies.** A plain list, no stacking: one row per case with even spacing (40px above and below, 1px rules between). Each row starts with its cover (16:9, 14px radius, 1px rule border, raised background), then the ID and date on one line, the title, a row of the tools' official logos (Simple Icons, 18px, muted, names hidden for screen readers; tools without an official icon are left out), "Problem." and "What I did.", the outcome, the Known limit (CS-01) and the repository link. From 980px the cover sits in a left column (5:7 with the text); below that it is on top.
 
 **Experience.** Rows up to 760px wide. **Skills:** three rows, each a 260px label column and a group of chips (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
 
@@ -383,7 +383,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Hover and focus.** About 0.2s ease, and `:focus-visible` gets the same state as `:hover`. Experience and education rows slide 6px right; skill chips lift 2px and turn cyan; case cards get a brighter border (cyan mixed into the rule); certification rows get an 8% cyan tint; text links, nav links and contact rows turn cyan; buttons lift 2px and the outline button's border turns cyan. The colour changes always happen; the movements only with motion on.
 
-**Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. One mask fades the bottom (solid to 72%, transparent at 96%), intersected with a fade over the outer 7% of each side; `clip-path: inset(0 0 5% 0)` removes a hard line in the image's last rows. The background network shows through the faded parts, as intended. The photo tag sits over the lower left (4% from the photo's left, 15% from its bottom): "NODE-00 · BIZERTE" (mono, 11px, uppercase, ground background, 1px rule border, 4px radius); it is hidden on phones. Availability lives in the label, not the tag.
+**Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. One mask fades the bottom (solid to 72%, transparent at 96%), intersected with a fade over the outer 7% of each side; `clip-path: inset(0 0 5% 0)` removes a hard line in the image's last rows. The background network shows through the faded parts, as intended. The photo tag sits over the lower left (4% from the photo's left, 15% from its bottom): "NODE-00" (mono, 11px, uppercase, ground background, 1px rule border, 4px radius); it is hidden on phones. Availability lives in the label, not the tag.
 
 **Hero background.** A generic three-tier enterprise network, not the lab (the lab is the drawing below): an internet cloud, a firewall with a DMZ server, two core switches, two distribution switches, four access switches and eight devices (servers, laptops, a Wi-Fi access point). Data in `hero-network.json`: positions are percentages of the hero box, so the network stretches with the screen while icons keep fixed pixel sizes (cloud 58×34, firewall 44×30 with a brick pattern, switch 48×22 with two opposite arrows, server 18×26, laptop 30×20, Wi-Fi AP 26×22) and lines stay 1px. Desktop: the cloud (50, 12) and the firewall (50, 21) on the centre line, the DMZ server at (58, 21), cores at (38, 31) and (62, 31), distribution at (22, 48) and (78, 48), access switches evenly across the width at y 79, the devices on one row at y 87 (two per access switch, 3% either side), which leaves about 120px clear below. Links: cloud to firewall, firewall to DMZ and both cores, core to core, each core to both distribution switches, each distribution switch to all four access switches (the two crossing to the far side fainter), each access switch to its two devices. Phones (below 768px): an upright, simpler version in an 844px box behind the portrait, icons at 0.8 scale (the cloud at y 11.5%, in the gap between the top bar and the head; the firewall under it at 17.5%, partly behind the hair, with the DMZ server to its right; two core switches at x 20% and 80%, y 30.5%, just above the shoulders, each linked to the firewall and to both access switches, the far one as a crossing link; two access switches at y 40% and four devices at y 50%), masked out before the text block. Faint: the whole layer at 55% opacity (42% in light), lines inside it at 30% (crossing links 16%), icons at 40%, each icon on a small ground-coloured box so lines stop at it. Behind the text block the network fades to about 5%: its mask has a soft-edged hole on the block's measured box (24px wider and 20px taller on each side than the text, easing out over a further 126px and 80px), placed by the page script and kept current with a ResizeObserver, so it follows the text at every width. The text block is as wide as its longest line (`fit-content`, at most 46%), so the hole hugs the text. The network itself is masked, not covered with the page colour: a semi-transparent ground-coloured layer would leave a one-level rounding edge on the light ground. Parts hidden behind the portrait and the text are intended. No fault story in the hero. Only packets move: 6px dots (5px on phones), 14 on desktop and 8 on touch screens and phones, linear at 70 to 110 px/s along the tree (a device up through access, distribution and core to the firewall and the cloud or the DMZ server, or the same way down), staggered. It is a still SVG first (written by `scripts/hero-network.py`, which also copies the data into the page; icon styles are inline because page CSS does not reach `<use>` copies), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with motion off or under reduced motion, the still frame stays.
 
@@ -397,17 +397,21 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Rail.** On phones (below 768px) and screens at least 1320px wide; 768 to 1319px has none. One fixed strip with no children and no transforms, above the top bar so nothing covers it, so nothing can be snapped to a different device pixel (iOS did that to separate layers): 48px wide centred 24px from the left on desktop, 32px wide from −6px (centred 10px from the left) on phones, `pointer-events: none`. From the strip's centre it paints four backgrounds, top to bottom: the dot, a hard-edged solid cyan circle at (50%, `--ry`), radius 7px (5px on phones); its soft halo at the same point, cyan at 35% in dark and 25% in light at the dot's edge, fading out over 18px (12px on phones), a halo, not a ring; the 2px cyan fill from the top edge to `--ry`; and the 2px dim track over the full height (#1f2a2e dark, #d0d9dc light). `--ry` is the dot's centre, scroll progress × window height in whole pixels, and the only thing the script sets: at the top of the page only the dot's lower half shows, at the end only its upper half. No section markers. Phone content, the top bar and the hero text keep a 30px left gutter (at least 14px clear of the dot); the portrait shifts 3px left so it stays centred on the page. `aria-hidden`. It stays without motion: the dot and the fill jump to the scroll position (they never ease).
 
-**Ticker.** 70 s per loop, linear; pauses on hover, on keyboard focus and with its Pause button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
+**Ticker.** 70 s per loop, linear; pauses on hover and on keyboard focus, and stops with the Motion button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
 **Count-ups.** 9/9 and the facts (16, 100, ~70 s) count up once when they come into view. Screen readers get the final values from visually hidden text.
 
-**Credential row.** Name (700, 16px), issuer and date (muted, 14px), "Verify" on the right with the credential name in a visually hidden span. Public URLs only (Credly `credly.com/badges/<id>`, Coursera `/verify/`), checked logged-out. No link for CCNA (in progress) and Networking Basics.
+**Credential row.** For a credential with a Credly badge: the badge image (from the public Credly page, self-hosted in `badges/` at 110px, shown at 56px, alt "Credly badge: …"), the name (700, 16px) and issuer and date (muted, 14px), and a "Verify on Credly" button on the right (38px tall, 1.5px rule border, 10px radius; under the text below 700px) with the arrow and the credential name plus "(opens in a new tab)" in a visually hidden span. Coursera's Nmap course has no badge: text with a "Verify" link. CCNA (in progress) has no link. Public URLs only (Credly `credly.com/badges/<id>`, Coursera `/verify/`), checked logged-out.
 
 **Case row.** ID (mono, cyan) and date; title; "Problem." and "What I did." as bold run-in labels; outcome line; a link named after the repository when there is a public one (CS-02 has none, and shows nothing in its place).
 
+**Case cover.** Generated by `scripts/covers.py --write` between the `cover:cs-0N:start` and `cover:cs-0N:end` markers; don't hand-edit. A 640×360 line drawing written inline (each 1.4 to 3.2 KB) so it takes the page's colours in both themes: a headline with its number in cyan, a muted sub-line, then a diagram from the project's real content only: CS-01 the lab's 16 nodes and 22 links from `topology.json` under "9/9 vs 1/9"; CS-02 four numbered zones behind OPNsense and pfSense and the three named platforms of six; CS-03 the Jenkinsfile's stages with the Gitleaks, Trivy and Nmap gates in a cyan tint; CS-04 the ccna-master-lab tree per office; CS-05 Kali against Metasploitable with the three attacks and their mitigations. No pictures, no invented zones, tools or numbers. `aria-hidden`: the facts are in the text.
+
+**External links.** Every link to another site (GitHub, Credly, Coursera, LinkedIn) opens in a new tab (`target="_blank" rel="noopener noreferrer"`), with a small arrow after the text and "(opens in a new tab)" for screen readers. Section anchors, the CV download and mailto links do not.
+
 **Known limit.** Under the CS-01 outcome: a 1.5px rule outline, 10px radius, starting with "Known limit:" in bold.
 
-**Skills.** A definition list: Networking; Automation and platforms (working knowledge); Security and monitoring. Each group is a list of small outlined chips (muted text, 1px rule border, 6px radius) with the same wording as before. No bars, levels or ratings.
+**Skills.** A definition list: Networking; Automation and platforms (working knowledge); Security and monitoring. Each group is a list of small outlined chips (muted text, 1px rule border, 6px radius) with the same wording as before; a tool with an official logo (Simple Icons, self-hosted in `icons/tools.svg`, 16px, in the text colour) shows it before its name, others have none. No bars, levels or ratings.
 
 **My lines.** The hero headline lines, Problem lines, the Lieutenant sentence, the contact text, the section headings and the topology caption are Oussema's words. They live in `content/my-lines.md` and are copied into `data-line` elements by `python3 scripts/my-lines.py --write`. Don't edit them in `index.html`.
 
@@ -421,7 +425,7 @@ With motion on:
 - **Hero background** packets and **CS-01** packets and faults. At most one of the two runs at a time, whichever is more on screen; neither runs while the tab is hidden.
 - **Ticker**, as above.
 - **Section fade-ins**: once, 0.7 s, 18px rise, `cubic-bezier(.16,1,.3,1)`, only if motion was on at load.
-- **Count-ups** and the **stacking case cards** (1100px and up).
+- **Count-ups**.
 - **Hover movements**: rows slide, chips and buttons lift (colour changes stay without motion).
 
 All moving parts are decorative and `aria-hidden`; the same facts are in the text. Nothing that moves or sticks covers content. No layout shift.
@@ -441,7 +445,7 @@ A Notes section is planned but hidden until Oussema writes the posts. No placeho
 - **Do** keep the hero network faint, behind the portrait and faded out under the text.
 
 ### Don't:
-- **Don't** add badge images or logo walls for certifications.
+- **Don't** invent logos: a tool without an official icon has none. Certification badges are the real Credly images only.
 - **Don't** add skill percentages, bars, levels or self-ratings, or present tools as projects.
 - **Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.
 - **Don't** add shadows, glows or a second accent colour (the rail dot's halo is the one exception); fault red stays in the CS-01 fault story.
