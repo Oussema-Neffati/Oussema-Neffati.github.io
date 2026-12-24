@@ -111,7 +111,9 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 .skills dt span{display:block;font-weight:500;font-size:15px;color:var(--muted)}
 .skills dd{margin:0;max-width:70ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{padding:3px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--muted);font-size:15px;line-height:1.5}
+.chips li{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--muted);font-size:15px;line-height:1.5}
+/* official tool logos (Simple Icons, icons/tools.svg), one colour: the text colour */
+.si{width:16px;height:16px;flex:none;fill:currentColor}
 
 /* Experience, education and certifications */
 .col{font-size:15px;font-weight:800;color:var(--muted);margin-top:22px}
@@ -839,8 +841,8 @@ html{scroll-padding-top:88px}
       <h2 class="sh" id="skills-title" data-line="skills-heading">What I work with.</h2>
       <dl class="skills">
         <div><dt>Networking</dt><dd><ul class="chips"><li>VLANs / 802.1Q</li><li>Rapid PVST+</li><li>LACP</li><li>HSRP / VRRP</li><li>OSPF</li><li>static routing</li><li>NAT</li><li>ACLs</li><li>port security</li><li>DAI</li><li>subnetting</li><li>BFD</li><li>BGP (working knowledge)</li></ul></dd></div>
-        <div><dt>Automation and platforms <span>(working knowledge)</span></dt><dd><ul class="chips"><li>Linux</li><li>Docker</li><li>Git</li><li>Ansible</li><li>Jinja2</li><li>Python</li><li>YAML</li><li>Containerlab</li><li>FRRouting</li><li>Kubernetes (lab)</li><li>Jenkins</li></ul></dd></div>
-        <div><dt>Security and monitoring</dt><dd><ul class="chips"><li>Segmentation / DMZ</li><li>pfSense</li><li>OPNsense</li><li>Suricata</li><li>Wazuh</li><li>TheHive</li><li>Prometheus</li><li>Grafana</li></ul></dd></div>
+        <div><dt>Automation and platforms <span>(working knowledge)</span></dt><dd><ul class="chips"><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#linux"/></svg>Linux</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#docker"/></svg>Docker</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#git"/></svg>Git</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#ansible"/></svg>Ansible</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#jinja"/></svg>Jinja2</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#python"/></svg>Python</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#yaml"/></svg>YAML</li><li>Containerlab</li><li>FRRouting</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#kubernetes"/></svg>Kubernetes (lab)</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#jenkins"/></svg>Jenkins</li></ul></dd></div>
+        <div><dt>Security and monitoring</dt><dd><ul class="chips"><li>Segmentation / DMZ</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#pfsense"/></svg>pfSense</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#opnsense"/></svg>OPNsense</li><li>Suricata</li><li>Wazuh</li><li>TheHive</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#prometheus"/></svg>Prometheus</li><li><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#grafana"/></svg>Grafana</li></ul></dd></div>
       </dl>
     </div>
   </section>
