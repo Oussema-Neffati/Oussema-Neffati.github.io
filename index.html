@@ -85,16 +85,38 @@ section{padding:72px 0;border-top:1px solid var(--rule)}
 
 /* Case studies */
 .cases{list-style:none;margin:36px 0 0;padding:0}
-.case{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,.9fr);gap:12px 40px;padding:32px 0;border-top:1px solid var(--rule)}
+/* Case studies: a plain list, one row each with even spacing; the cover first (16:9, rounded), then the
+   ID and date, the title, the tool logos, the text and the outcome. Covers come from scripts/covers.py. */
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start;padding:40px 0;border-top:1px solid var(--rule)}
+.cover{margin:0;aspect-ratio:16/9;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--raised)}
+.cover svg{display:block;width:100%;height:100%}
+.cv text{font-family:var(--sans)}
+.cv .t{fill:var(--ink);font-weight:800;letter-spacing:-.01em}
+.cv .a{fill:var(--cyan)}
+.cv .s{fill:var(--muted);font-weight:500}
+.cv .lb{fill:var(--ink);font-weight:700}
+.cv .mo{font-family:var(--mono);fill:var(--muted);font-weight:500}
+.cv .lbm{fill:var(--ink)}
+.cv .l{fill:none;stroke:var(--muted);stroke-opacity:.6;stroke-width:1.6}
+.cv .la{fill:none;stroke:var(--cyan);stroke-width:2}
+.cv .d{stroke-dasharray:6 5}
+.cv .n{fill:var(--bg);stroke:var(--cyan);stroke-width:2}
+.cv .nm{fill:var(--bg);stroke:var(--muted);stroke-opacity:.8;stroke-width:1.6}
+.cv .g{fill:color-mix(in srgb,var(--cyan) 14%,var(--bg));stroke:var(--cyan);stroke-width:2}
+.cv .zone{fill:none;stroke:var(--muted);stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:6 6}
+.case .body{min-width:0}
+.logos{display:flex;flex-wrap:wrap;gap:12px;margin:-2px 0 14px;padding:0;list-style:none;color:var(--muted)}
+.logos li{display:inline-flex}
+.logos .si{width:18px;height:18px}
+.case .out{margin-top:14px}
 .case:last-child{border-bottom:1px solid var(--rule)}
-.case .meta{display:flex;flex-direction:column;gap:4px}
+.case .meta{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
 .case .meta .id{color:var(--cyan);font-size:14px}
 .case .meta span{color:var(--muted);font-size:15px}
 .case h3{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin-bottom:12px}
 .case p{max-width:60ch}
 .case p+p{margin-top:8px}
 .case .k{font-weight:800}
-.case .out{align-self:start}
 .result{font-size:20px;font-weight:800;line-height:1.35;margin-top:2px}
 .result .n{color:var(--cyan)}
 .case.lead h3{font-size:30px}
@@ -164,8 +186,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
 
 @media (max-width:980px){
-  .case{grid-template-columns:120px minmax(0,1fr)}
-  .case .out{grid-column:2}
+  .case{grid-template-columns:minmax(0,1fr)}
   .two,.contact .grid{grid-template-columns:minmax(0,1fr)}
   .skills div{grid-template-columns:minmax(0,1fr)}
 }
@@ -177,9 +198,7 @@ footer .fin{margin-left:auto;font:500 12px/1.5 var(--mono);color:var(--cyan)}
   .topo{padding:36px 0 44px}
   .topo .big b{font-size:36px}
   .topo .big{font-size:18px}
-  .case{grid-template-columns:minmax(0,1fr);padding:26px 0}
-  .case .meta{flex-direction:row;gap:12px;align-items:baseline}
-  .case .out{grid-column:1}
+  .case{padding:28px 0;gap:18px}
   .case h3,.case.lead h3{font-size:22px}
   .result,.case.lead .result{font-size:18px}
   .clist a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:8px 0}
@@ -757,63 +776,83 @@ html{scroll-padding-top:88px}
       <p class="lede">Each one: the problem, what I did and what it showed. CS-01 is the one to read if you only have a minute.</p>
       <ol class="cases">
         <li class="case lead">
-          <div class="meta"><span class="id">CS-01</span><span>Oct–Nov 2026</span></div>
-          <div>
-            <h3>netops-intent-lab: a two-site network as code</h3>
-            <p><span class="k">Problem.</span> <span data-line="cs01-problem">A ping test can pass while routing, redundancy or gateways are broken. I wanted a way to prove a network matches its design.</span></p>
-            <p><span class="k">What I did.</span> Described a 16-node, two-site network with two providers in one YAML intent file. Ansible and Jinja2 generate every router config; Containerlab and FRRouting run it. A Python validator runs 100 checks (OSPF, BGP, BFD, VRRP, reachability) in about 12 s.</p>
-          </div>
-          <div class="out">
-            <p class="result"><span aria-hidden="true">→ </span><span class="n">9/9</span> injected faults caught by the validator, <span class="n">1/9</span> by ping. 3 real design bugs found.</p>
-            <p class="limit"><b>Known limit:</b> the validator checks control-plane state and pings, not the forwarding path of every flow.</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab" target="_blank" rel="noopener noreferrer">netops-intent-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
-          </div>
-        </li>
-        <li class="case">
-          <div class="meta"><span class="id">CS-02</span><span>May 2026</span></div>
-          <div>
-            <h3>SOC incident response environment</h3>
-            <p><span class="k">Problem.</span> <span data-line="cs02-problem">Monitoring and incident response need a segmented network and tools that work together.</span></p>
-            <p><span class="k">What I did.</span> Built a 4-zone network behind OPNsense and pfSense firewalls and integrated 6 security platforms, including Wazuh, Suricata and TheHive. ESPRIT project.</p>
-          </div>
-          <div class="out">
-            <p class="result"><span aria-hidden="true">→ </span><span class="n">4</span> network zones, <span class="n">6</span> security platforms integrated.</p>
+          <figure class="cover"><!-- cover:cs-01:start --><svg class="cv" viewBox="0 0 640 360" aria-hidden="true" focusable="false"><text x="36" y="78" font-size="48" class="t"><tspan class="a">9/9</tspan> vs 1/9</text><text x="36" y="112" font-size="21" class="s">injected faults caught: my validator vs ping</text><rect x="29.002" y="152" width="240.5" height="160.751" rx="14" class="zone"/><text x="149.252" y="340.751015" font-size="18" class="mo" text-anchor="middle">SITE A</text><rect x="370.498" y="152" width="240.5" height="160.751" rx="14" class="zone"/><text x="490.74800000000005" y="340.751015" font-size="18" class="mo" text-anchor="middle">SITE B</text><text x="320.0" y="158.000145" font-size="18" class="mo" text-anchor="middle">ISP 1</text><text x="320.0" y="320.751015" font-size="18" class="mo" text-anchor="middle">ISP 2</text><line x1="320" y1="178" x2="247.502" y2="178" class="la"/><line x1="320" y1="286.751" x2="247.502" y2="286.751" class="la"/><line x1="320" y1="178" x2="392.498" y2="178" class="la"/><line x1="320" y1="286.751" x2="392.498" y2="286.751" class="la"/><line x1="247.502" y1="178" x2="172.502" y2="178" class="la"/><line x1="247.502" y1="178" x2="172.502" y2="286.751" class="la"/><line x1="247.502" y1="286.751" x2="172.502" y2="178" class="la"/><line x1="247.502" y1="286.751" x2="172.502" y2="286.751" class="la"/><line x1="247.502" y1="178" x2="247.502" y2="286.751" class="la"/><line x1="172.502" y1="178" x2="107.498" y2="232.376" class="l"/><line x1="172.502" y1="286.751" x2="107.498" y2="232.376" class="l"/><line x1="107.498" y1="232.376" x2="51.002" y2="188.874" class="l"/><line x1="107.498" y1="232.376" x2="51.002" y2="275.874" class="l"/><line x1="392.498" y1="178" x2="467.498" y2="178" class="la"/><line x1="392.498" y1="178" x2="467.498" y2="286.751" class="la"/><line x1="392.498" y1="286.751" x2="467.498" y2="178" class="la"/><line x1="392.498" y1="286.751" x2="467.498" y2="286.751" class="la"/><line x1="392.498" y1="178" x2="392.498" y2="286.751" class="la"/><line x1="467.498" y1="178" x2="532.502" y2="232.376" class="l"/><line x1="467.498" y1="286.751" x2="532.502" y2="232.376" class="l"/><line x1="532.502" y1="232.376" x2="588.998" y2="188.874" class="l"/><line x1="532.502" y1="232.376" x2="588.998" y2="275.874" class="l"/><circle cx="320" cy="178" r="10" class="n"/><circle cx="320" cy="286.751" r="10" class="n"/><rect x="237.502" y="168" width="20" height="20" rx="5" class="n"/><rect x="237.502" y="276.751" width="20" height="20" rx="5" class="n"/><rect x="162.502" y="168" width="20" height="20" rx="5" class="n"/><rect x="162.502" y="276.751" width="20" height="20" rx="5" class="n"/><rect x="94.498" y="225.376" width="26" height="14" rx="4" class="n"/><circle cx="51.002" cy="188.874" r="6" class="nm"/><circle cx="51.002" cy="275.874" r="6" class="nm"/><rect x="382.498" y="168" width="20" height="20" rx="5" class="n"/><rect x="382.498" y="276.751" width="20" height="20" rx="5" class="n"/><rect x="457.498" y="168" width="20" height="20" rx="5" class="n"/><rect x="457.498" y="276.751" width="20" height="20" rx="5" class="n"/><rect x="519.502" y="225.376" width="26" height="14" rx="4" class="n"/><circle cx="588.998" cy="188.874" r="6" class="nm"/><circle cx="588.998" cy="275.874" r="6" class="nm"/></svg><!-- cover:cs-01:end --></figure>
+          <div class="body">
+            <div class="meta"><span class="id">CS-01</span><span>Oct–Nov 2026</span></div>
+            <div>
+              <h3>netops-intent-lab: a two-site network as code</h3>
+              <ul class="logos" aria-label="Tools"><li title="Ansible"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#ansible"/></svg><span class="sr">Ansible</span></li><li title="Jinja"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#jinja"/></svg><span class="sr">Jinja</span></li><li title="Python"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#python"/></svg><span class="sr">Python</span></li><li title="YAML"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#yaml"/></svg><span class="sr">YAML</span></li></ul>
+              <p><span class="k">Problem.</span> <span data-line="cs01-problem">A ping test can pass while routing, redundancy or gateways are broken. I wanted a way to prove a network matches its design.</span></p>
+              <p><span class="k">What I did.</span> Described a 16-node, two-site network with two providers in one YAML intent file. Ansible and Jinja2 generate every router config; Containerlab and FRRouting run it. A Python validator runs 100 checks (OSPF, BGP, BFD, VRRP, reachability) in about 12 s.</p>
+            </div>
+            <div class="out">
+              <p class="result"><span aria-hidden="true">→ </span><span class="n">9/9</span> injected faults caught by the validator, <span class="n">1/9</span> by ping. 3 real design bugs found.</p>
+              <p class="limit"><b>Known limit:</b> the validator checks control-plane state and pings, not the forwarding path of every flow.</p>
+              <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab" target="_blank" rel="noopener noreferrer">netops-intent-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
+            </div>
           </div>
         </li>
         <li class="case">
-          <div class="meta"><span class="id">CS-03</span><span>Nov 2026</span></div>
-          <div>
-            <h3>DevSecOps CI/CD pipeline</h3>
-            <p><span class="k">Problem.</span> <span data-line="cs03-problem">Secrets, vulnerable images and exposed ports should stop a deployment before it ships.</span></p>
-            <p><span class="k">What I did.</span> A Jenkins pipeline for a Spring Boot API with blocking secret, image and port-exposure gates (Gitleaks, Trivy, Nmap), plus SonarQube and OWASP ZAP. It deploys to Kubernetes (Minikube), monitored with Prometheus and Grafana.</p>
-          </div>
-          <div class="out">
-            <p class="result"><span aria-hidden="true">→ </span>Trivy blocked the pipeline on <span class="n">9</span> critical image vulnerabilities; all patched.</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management" target="_blank" rel="noopener noreferrer">devsecops-student-management on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
-          </div>
-        </li>
-        <li class="case">
-          <div class="meta"><span class="id">CS-04</span><span>Sept 2026</span></div>
-          <div>
-            <h3>CCNA master lab: two-office enterprise</h3>
-            <p><span class="k">Problem.</span> <span data-line="cs04-problem">Practise the full CCNA scope on one realistic network, then break it on purpose.</span></p>
-            <p><span class="k">What I did.</span> A 17-device Packet Tracer network with 6 VLANs and 7 OSPF routers: Rapid PVST+, LACP, HSRP, ACLs, NAT, port security, DHCP snooping and DAI, built in 11 phases.</p>
-          </div>
-          <div class="out">
-            <p class="result"><span aria-hidden="true">→ </span><span class="n">8</span> injected faults diagnosed and documented.</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab" target="_blank" rel="noopener noreferrer">ccna-master-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
+          <figure class="cover"><!-- cover:cs-02:start --><svg class="cv" viewBox="0 0 640 360" aria-hidden="true" focusable="false"><text x="36" y="78" font-size="48" class="t"><tspan class="a">4 zones</tspan>, 6 platforms</text><text x="36" y="112" font-size="21" class="s">a segmented SOC environment behind two firewalls</text><line x1="230" y1="196" x2="230" y2="236" class="l"/><rect x="155" y="154" width="150" height="44" rx="10" class="g"/><text x="230" y="183" font-size="20" class="lb" text-anchor="middle">OPNsense</text><line x1="410" y1="196" x2="410" y2="236" class="l"/><rect x="335" y="154" width="150" height="44" rx="10" class="g"/><text x="410" y="183" font-size="20" class="lb" text-anchor="middle">pfSense</text><line x1="80" y1="236" x2="560" y2="236" class="l"/><line x1="92" y1="236" x2="92" y2="258" class="l"/><rect x="28" y="258" width="128" height="48" rx="10" class="nm"/><text x="92" y="289" font-size="20" class="lb" text-anchor="middle">Zone 1</text><line x1="244" y1="236" x2="244" y2="258" class="l"/><rect x="180" y="258" width="128" height="48" rx="10" class="nm"/><text x="244" y="289" font-size="20" class="lb" text-anchor="middle">Zone 2</text><line x1="396" y1="236" x2="396" y2="258" class="l"/><rect x="332" y="258" width="128" height="48" rx="10" class="nm"/><text x="396" y="289" font-size="20" class="lb" text-anchor="middle">Zone 3</text><line x1="548" y1="236" x2="548" y2="258" class="l"/><rect x="484" y="258" width="128" height="48" rx="10" class="nm"/><text x="548" y="289" font-size="20" class="lb" text-anchor="middle">Zone 4</text><text x="320" y="340" font-size="19" class="s" text-anchor="middle">Wazuh · Suricata · TheHive · and 3 more platforms</text></svg><!-- cover:cs-02:end --></figure>
+          <div class="body">
+            <div class="meta"><span class="id">CS-02</span><span>May 2026</span></div>
+            <div>
+              <h3>SOC incident response environment</h3>
+              <ul class="logos" aria-label="Tools"><li title="OPNsense"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#opnsense"/></svg><span class="sr">OPNsense</span></li><li title="pfSense"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#pfsense"/></svg><span class="sr">pfSense</span></li></ul>
+              <p><span class="k">Problem.</span> <span data-line="cs02-problem">Monitoring and incident response need a segmented network and tools that work together.</span></p>
+              <p><span class="k">What I did.</span> Built a 4-zone network behind OPNsense and pfSense firewalls and integrated 6 security platforms, including Wazuh, Suricata and TheHive. ESPRIT project.</p>
+            </div>
+            <div class="out">
+              <p class="result"><span aria-hidden="true">→ </span><span class="n">4</span> network zones, <span class="n">6</span> security platforms integrated.</p>
+            </div>
           </div>
         </li>
         <li class="case">
-          <div class="meta"><span class="id">CS-05</span><span>Nov 2025</span></div>
-          <div>
-            <h3>network-security-lab: three layer 2 and 3 attacks</h3>
-            <p><span class="k">Problem.</span> <span data-line="cs05-problem">Know what an attack looks like on the wire before choosing a defence.</span></p>
-            <p><span class="k">What I did.</span> Ran ARP spoofing, a TCP SYN flood and a Smurf attack from Kali Linux against Metasploitable (Metasploit, Scapy) and analysed each in Wireshark.</p>
+          <figure class="cover"><!-- cover:cs-03:start --><svg class="cv" viewBox="0 0 640 360" aria-hidden="true" focusable="false"><text x="36" y="78" font-size="48" class="t"><tspan class="a">3</tspan> blocking gates</text><text x="36" y="112" font-size="21" class="s">Trivy stopped the pipeline on 9 critical image vulnerabilities</text><line x1="163" y1="190" x2="181" y2="190" class="l"/><path d="M174 185l7 5-7 5" class="l"/><line x1="311" y1="190" x2="329" y2="190" class="l"/><path d="M322 185l7 5-7 5" class="l"/><line x1="459" y1="190" x2="477" y2="190" class="l"/><path d="M470 185l7 5-7 5" class="l"/><line x1="163" y1="290" x2="181" y2="290" class="l"/><path d="M174 285l7 5-7 5" class="l"/><line x1="311" y1="290" x2="329" y2="290" class="l"/><path d="M322 285l7 5-7 5" class="l"/><line x1="459" y1="290" x2="477" y2="290" class="l"/><path d="M470 285l7 5-7 5" class="l"/><path d="M542 215V240H98V264" class="l"/><path d="M93 257l5 7 5-7" class="l"/><rect x="33" y="165" width="130" height="50" rx="10" class="g"/><text x="98.0" y="197" font-size="20" class="lb" text-anchor="middle">Gitleaks</text><rect x="181" y="165" width="130" height="50" rx="10" class="nm"/><text x="246.0" y="197" font-size="20" class="lb" text-anchor="middle">SonarQube</text><rect x="329" y="165" width="130" height="50" rx="10" class="nm"/><text x="394.0" y="197" font-size="20" class="lb" text-anchor="middle">Build image</text><rect x="477" y="165" width="130" height="50" rx="10" class="g"/><text x="542.0" y="197" font-size="20" class="lb" text-anchor="middle">Trivy</text><rect x="33" y="265" width="130" height="50" rx="10" class="nm"/><text x="98.0" y="297" font-size="20" class="lb" text-anchor="middle">Deploy K8s</text><rect x="181" y="265" width="130" height="50" rx="10" class="g"/><text x="246.0" y="297" font-size="20" class="lb" text-anchor="middle">Nmap</text><rect x="329" y="265" width="130" height="50" rx="10" class="nm"/><text x="394.0" y="297" font-size="20" class="lb" text-anchor="middle">ZAP</text><rect x="477" y="265" width="130" height="50" rx="10" class="nm"/><text x="542.0" y="297" font-size="20" class="lb" text-anchor="middle">Monitoring</text><rect x="419" y="335" width="14" height="14" rx="3" class="g"/><text x="441" y="347" font-size="17" class="s">blocking gate</text></svg><!-- cover:cs-03:end --></figure>
+          <div class="body">
+            <div class="meta"><span class="id">CS-03</span><span>Nov 2026</span></div>
+            <div>
+              <h3>DevSecOps CI/CD pipeline</h3>
+              <ul class="logos" aria-label="Tools"><li title="Jenkins"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#jenkins"/></svg><span class="sr">Jenkins</span></li><li title="Spring Boot"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#springboot"/></svg><span class="sr">Spring Boot</span></li><li title="Docker"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#docker"/></svg><span class="sr">Docker</span></li><li title="SonarQube"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#sonarqubeserver"/></svg><span class="sr">SonarQube</span></li><li title="Trivy"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#trivy"/></svg><span class="sr">Trivy</span></li><li title="ZAP"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#zap"/></svg><span class="sr">ZAP</span></li><li title="Kubernetes"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#kubernetes"/></svg><span class="sr">Kubernetes</span></li><li title="Prometheus"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#prometheus"/></svg><span class="sr">Prometheus</span></li><li title="Grafana"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#grafana"/></svg><span class="sr">Grafana</span></li></ul>
+              <p><span class="k">Problem.</span> <span data-line="cs03-problem">Secrets, vulnerable images and exposed ports should stop a deployment before it ships.</span></p>
+              <p><span class="k">What I did.</span> A Jenkins pipeline for a Spring Boot API with blocking secret, image and port-exposure gates (Gitleaks, Trivy, Nmap), plus SonarQube and OWASP ZAP. It deploys to Kubernetes (Minikube), monitored with Prometheus and Grafana.</p>
+            </div>
+            <div class="out">
+              <p class="result"><span aria-hidden="true">→ </span>Trivy blocked the pipeline on <span class="n">9</span> critical image vulnerabilities; all patched.</p>
+              <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management" target="_blank" rel="noopener noreferrer">devsecops-student-management on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
+            </div>
           </div>
-          <div class="out">
-            <p class="result"><span aria-hidden="true">→ </span><span class="n">3</span> attacks reproduced, with mitigations documented (DAI, SYN cookies, uRPF).</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/network-security-lab" target="_blank" rel="noopener noreferrer">network-security-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
+        </li>
+        <li class="case">
+          <figure class="cover"><!-- cover:cs-04:start --><svg class="cv" viewBox="0 0 640 360" aria-hidden="true" focusable="false"><text x="36" y="78" font-size="48" class="t"><tspan class="a">17</tspan> devices, 8 faults</text><text x="36" y="112" font-size="21" class="s">6 VLANs · 7 OSPF routers · HSRP · LACP · ACLs · NAT</text><rect x="22" y="238" width="286" height="106" rx="14" class="zone"/><rect x="332" y="238" width="286" height="106" rx="14" class="zone"/><line x1="320" y1="158" x2="470" y2="158" class="la"/><line x1="320" y1="158" x2="170" y2="208" class="la"/><line x1="320" y1="158" x2="470" y2="208" class="la"/><line x1="170" y1="208" x2="470" y2="208" class="la d"/><line x1="90" y1="262" x2="170" y2="208" class="la"/><line x1="240" y1="262" x2="170" y2="208" class="la"/><line x1="400" y1="262" x2="470" y2="208" class="la"/><line x1="550" y1="262" x2="470" y2="208" class="la"/><line x1="90" y1="318" x2="90" y2="262" class="l"/><line x1="90" y1="318" x2="240" y2="262" class="l"/><line x1="240" y1="318" x2="90" y2="262" class="l"/><line x1="240" y1="318" x2="240" y2="262" class="l"/><line x1="400" y1="318" x2="400" y2="262" class="l"/><line x1="400" y1="318" x2="550" y2="262" class="l"/><line x1="550" y1="318" x2="400" y2="262" class="l"/><line x1="550" y1="318" x2="550" y2="262" class="l"/><text x="320" y="199" font-size="16" class="mo" text-anchor="middle">Po1</text><rect x="274" y="143" width="92" height="30" rx="7" class="n"/><text x="320" y="164" font-size="16" class="mo lbm" text-anchor="middle">R1</text><rect x="424" y="143" width="92" height="30" rx="7" class="n"/><text x="470" y="164" font-size="16" class="mo lbm" text-anchor="middle">ISP</text><rect x="124" y="193" width="92" height="30" rx="7" class="n"/><text x="170" y="214" font-size="16" class="mo lbm" text-anchor="middle">CSW1</text><rect x="424" y="193" width="92" height="30" rx="7" class="n"/><text x="470" y="214" font-size="16" class="mo lbm" text-anchor="middle">CSW2</text><rect x="44" y="247" width="92" height="30" rx="7" class="n"/><text x="90" y="268" font-size="16" class="mo lbm" text-anchor="middle">DSW-A1</text><rect x="194" y="247" width="92" height="30" rx="7" class="n"/><text x="240" y="268" font-size="16" class="mo lbm" text-anchor="middle">DSW-A2</text><rect x="354" y="247" width="92" height="30" rx="7" class="n"/><text x="400" y="268" font-size="16" class="mo lbm" text-anchor="middle">DSW-B1</text><rect x="504" y="247" width="92" height="30" rx="7" class="n"/><text x="550" y="268" font-size="16" class="mo lbm" text-anchor="middle">DSW-B2</text><rect x="44" y="303" width="92" height="30" rx="7" class="nm"/><text x="90" y="324" font-size="16" class="mo lbm" text-anchor="middle">ASW-A1</text><rect x="194" y="303" width="92" height="30" rx="7" class="nm"/><text x="240" y="324" font-size="16" class="mo lbm" text-anchor="middle">ASW-A2</text><rect x="354" y="303" width="92" height="30" rx="7" class="nm"/><text x="400" y="324" font-size="16" class="mo lbm" text-anchor="middle">ASW-B1</text><rect x="504" y="303" width="92" height="30" rx="7" class="nm"/><text x="550" y="324" font-size="16" class="mo lbm" text-anchor="middle">ASW-B2</text></svg><!-- cover:cs-04:end --></figure>
+          <div class="body">
+            <div class="meta"><span class="id">CS-04</span><span>Sept 2026</span></div>
+            <div>
+              <h3>CCNA master lab: two-office enterprise</h3>
+              <ul class="logos" aria-label="Tools"><li title="Cisco Packet Tracer"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#cisco"/></svg><span class="sr">Cisco Packet Tracer</span></li></ul>
+              <p><span class="k">Problem.</span> <span data-line="cs04-problem">Practise the full CCNA scope on one realistic network, then break it on purpose.</span></p>
+              <p><span class="k">What I did.</span> A 17-device Packet Tracer network with 6 VLANs and 7 OSPF routers: Rapid PVST+, LACP, HSRP, ACLs, NAT, port security, DHCP snooping and DAI, built in 11 phases.</p>
+            </div>
+            <div class="out">
+              <p class="result"><span aria-hidden="true">→ </span><span class="n">8</span> injected faults diagnosed and documented.</p>
+              <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab" target="_blank" rel="noopener noreferrer">ccna-master-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="case">
+          <figure class="cover"><!-- cover:cs-05:start --><svg class="cv" viewBox="0 0 640 360" aria-hidden="true" focusable="false"><text x="36" y="78" font-size="48" class="t"><tspan class="a">3</tspan> attacks on the wire</text><text x="36" y="112" font-size="21" class="s">192.168.43.0/24 · every attack captured in Wireshark</text><rect x="35" y="172" width="170" height="120" rx="12" class="g"/><text x="120" y="228" font-size="21" class="lb" text-anchor="middle">Kali Linux</text><text x="120" y="254" font-size="18" class="s" text-anchor="middle">attacker</text><rect x="435" y="172" width="170" height="120" rx="12" class="nm"/><text x="520" y="228" font-size="21" class="lb" text-anchor="middle">Metasploitable</text><text x="520" y="254" font-size="18" class="s" text-anchor="middle">victim</text><line x1="205" y1="196" x2="428" y2="196" class="la"/><path d="M427 190l8 6-8 6" class="la"/><text x="320" y="187" font-size="18" class="s" text-anchor="middle">ARP spoofing</text><line x1="205" y1="238" x2="428" y2="238" class="la"/><path d="M427 232l8 6-8 6" class="la"/><text x="320" y="229" font-size="18" class="s" text-anchor="middle">TCP SYN flood</text><line x1="205" y1="280" x2="428" y2="280" class="la d"/><path d="M427 274l8 6-8 6" class="la"/><text x="320" y="271" font-size="18" class="s" text-anchor="middle">Smurf (via broadcast)</text><text x="320" y="334" font-size="19" class="s" text-anchor="middle">Mitigations: DAI · SYN cookies · uRPF</text></svg><!-- cover:cs-05:end --></figure>
+          <div class="body">
+            <div class="meta"><span class="id">CS-05</span><span>Nov 2025</span></div>
+            <div>
+              <h3>network-security-lab: three layer 2 and 3 attacks</h3>
+              <ul class="logos" aria-label="Tools"><li title="Kali Linux"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#kalilinux"/></svg><span class="sr">Kali Linux</span></li><li title="Metasploit"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#metasploit"/></svg><span class="sr">Metasploit</span></li><li title="Wireshark"><svg class="si" aria-hidden="true" focusable="false"><use href="icons/tools.svg#wireshark"/></svg><span class="sr">Wireshark</span></li></ul>
+              <p><span class="k">Problem.</span> <span data-line="cs05-problem">Know what an attack looks like on the wire before choosing a defence.</span></p>
+              <p><span class="k">What I did.</span> Ran ARP spoofing, a TCP SYN flood and a Smurf attack from Kali Linux against Metasploitable (Metasploit, Scapy) and analysed each in Wireshark.</p>
+            </div>
+            <div class="out">
+              <p class="result"><span aria-hidden="true">→ </span><span class="n">3</span> attacks reproduced, with mitigations documented (DAI, SYN cookies, uRPF).</p>
+              <a class="repo" href="https://github.com/Oussema-Neffati/network-security-lab" target="_blank" rel="noopener noreferrer">network-security-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
+            </div>
           </div>
         </li>
       </ol>
