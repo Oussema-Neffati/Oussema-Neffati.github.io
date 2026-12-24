@@ -45,6 +45,8 @@ a{color:var(--cyan);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--cyan-wash)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* external links: a small arrow after the text (with "(opens in a new tab)" for screen readers) */
+.ext{display:inline-block;width:.62em;height:.62em;margin-left:.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:.02em}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
 section{padding:72px 0;border-top:1px solid var(--rule)}
 .sh{font-size:32px;font-weight:900;letter-spacing:-.015em;line-height:1.15}
@@ -772,7 +774,7 @@ html{scroll-padding-top:88px}
           <div class="out">
             <p class="result"><span aria-hidden="true">→ </span><span class="n">9/9</span> injected faults caught by the validator, <span class="n">1/9</span> by ping. 3 real design bugs found.</p>
             <p class="limit"><b>Known limit:</b> the validator checks control-plane state and pings, not the forwarding path of every flow.</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab">netops-intent-lab on GitHub</a>
+            <a class="repo" href="https://github.com/Oussema-Neffati/netops-intent-lab" target="_blank" rel="noopener noreferrer">netops-intent-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
         <li class="case" style="--i:1">
@@ -795,7 +797,7 @@ html{scroll-padding-top:88px}
           </div>
           <div class="out">
             <p class="result"><span aria-hidden="true">→ </span>Trivy blocked the pipeline on <span class="n">9</span> critical image vulnerabilities; all patched.</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management">devsecops-student-management on GitHub</a>
+            <a class="repo" href="https://github.com/Oussema-Neffati/devsecops-student-management" target="_blank" rel="noopener noreferrer">devsecops-student-management on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
         <li class="case" style="--i:3">
@@ -807,7 +809,7 @@ html{scroll-padding-top:88px}
           </div>
           <div class="out">
             <p class="result"><span aria-hidden="true">→ </span><span class="n">8</span> injected faults diagnosed and documented.</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab">ccna-master-lab on GitHub</a>
+            <a class="repo" href="https://github.com/Oussema-Neffati/ccna-master-lab" target="_blank" rel="noopener noreferrer">ccna-master-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
         <li class="case" style="--i:4">
@@ -819,7 +821,7 @@ html{scroll-padding-top:88px}
           </div>
           <div class="out">
             <p class="result"><span aria-hidden="true">→ </span><span class="n">3</span> attacks reproduced, with mitigations documented (DAI, SYN cookies, uRPF).</p>
-            <a class="repo" href="https://github.com/Oussema-Neffati/network-security-lab">network-security-lab on GitHub</a>
+            <a class="repo" href="https://github.com/Oussema-Neffati/network-security-lab" target="_blank" rel="noopener noreferrer">network-security-lab on GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> (opens in a new tab)</span></a>
           </div>
         </li>
       </ol>
@@ -892,17 +894,17 @@ html{scroll-padding-top:88px}
         </ul>
           <h4>Cisco Networking Academy</h4>
           <ul class="cl">
-          <li><b>CyberOps Associate (NetAcad course)</b><span class="m">Jan 2026</span><a class="v" href="https://www.credly.com/badges/c01775e6-d186-479f-a620-4dbbc16191cd">Verify<span class="sr"> CyberOps Associate (NetAcad course)</span></a></li>
-          <li><b>Introduction to Cybersecurity</b><span class="m">Dec 2025</span><a class="v" href="https://www.credly.com/badges/a0af3b1b-56a2-4799-ae3a-f2581c5e904f">Verify<span class="sr"> Introduction to Cybersecurity</span></a></li>
-          <li><b>Networking Basics</b><span class="m">Sept 2026</span><a class="v" href="https://www.credly.com/badges/006cc868-7911-475e-bc86-178d14eb69f1">Verify<span class="sr"> Networking Basics</span></a></li>
+          <li><b>CyberOps Associate (NetAcad course)</b><span class="m">Jan 2026</span><a class="v" href="https://www.credly.com/badges/c01775e6-d186-479f-a620-4dbbc16191cd" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> CyberOps Associate (NetAcad course) (opens in a new tab)</span></a></li>
+          <li><b>Introduction to Cybersecurity</b><span class="m">Dec 2025</span><a class="v" href="https://www.credly.com/badges/a0af3b1b-56a2-4799-ae3a-f2581c5e904f" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> Introduction to Cybersecurity (opens in a new tab)</span></a></li>
+          <li><b>Networking Basics</b><span class="m">Sept 2026</span><a class="v" href="https://www.credly.com/badges/006cc868-7911-475e-bc86-178d14eb69f1" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> Networking Basics (opens in a new tab)</span></a></li>
         </ul>
           <h4>Short courses</h4>
           <ul class="cl">
-          <li><b>Cybersecurity Essentials (LFC108)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/cc595f5a-6bd5-44f5-8d9e-0a1200392b79">Verify<span class="sr"> Cybersecurity Essentials (LFC108)</span></a></li>
-          <li><b>Authentication &amp; Authorization for Web/API (LFEL1004)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/97bbe0f3-0fc2-4f4b-a3e5-7531e9ee50b6">Verify<span class="sr"> Authentication &amp; Authorization for Web/API (LFEL1004)</span></a></li>
-          <li><b>XSS Exploits and Defenses (LFEL1010)</b><span class="m">The Linux Foundation, Feb 2026</span><a class="v" href="https://www.credly.com/badges/892be005-47fe-418a-869d-a38580b7760e">Verify<span class="sr"> XSS Exploits and Defenses (LFEL1010)</span></a></li>
-          <li><b>Vulnerability Scanning with Nmap: Network Scanning</b><span class="m">Coursera, Nov 2025</span><a class="v" href="https://www.coursera.org/account/accomplishments/verify/I3PMCAE02L4C">Verify<span class="sr"> Vulnerability Scanning with Nmap: Network Scanning</span></a></li>
-          <li><b>Cloud Security Foundations (AWS Academy)</b><span class="m">AWS Academy, Nov 2026</span><a class="v" href="https://www.credly.com/badges/369192c6-1c27-4c24-8ed2-d308e6227536">Verify<span class="sr"> Cloud Security Foundations (AWS Academy)</span></a></li>
+          <li><b>Cybersecurity Essentials (LFC108)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/cc595f5a-6bd5-44f5-8d9e-0a1200392b79" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> Cybersecurity Essentials (LFC108) (opens in a new tab)</span></a></li>
+          <li><b>Authentication &amp; Authorization for Web/API (LFEL1004)</b><span class="m">The Linux Foundation, Jan 2026</span><a class="v" href="https://www.credly.com/badges/97bbe0f3-0fc2-4f4b-a3e5-7531e9ee50b6" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> Authentication &amp; Authorization for Web/API (LFEL1004) (opens in a new tab)</span></a></li>
+          <li><b>XSS Exploits and Defenses (LFEL1010)</b><span class="m">The Linux Foundation, Feb 2026</span><a class="v" href="https://www.credly.com/badges/892be005-47fe-418a-869d-a38580b7760e" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> XSS Exploits and Defenses (LFEL1010) (opens in a new tab)</span></a></li>
+          <li><b>Vulnerability Scanning with Nmap: Network Scanning</b><span class="m">Coursera, Nov 2025</span><a class="v" href="https://www.coursera.org/account/accomplishments/verify/I3PMCAE02L4C" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> Vulnerability Scanning with Nmap: Network Scanning (opens in a new tab)</span></a></li>
+          <li><b>Cloud Security Foundations (AWS Academy)</b><span class="m">AWS Academy, Nov 2026</span><a class="v" href="https://www.credly.com/badges/369192c6-1c27-4c24-8ed2-d308e6227536" target="_blank" rel="noopener noreferrer">Verify<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg><span class="sr"> Cloud Security Foundations (AWS Academy) (opens in a new tab)</span></a></li>
         </ul>
         </div>
       </div>
@@ -918,8 +920,8 @@ html{scroll-padding-top:88px}
       </div>
       <ul class="clist">
         <li><a href="mailto:Oussema.Neffati@esprit.tn">Email<span>Oussema.Neffati@esprit.tn</span></a></li>
-        <li><a href="https://www.linkedin.com/in/oussema-neffati-2514b7379/">LinkedIn<span>oussema-neffati</span></a></li>
-        <li><a href="https://github.com/Oussema-Neffati">GitHub<span>Oussema-Neffati</span></a></li>
+        <li><a href="https://www.linkedin.com/in/oussema-neffati-2514b7379/" target="_blank" rel="noopener noreferrer">LinkedIn<span>oussema-neffati<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg></span><span class="sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/Oussema-Neffati" target="_blank" rel="noopener noreferrer">GitHub<span>Oussema-Neffati<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4 2.5h5.5V8M9.5 2.5l-7 7"/></svg></span><span class="sr"> (opens in a new tab)</span></a></li>
         <li><a href="Oussema-Neffati-CV.pdf">CV<span>Download (PDF)</span></a></li>
         <li class="loc">Location<span>Bizerte. Open to Tunis, Sousse, Sfax or remote.</span></li>
       </ul>
