@@ -1,29 +1,18 @@
 ---
 name: Oussema Neffati portfolio
-description: One-page portfolio in light grey, black, graphite and cyan, light by default with a dark theme. A cut-out portrait standing in a faint enterprise network, a point-of-view headline, the netops-intent-lab topology drawn as the signature, verifiable certifications, and five case studies with an outcome line each.
+description: One-page portfolio in light grey, black, graphite and cyan, light only. A cut-out portrait standing in a faint enterprise network, a point-of-view headline, the netops-intent-lab topology drawn as the signature, verifiable certifications, and five case studies with an outcome line each.
 colors:
   bg: "#f4f5f7"
-  bg-dark: "#000000"
   raised: "#ffffff"
-  raised-dark: "#0e1013"
   rule: "#d6dae1"
-  rule-dark: "#272b32"
   ink: "#14161a"
-  ink-dark: "#e7e9ec"
   muted: "#4b525e"
-  muted-dark: "#a4abb6"
   cyan: "#00708a"
-  cyan-dark: "#3fcbe2"
   cyan-fill: "#007f9c"
-  cyan-fill-dark: "#3fcbe2"
   on-cyan: "#ffffff"
-  on-cyan-dark: "#0e1a1d"
   cyan-wash: "#e2f4f8"
-  cyan-wash-dark: "#0e2328"
   fault: "#c62828"
-  fault-dark: "#ff6b6b"
   rail-track: "#d0d9dc"
-  rail-track-dark: "#1f2a2e"
 typography:
   hero-name:
     fontFamily: "Hanken Grotesk, Hanken Fallback, system-ui, sans-serif"
@@ -271,9 +260,9 @@ components:
 
 # Design System: Oussema Neffati portfolio
 
-Read this before any visual change. Update it when a design decision changes. All values come from the shipped `index.html` (December 2026). Light values are in the frontmatter; `-dark` slugs are the dark-theme values. Each colour is one `light-dark()` custom property.
+Read this before any visual change. Update it when a design decision changes. All values come from the shipped `index.html` (December 2026). Colour values are in the frontmatter; each is one custom property.
 
-**Theme.** Light is the default, whatever the visitor's system setting (ground #f4f5f7, also the browser `theme-color`): the base styles are the light theme and `data-theme="dark"` on `<html>` switches to dark, on true black (#000000). The theme button in the top bar toggles it and stores the choice in `localStorage` (`theme`), which wins over the default; a tiny inline script in `<head>` applies a stored "dark" (and the dark `theme-color`) before the first paint, so there is no flash.
+**Theme.** Light only (ground #f4f5f7, also the browser `theme-color`). There is no dark theme and no theme switch.
 
 ## Overview
 
@@ -282,30 +271,30 @@ Read this before any visual change. Update it when a design decision changes. Al
 A recruiter should leave with one sentence: ping says a network is up, Oussema's validator says whether it is right (9 of 9 injected faults caught, ping caught 1). The hero says it as a point-of-view headline, with Oussema standing in front of a faint, generic enterprise network. Right under it, the lab network is drawn in full, in cyan, with 9/9 and 1/9 as its caption. Then the evidence: five case studies that each end in a measured outcome, experience, skills, and certifications that can be checked.
 
 **Key characteristics:**
-- Light by default (light grey ground, white raised surfaces), with a dark theme on black and graphite; one cyan accent.
-- A transparent top bar: initials, section links, Motion and theme icon buttons (a menu below 900px).
+- Light only (light grey ground, white raised surfaces); one cyan accent.
+- A transparent top bar: initials and section links (a menu below 900px).
 - A full-screen hero: name, role, availability label, headline, sub-line, Download CV and Email me, centred on the same line as the cut-out portrait on the right; a faint three-tier enterprise network behind both.
-- A slow ticker of certifications and key skills under the hero; it pauses on hover and focus and stops with the Motion button.
+- A slow ticker of certifications and key skills under the hero; it pauses on hover and focus and stands still under reduced motion.
 - The signature: the netops-intent-lab topology as a full-width cyan line drawing.
 - Small mono section labels ("01 / Case studies") over plain statement headings.
-- Rows and rules; the only cards are the case studies (a featured CS-01 and a 2x2 grid), each with its cover. Flat: no shadows.
+- Rows and rules; the only cards are the case studies (a featured CS-01 and a 2x2 grid), each with its cover. Flat: no shadows except the case cards' hover glow.
 
 ## Colors
 
 Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 ### Primary
-- **Cyan** (#3fcbe2 dark, #00708a light): links, case IDs, the number in each section label, numbers in outcome lines, the 9/9 figure, "9 of 9" in the hero sub-line, the topology drawing and the hero network, packets, the current section link, the rail's filled part, hovered links, chips and rows, the availability label's outline and dot, the focus ring. #00708a is 5.2:1 on the light ground; #3fcbe2 is 10.9:1 on black.
-- **Cyan fill** (#3fcbe2 dark, #007f9c light): the Download CV button and the "in progress" dot. Button text is #0e1a1d in dark (9.2:1) and white in light (4.65:1).
-- **Cyan wash** (#0e2328 dark, #e2f4f8 light): text selection only.
+- **Cyan** (#00708a): links, case IDs, the number in each section label, numbers in outcome lines, the 9/9 figure, "9 of 9" in the hero sub-line, the topology drawing and the hero network, packets, the current section link, the rail's filled part, hovered links, chips and rows, the availability label's outline and dot, the focus ring. #00708a is 5.2:1 on the light ground; #3fcbe2 is 10.9:1 on black.
+- **Cyan fill** (#007f9c): the Download CV button and the "in progress" dot. Button text is white (4.65:1).
+- **Cyan wash** (#e2f4f8): text selection only.
 
 ### Neutral
-- **Ground** (#000000 dark, #f4f5f7 light) and **Raised** (#0e1013 dark, #ffffff light). Raised is for the ticker band, the contact section and the case covers.
-- **Ink** (#e7e9ec dark, #14161a light) and **Muted** (#a4abb6 dark, #4b525e light). Muted is at least 7.1:1 on both grounds; it also colours the 1/9 figure.
-- **Rule** (#272b32 dark, #d6dae1 light): row rules, section borders, the site outlines in the drawing, the rail, button borders, the Known limit outline.
+- **Ground** (#f4f5f7) and **Raised** (#ffffff). Raised is for the ticker band, the contact section and the case covers.
+- **Ink** (#14161a) and **Muted** (#4b525e). Muted is at least 7.1:1 on the ground; it also colours the 1/9 figure.
+- **Rule** (#d6dae1): row rules, section borders, the site outlines in the drawing, the rail, button borders, the Known limit outline.
 
 ### Fault
-- **Fault red** (#ff6b6b dark, #c62828 light): only for an injected fault in the CS-01 drawing (the broken link, its marker and the word "injected" in the fault log). Nowhere else.
+- **Fault red** (#c62828): only for an injected fault in the CS-01 drawing (the broken link, its marker and the word "injected" in the fault log). Nowhere else.
 
 ### Named rules
 **The One Accent Rule.** Cyan is the only accent. Fault red is a status colour, limited to the CS-01 fault story. No gradients as decoration, and no glow except the halo around the rail's dot.
@@ -341,17 +330,17 @@ Black, graphite and one cool cyan. Cyan is used on purpose, never as decoration.
 
 One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px vertical padding (48px on phones) and a 1px rule on top. Order: top bar (over the hero), hero, ticker, topology, 01 Case studies, 02 Experience, 03 Skills, 04 Education and certifications, 05 Contact, footer.
 
-**Top bar.** Fixed and transparent: no background and no rule, 80px tall (76px below 900px), over the hero. Left: the "ON" initials (links to the top), 64px from the left when the rail shows, 40px otherwise, 20px on phones. Right: the section links (Projects, Experience, Skills, Certifications, Contact; 28px apart; smooth scroll with motion on; the section being read in cyan, the CS-01 drawing counting as Projects), then the Motion and theme toggles as 36px icon buttons 8px apart, 40px from the right edge. Once the page scrolls, a feathered band of the ground colour (solid to 62%, then fading out 28px below the bar) fades in behind it so the links stay readable over the content; it has no edge. Below 900px the links and toggles fold into a menu: a 44px button (`aria-expanded`, `aria-controls`) opens a raised panel with the five links and the two toggles with their names; Escape, a link or a click outside closes it. Anchors land below the bar (`scroll-padding-top: 88px`).
+**Top bar.** Fixed and transparent: no background and no rule, 80px tall (76px below 900px), over the hero. Left: the "ON" initials (links to the top), 64px from the left when the rail shows, 40px otherwise, 20px on phones. Right: the section links (Projects, Experience, Skills, Certifications, Contact; 28px apart; smooth scroll with animation on; the section being read in cyan, the CS-01 drawing counting as Projects), 40px from the right edge. Once the page scrolls, a feathered band of the ground colour (solid to 62%, then fading out 28px below the bar) fades in behind it so the links stay readable over the content; it has no edge. Below 900px the links fold into a menu: a 44px button (`aria-expanded`, `aria-controls`) opens a raised panel with the five links; Escape, a link or a click outside closes it. Anchors land below the bar (`scroll-padding-top: 88px`).
 
 **Hero (768px and up).** The full screen (`100svh`, at least 640px; from 900px at least `max(100vh, 860px)`, so short laptop screens such as 1366×768 keep the 1440×880 spacing and the hero runs a little below the fold), with the top bar over it. The text block and the portrait sit on a centred stage at most 1440px wide, so wider screens keep the 1440 composition; the background network stays full width. On the stage the text block sits at 8% from the left, 46% wide; the portrait's left edge is at 61%, its height 74% of the hero (at most 55% of the window width and 760px), width from its 2:3 ratio. Both are centred vertically (`top: 50%`, `translateY(-50%)`), so they stay centred to each other at any height. In the text block: name, role line 13px under it, availability label 18px under that, headline 30px lower, sub-line 13px under it, the two buttons 29px lower.
 
 **Hero (below 768px).** Top bar, then the portrait centred 110px from the top at 370px tall, then the text block with 24px side padding: name, role, label, headline, sub-line, the two buttons side by side at their natural width, no icons.
 
-**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, AWS Cloud Security Foundations, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left. No button or link beside it: it pauses on hover and keyboard focus, and stops with the Motion button in the top bar and under reduced motion (WCAG 2.2.2 is met by that switch). Without motion it is a still, scrollable line.
+**Ticker.** A raised band with 1px rules under the hero: certifications and key skills (CCNA in preparation, the NetAcad courses, the three Linux Foundation courses, Nmap, AWS Cloud Security Foundations, then OSPF, BGP, VRRP and other skills from the Skills section) moving slowly left. No button or link beside it: it pauses on hover and while it or anything in it has keyboard focus (`:focus-within`; the band is focusable), and stands still under reduced motion. Without animation it is a still, scrollable line.
 
 **Topology.** Full width under the ticker, then the caption under a 1px rule: the two figures side by side, the facts row, then one line in muted (from `content/my-lines.md`). "16 nodes · 100 checks · 9/9" appears here only, not in the hero.
 
-**Case studies.** Cards (16px radius, 1px rule border, raised background, 20px padding; 16px on phones), the only cards on the page. CS-01 is featured across the full width: cover left, then ID and date, title, all its tool chips, the result line and the actions. CS-02 to CS-05 form a 2x2 grid below it (one column under 768px; 24px gaps): cover on top, ID and date, title, the result line, then up to five tool chips and a "+N" chip for the rest (hidden chips stay readable to screen readers and appear when the card is open), and the actions pinned to the bottom so cards in a row are equally tall. Actions: a native `<details>` whose `<summary>` is a ghost button reading "Read the case study" ("Close" when open), and a small "GitHub ↗" link beside it when the case has a public repository (CS-02 has none). The panel holds "Problem.", "What I did.", the Known limit (CS-01, now a 3px left rule, not a box, to avoid a box inside a card) and the full repository link; the small GitHub link hides while the panel is open. An open grid card spans the grid, and so does its row partner, so no row is left half empty; from 768px a spanning card (and CS-01) puts the cover left (5:7) and the text right. Opening eases its height (0.3s, `::details-content` with `interpolate-size`) only with motion on; it works without JavaScript and with Enter or Space.
+**Case studies.** Cards (16px radius, 1px rule border, raised background, 20px padding; 16px on phones), the only cards on the page. CS-01 is featured across the full width: cover left, then ID and date, title, all its tool chips, the result line and the actions. CS-02 to CS-05 form a 2x2 grid below it (one column under 768px; 24px gaps): cover on top, ID and date, title, the result line, then up to five tool chips and a "+N" chip for the rest (hidden chips stay readable to screen readers and appear when the card is open), and the actions pinned to the bottom so cards in a row are equally tall. Actions: a native `<details>` whose `<summary>` is a ghost button reading "Read the case study" ("Close" when open), and a small "GitHub ↗" link beside it when the case has a public repository (CS-02 has none). The panel holds "Problem.", "What I did.", the Known limit (CS-01, now a 3px left rule, not a box, to avoid a box inside a card) and the full repository link; the small GitHub link hides while the panel is open. An open grid card spans the grid, and so does its row partner, so no row is left half empty; from 768px a spanning card (and CS-01) puts the cover left (5:7) and the text right. Opening eases its height (0.3s, `::details-content` with `interpolate-size`) only with animation on; it works without JavaScript and with Enter or Space.
 
 **Experience.** Rows up to 760px wide, a 1px rule above each entry and below the last (not under bullets). Each entry: title, a muted meta line, then bullets. The NEXT CONSULT entry has no result line. **Skills:** three rows, each a 260px label column and a group of chips (one column at 980px). **Education and certifications:** two columns, education rows on the left, the full certification list on the right; one column at 980px.
 
@@ -361,13 +350,13 @@ One page, max width 1200px, 40px gutters (18px on phones). Sections have 72px ve
 
 ## Elevation & Depth
 
-Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with two exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's halo: a soft radial glow around the dot, painted by the rail strip itself (cyan at 35% in dark, 25% in light, fading out over 18px, 12px on phones). No glow along the fill, no hard ring.
+Flat. Depth comes from the ground and raised colours, 1px rules, and the portrait standing in front of the faint network. No shadows, with three exceptions: a hard 2px ring of ground colour around the CS-01 packets, so they read against the links, and the rail's halo: a soft radial glow around the dot, painted by the rail strip itself (cyan at 25%, fading out over 18px, 12px on phones). No glow along the fill, no hard ring. Third, the case cards on hover and keyboard focus (`:focus-within`): `0 10px 30px rgba(0,112,138,.18)` plus a 1px ring at 25%, in the rail halo's spirit, with a 4px lift when animation is on (glow only under reduced motion), 0.2s.
 
 ## Shapes
 
 - Portrait: a cut-out, no frame, no radius.
 - Buttons and the top-bar toggles: 8px radius. The logo and skill chips: 6px. The availability label: a pill. The Known limit box: 10px. Photo tag: 4px.
-- Case cards (wide screens with motion): 16px radius.
+- Case cards: 16px radius.
 - In the drawings: sites are 16px-radius outlines, the OSPF areas 10px dashed outlines; routers are circles with two arrows, ISPs circles with an outer ring, switches and hosts small rounded rectangles.
 - Dots: packets, the rail's markers and packet, the availability dot and the "in progress" dot are circles.
 
@@ -377,27 +366,25 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Logo.** "ON" in Martian Mono 500 at 13px, ink, in a 38×32 box with a 1px rule border and 6px radius. Its accessible name starts with the visible "ON": "ON (Oussema Neffati), back to top".
 
-**Theme toggle.** A 36px icon button with a 1px rule border: a sun in dark, a moon in light. Its `aria-label` says which theme a click gives ("Light theme" / "Dark theme"); in the phone menu that name is also visible.
-
-**Motion toggle.** The same 36px icon button with a pulse icon (cyan while motion is on), `aria-label="Motion"` and `aria-pressed`. In the phone menu it shows "Motion" and a mono "on" (cyan) or "off" (muted). It turns every animation on the page on or off and remembers the choice.
-
-**Hover and focus.** About 0.2s ease, and `:focus-visible` gets the same state as `:hover`. Experience and education rows slide 6px right; skill chips lift 2px and turn cyan; case cards get a brighter border (cyan mixed into the rule); certification rows get an 8% cyan tint; text links, nav links and contact rows turn cyan; buttons lift 2px and the outline button's border turns cyan. The colour changes always happen; the movements only with motion on.
+**Hover and focus.** About 0.2s ease, and `:focus-visible` gets the same state as `:hover`. Experience and education rows slide 6px right; skill chips lift 2px and turn cyan; case cards glow and lift 4px (see Elevation); certification rows get an 8% cyan tint; text links, nav links and contact rows turn cyan; buttons lift 2px and the outline button's border turns cyan. The colour changes always happen; the movements only with animation on.
 
 **Portrait.** `portrait-cut-1000.webp` on desktop, `portrait-cut-600.webp` on phones, `portrait-cut-1000.png` as the fallback; 1000×1500 set on the image, 2:3, uncropped. No card or frame: Oussema stands directly on the page. One mask fades the bottom (solid to 72%, transparent at 96%), intersected with a fade over the outer 7% of each side; `clip-path: inset(0 0 5% 0)` removes a hard line in the image's last rows. The background network shows through the faded parts, as intended. The photo tag sits over the lower left (4% from the photo's left, 15% from its bottom): "NODE-00" (mono, 11px, uppercase, ground background, 1px rule border, 4px radius); it is hidden on phones. Availability lives in the label, not the tag.
 
-**Hero background.** A generic three-tier enterprise network, not the lab (the lab is the drawing below): an internet cloud, a firewall with a DMZ server, two core switches, two distribution switches, four access switches and eight devices (servers, laptops, a Wi-Fi access point). Data in `hero-network.json`: positions are percentages of the hero box, so the network stretches with the screen while icons keep fixed pixel sizes (cloud 58×34, firewall 44×30 with a brick pattern, switch 48×22 with two opposite arrows, server 18×26, laptop 30×20, Wi-Fi AP 26×22) and lines stay 1px. Desktop: the cloud (50, 12) and the firewall (50, 21) on the centre line, the DMZ server at (58, 21), cores at (38, 31) and (62, 31), distribution at (22, 48) and (78, 48), access switches evenly across the width at y 79, the devices on one row at y 87 (two per access switch, 3% either side), which leaves about 120px clear below. Links: cloud to firewall, firewall to DMZ and both cores, core to core, each core to both distribution switches, each distribution switch to all four access switches (the two crossing to the far side fainter), each access switch to its two devices. Phones (below 768px): an upright, simpler version in an 844px box behind the portrait, icons at 0.8 scale (the cloud at y 11.5%, in the gap between the top bar and the head; the firewall under it at 17.5%, partly behind the hair, with the DMZ server to its right; two core switches at x 20% and 80%, y 30.5%, just above the shoulders, each linked to the firewall and to both access switches, the far one as a crossing link; two access switches at y 40% and four devices at y 50%), masked out before the text block. Faint: the whole layer at 55% opacity (42% in light), lines inside it at 30% (crossing links 16%), icons at 40%, each icon on a small ground-coloured box so lines stop at it. Behind the text block the network fades to about 5%: its mask has a soft-edged hole on the block's measured box (24px wider and 20px taller on each side than the text, easing out over a further 126px and 80px), placed by the page script and kept current with a ResizeObserver, so it follows the text at every width. The text block is as wide as its longest line (`fit-content`, at most 46%), so the hole hugs the text. The network itself is masked, not covered with the page colour: a semi-transparent ground-coloured layer would leave a one-level rounding edge on the light ground. Parts hidden behind the portrait and the text are intended. No fault story in the hero. Only packets move: 6px dots (5px on phones), 14 on desktop and 8 on touch screens and phones, linear at 70 to 110 px/s along the tree (a device up through access, distribution and core to the firewall and the cloud or the DMZ server, or the same way down), staggered. It is a still SVG first (written by `scripts/hero-network.py`, which also copies the data into the page; icon styles are inline because page CSS does not reach `<use>` copies), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with motion off or under reduced motion, the still frame stays.
+**Hero background.** A generic three-tier enterprise network, not the lab (the lab is the drawing below): an internet cloud, a firewall with a DMZ server, two core switches, two distribution switches, four access switches and eight devices (servers, laptops, a Wi-Fi access point). Data in `hero-network.json`: positions are percentages of the hero box, so the network stretches with the screen while icons keep fixed pixel sizes (cloud 58×34, firewall 44×30 with a brick pattern, switch 48×22 with two opposite arrows, server 18×26, laptop 30×20, Wi-Fi AP 26×22) and lines stay 1px. Desktop: the cloud (50, 12) and the firewall (50, 21) on the centre line, the DMZ server at (58, 21), cores at (38, 31) and (62, 31), distribution at (22, 48) and (78, 48), access switches evenly across the width at y 79, the devices on one row at y 87 (two per access switch, 3% either side), which leaves about 120px clear below. Links: cloud to firewall, firewall to DMZ and both cores, core to core, each core to both distribution switches, each distribution switch to all four access switches (the two crossing to the far side fainter), each access switch to its two devices. Phones (below 768px): an upright, simpler version in an 844px box behind the portrait, icons at 0.8 scale (the cloud at y 11.5%, in the gap between the top bar and the head; the firewall under it at 17.5%, partly behind the hair, with the DMZ server to its right; two core switches at x 20% and 80%, y 30.5%, just above the shoulders, each linked to the firewall and to both access switches, the far one as a crossing link; two access switches at y 40% and four devices at y 50%), masked out before the text block. Faint: the whole layer at 55% opacity (42% in light), lines inside it at 30% (crossing links 16%), icons at 40%, each icon on a small ground-coloured box so lines stop at it. Behind the text block the network fades to about 5%: its mask has a soft-edged hole on the block's measured box (24px wider and 20px taller on each side than the text, easing out over a further 126px and 80px), placed by the page script and kept current with a ResizeObserver, so it follows the text at every width. The text block is as wide as its longest line (`fit-content`, at most 46%), so the hole hugs the text. The network itself is masked, not covered with the page colour: a semi-transparent ground-coloured layer would leave a one-level rounding edge on the light ground. Parts hidden behind the portrait and the text are intended. No fault story in the hero. Only packets move: 6px dots (5px on phones), 14 on desktop and 8 on touch screens and phones, linear at 70 to 110 px/s along the tree (a device up through access, distribution and core to the firewall and the cloud or the DMZ server, or the same way down), staggered. It is a still SVG first (written by `scripts/hero-network.py`, which also copies the data into the page; icon styles are inline because page CSS does not reach `<use>` copies), then a canvas fades in after load. The canvas caps its pixel ratio at 2 (1.5 on touch) and runs at 30 fps on phones; on low-power devices, with animation off or under reduced motion, the still frame stays.
 
-**Topology drawing (signature).** Generated by `scripts/topology.py --write` between the `topology:start` and `topology:end` markers; don't hand-edit the SVG. It holds the lab's real nodes and links only: ISP 1 and ISP 2, each linked to the first or second edge router of both sites; per site, two edge routers with iBGP (the thicker link), a full mesh to two core routers that share VRRP, OSPF around edges and cores, an access switch carrying VLANs, two hosts. Two layouts, switched by a container query at 860px: wide (ISPs in the middle, sites left and right) and tall (ISPs between the sites, stacked). Lines and nodes use `currentColor` (cyan); node fills use the ground colour so lines stop at nodes; labels are ink, protocol labels muted (iBGP in cyan). Labels never cross a line or a boundary. With motion on: links draw in on load (1.4 s), packets travel real paths, and every few seconds a real fault from the ledger (`topology.json`, faults that map to one link) turns its link red with a marker, while the fault log under the drawing says which fault was injected, which validator check caught it, and that ping missed it.
+**Topology drawing (signature).** Generated by `scripts/topology.py --write` between the `topology:start` and `topology:end` markers; don't hand-edit the SVG. It holds the lab's real nodes and links only: ISP 1 and ISP 2, each linked to the first or second edge router of both sites; per site, two edge routers with iBGP (the thicker link), a full mesh to two core routers that share VRRP, OSPF around edges and cores, an access switch carrying VLANs, two hosts. Two layouts, switched by a container query at 860px: wide (ISPs in the middle, sites left and right) and tall (ISPs between the sites, stacked). Lines and nodes use `currentColor` (cyan); node fills use the ground colour so lines stop at nodes; labels are ink, protocol labels muted (iBGP in cyan). Labels never cross a line or a boundary. With animation on: links draw in on load (1.4 s), packets travel real paths, and every few seconds a real fault from the ledger (`topology.json`, faults that map to one link) turns its link red with a marker, while the fault log under the drawing says which fault was injected, which validator check caught it, and that ping missed it.
 
 **Outcome line.** Plain text, weight 800, starting with "→ " (hidden from screen readers), numbers in cyan. No box or tint.
 
 **Section label.** Mono, muted, the number in cyan: one per main section, five in all ("01 / Case studies", "02 / Experience", "03 / Skills", "04 / Education and certifications", "05 / Contact"). The label names the section; the heading below it is a short statement from `content/my-lines.md`. No other labels above headings.
 
-**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links; from 768 to 899px, next to the menu button, it reads "74% delivered" with the word at 11px, muted. Below 768px the top bar keeps only "ON" and the menu button, and the counter is a fixed chip in the bottom-right corner (12px from the right and the bottom): the number 13px, "delivered" 10px under it, 4px by 8px padding, 8px radius, on the page colour at 85% so it never sits directly on text. It is `aria-hidden`. It stays without motion: the number still updates.
+**Delivery counter.** How much of the page has scrolled past: "0%" at the top to "100%" at the bottom. From 1440px wide it is fixed small in the bottom-right corner (28px from the right, 22px from the bottom, about 69×34): the number in Martian Mono 15px cyan, "delivered" under it at 11px, muted. Its left edge stays right of the content column there. Below 1440px the corner would overlap the ticker's "Verify each", so a compact "74%" (12px) sits in the top bar instead, left of the links; from 768 to 899px, next to the menu button, it reads "74% delivered" with the word at 11px, muted. Below 768px the top bar keeps only "ON" and the menu button, and the counter is a fixed chip in the bottom-right corner (12px from the right and the bottom): the number 13px, "delivered" 10px under it, 4px by 8px padding, 8px radius, on the page colour at 85% so it never sits directly on text. It is `aria-hidden`. It stays without animation: the number still updates.
 
-**Rail.** On phones (below 768px) and screens at least 1320px wide; 768 to 1319px has none. One fixed strip with no children and no transforms, above the top bar so nothing covers it, so nothing can be snapped to a different device pixel (iOS did that to separate layers): 48px wide centred 24px from the left on desktop, 32px wide from −6px (centred 10px from the left) on phones, `pointer-events: none`. From the strip's centre it paints four backgrounds, top to bottom: the dot, a hard-edged solid cyan circle at (50%, `--ry`), radius 7px (5px on phones); its soft halo at the same point, cyan at 35% in dark and 25% in light at the dot's edge, fading out over 18px (12px on phones), a halo, not a ring; the 2px cyan fill from the top edge to `--ry`; and the 2px dim track over the full height (#1f2a2e dark, #d0d9dc light). `--ry` is the dot's centre, scroll progress × window height in whole pixels, and the only thing the script sets: at the top of the page only the dot's lower half shows, at the end only its upper half. No section markers. Phone content, the top bar and the hero text keep a 30px left gutter (at least 14px clear of the dot); the portrait shifts 3px left so it stays centred on the page. `aria-hidden`. It stays without motion: the dot and the fill jump to the scroll position (they never ease).
+**Rail.** On phones (below 768px) and screens at least 1320px wide; 768 to 1319px has none. One fixed strip with no children and no transforms, above the top bar so nothing covers it, so nothing can be snapped to a different device pixel (iOS did that to separate layers): 48px wide centred 24px from the left on desktop, 32px wide from −6px (centred 10px from the left) on phones, `pointer-events: none`. From the strip's centre it paints four backgrounds, top to bottom: the dot, a hard-edged solid cyan circle at (50%, `--ry`), radius 7px (5px on phones); its soft halo at the same point, cyan at 25% at the dot's edge, fading out over 18px (12px on phones), a halo, not a ring; the 2px cyan fill from the top edge to `--ry`; and the 2px dim track over the full height (#d0d9dc). `--ry` is the dot's centre, scroll progress × window height in whole pixels, and the only thing the script sets: at the top of the page only the dot's lower half shows, at the end only its upper half. No markers on the strip itself; from 1320px the sections carry rail nodes (below). Phone content, the top bar and the hero text keep a 30px left gutter (at least 14px clear of the dot); the portrait shifts 3px left so it stays centred on the page. `aria-hidden`. It stays without animation: the dot and the fill jump to the scroll position (they never ease).
 
-**Ticker.** 70 s per loop, linear; pauses on hover and on keyboard focus, and stops with the Motion button; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
+**Rail nodes.** From 1320px only (phones keep the rail exactly as before). One tag per section, "Node 01 · Case studies", "Node 02 · Experience", "Node 03 · Skills", "Node 04 · Certifications", "Node 05 · Contact", in the NODE-00 style (mono 11px uppercase, ground background, 1px rule border, 4px radius), sitting on the section's top rule 40px from the left with a 15px tick to the rail's line. Separate elements inside each section, so the rail stays one strip. Hidden until the section's top rule passes 35% of the window (the same line as the nav highlight; the last one shows at the end of the page); the current one is cyan and bold (synthesised: only Martian Mono 500 is hosted), passed ones at 45% opacity. They fade in over 0.3s, never move, and appear at once without animation. `aria-hidden`.
+
+**Ticker.** 70 s per loop, linear; pauses on hover and on keyboard focus (`:focus-within`), and stands still under reduced motion; 28px faded edges. The detector flags it as a marquee and for cramped padding; both are waived in `index.html` with the reason, on purpose.
 
 **Count-ups.** 9/9 and the facts (16, 100, ~70 s) count up once when they come into view. Screen readers get the final values from visually hidden text.
 
@@ -405,7 +392,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Case row.** ID (mono, cyan) and date; title; "Problem." and "What I did." as bold run-in labels; outcome line; a link named after the repository when there is a public one (CS-02 has none, and shows nothing in its place).
 
-**Case cover.** One image per case in `covers/` (1600×900 WebP, Oussema's own screenshots and layouts: CS-01 the Containerlab topology, CS-02 the SOC addressing plan, CS-03 the pipeline diagram and a Gitleaks refusal, CS-04 the Packet Tracer topology, CS-05 a Wireshark capture and arpspoof). An `<img>` with width and height set (no layout shift), `loading="lazy"`, `decoding="async"` and alt text describing the screenshot; `object-fit: cover` in the 16:9, 16px-radius frame. The same image in both themes.
+**Case cover.** One image per case in `covers/` (1600×900 WebP, Oussema's own screenshots and layouts: CS-01 the Containerlab topology, CS-02 the SOC addressing plan, CS-03 the pipeline diagram and a Gitleaks refusal, CS-04 the Packet Tracer topology, CS-05 a Wireshark capture and arpspoof). An `<img>` with width and height set (no layout shift), `loading="lazy"`, `decoding="async"` and alt text describing the screenshot; `object-fit: cover` in the 16:9, 16px-radius frame. Light versions; nothing in the CSS darkens them.
 
 **External links.** Every link to another site (GitHub, Credly, Coursera, LinkedIn) opens in a new tab (`target="_blank" rel="noopener noreferrer"`), with a small arrow after the text and "(opens in a new tab)" for screen readers. Section anchors, the CV download and mailto links do not.
 
@@ -419,14 +406,14 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 ## Motion
 
-One switch: the `motion` class on `<html>`. A head script sets it when the visitor has not asked for reduced motion, unless the Motion button has stored "off" (or "on") in `localStorage` (`motion`). Without the class, every animation and transition is off: the drawing appears complete, the hero shows its still network, the ticker stands still, numbers show their final values, sections are visible at once, and smooth scrolling is off. The rail and the delivery counter stay and follow the scroll: they move only as the visitor scrolls and never animate on their own.
+One switch: the `anim` class on `<html>`. A head script sets it before the first paint unless the visitor prefers reduced motion, and the page follows that preference if it changes. There is no Motion button. Without the class, every animation and transition is off: the drawing appears complete, the hero shows its still network, the ticker stands still, numbers show their final values, sections are visible at once, and smooth scrolling is off. The rail and the delivery counter stay and follow the scroll: they move only as the visitor scrolls and never animate on their own.
 
-With motion on:
+With animation on:
 - **Hero background** packets and **CS-01** packets and faults. At most one of the two runs at a time, whichever is more on screen; neither runs while the tab is hidden.
 - **Ticker**, as above.
 - **Section fade-ins**: once, 0.7 s, 18px rise, `cubic-bezier(.16,1,.3,1)`, only if motion was on at load.
 - **Count-ups**.
-- **Hover movements**: rows slide, chips and buttons lift (colour changes stay without motion).
+- **Hover movements**: rows slide, chips and buttons lift (colour changes stay without animation).
 
 All moving parts are decorative and `aria-hidden`; the same facts are in the text. Nothing that moves or sticks covers content. No layout shift.
 
@@ -441,14 +428,14 @@ A Notes section is planned but hidden until Oussema writes the posts. No placeho
 - **Do** end every case study with an outcome line, and keep CS-01's Known limit.
 - **Do** regenerate the drawing with `scripts/topology.py` if the lab changes, and keep it to the lab's real nodes and links. Change the hero network only in `hero-network.json`, then run `scripts/hero-network.py --write`.
 - **Do** check every Verify link logged-out before adding it.
-- **Do** check at 360px: no horizontal scroll, visible focus, alt text on the portrait, reduced motion respected, both themes.
+- **Do** check at 360px: no horizontal scroll, visible focus, alt text on the portrait, reduced motion respected.
 - **Do** keep the hero network faint, behind the portrait and faded out under the text.
 
 ### Don't:
 - **Don't** invent logos: a tool without an official icon has none. Certification badges are the real Credly images only.
 - **Don't** add skill percentages, bars, levels or self-ratings, or present tools as projects.
 - **Don't** add labels above headings beyond the five section labels. The photo tag is the only all-caps text.
-- **Don't** add shadows, glows or a second accent colour (the rail dot's halo is the one exception); fault red stays in the CS-01 fault story.
+- **Don't** add shadows, glows or a second accent colour (the rail dot's halo and the case cards' hover glow are the exceptions); fault red stays in the CS-01 fault story.
 - **Don't** put the fault story, or any red, in the hero.
 - **Don't** add motion beyond the list above, or a second marquee.
 - **Don't** put the portrait back in a card or frame.
