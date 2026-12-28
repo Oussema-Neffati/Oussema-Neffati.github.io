@@ -394,7 +394,7 @@ Flat. Depth comes from the ground and raised colours, 1px rules, and the portrai
 
 **Case cover.** One image per case in `covers/` (1600×900 WebP, Oussema's own screenshots and layouts: CS-01 the Containerlab topology, CS-02 the SOC addressing plan, CS-03 the pipeline diagram and a Gitleaks refusal, CS-04 the Packet Tracer topology, CS-05 a Wireshark capture and arpspoof). An `<img>` with width and height set (no layout shift), `loading="lazy"`, `decoding="async"` and alt text describing the screenshot; `object-fit: cover` in the 16:9, 16px-radius frame. Light versions; nothing in the CSS darkens them.
 
-**External links.** Every link to another site (GitHub, Credly, Coursera, LinkedIn) opens in a new tab (`target="_blank" rel="noopener noreferrer"`), with a small arrow after the text and "(opens in a new tab)" for screen readers. Section anchors, the CV download and mailto links do not.
+**External links.** Every link to another site (GitHub, Credly, Coursera, LinkedIn) opens in a new tab (`target="_blank" rel="noopener noreferrer"`), with a small arrow after the text and "(opens in a new tab)" for screen readers. The CV PDF (top button and contact row) also opens in a new tab, with the hidden text but no arrow. Section anchors and mailto links do not.
 
 **Known limit.** In the CS-01 panel, after "What I did.": a 3px rule on the left, starting with "Known limit:" in bold.
 
